@@ -1,0 +1,50 @@
+{
+  "name": "ywave-ai-video-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for comparing AI video generation pricing (Seedance 2.6, HappyWan, PixVerse V7, Kling 4.5, MiniMax-H3), estimating short-drama budgets, browsing live YWave models, and generating Native / New API / Volcengine Ark snippets.",
+  "type": "module",
+  "main": "./src/server.mjs",
+  "bin": {
+    "ywave-ai-video-mcp": "./src/server.mjs"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "glama.json"
+  ],
+  "scripts": {
+    "start": "node ./src/server.mjs",
+    "test": "node --test ./tests/mcp.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-video",
+    "ai-video-api",
+    "seedance-2-6",
+    "seedance-2-5",
+    "happywan",
+    "pixverse-v7",
+    "kling-4-5",
+    "minimax-h3",
+    "volcengine-ark",
+    "cursor-mcp",
+    "claude-desktop",
+    "ywave"
+  ],
+  "homepage": "https://yw.ljvideo.cn/?utm_source=mcp_github&utm_campaign=ywave_mcp_dec21",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuanweizhang94-crypto/ywave-ai-video-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yuanweizhang94-crypto/ywave-ai-video-mcp/issues"
+  },
+  "license": "MIT"
+}
