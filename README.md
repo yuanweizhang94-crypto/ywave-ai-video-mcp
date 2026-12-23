@@ -7,6 +7,8 @@
 [![YWave API Docs](https://img.shields.io/badge/YWave%20API%20Docs-No%20Login-orange)](https://yw.ljvideo.cn/api-docs?utm_source=mcp_github&utm_campaign=ywave_mcp_dec23)
 [![Live Model Catalog](https://img.shields.io/badge/Models-Live%20Pricing-indigo)](https://yw.ljvideo.cn/models?utm_source=mcp_github&utm_campaign=ywave_mcp_dec23)
 
+> **Global Developers (Outside China):** Need an API key for **Seedance 2.6, Kling 4.5, HappyWan 45s & PixVerse V7 (44 models)** without a China phone number or ICP license? Global accelerated endpoint (`https://api.lingjingcz.com/api/open/v1`), pay-as-you-go from **$15** (USDT / PayPal, no monthly expiry, auto-refund on failed jobs) → **[Get Global API Key Pack](https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=ywave_mcp)**
+
 Zero-dependency **Model Context Protocol (MCP)** server for AI coding assistants (Cursor, Claude Desktop, Windsurf, Cline) to compare live AI video generation API pricing, estimate short-drama production budgets, query live model availability on [**YWave (`yw.ljvideo.cn`)**](https://yw.ljvideo.cn/?utm_source=mcp_github&utm_campaign=ywave_mcp_dec23), and generate runnable **Native Open API / New API / Volcengine Ark** integration snippets.
 
 > **中文简介**：零 npm 依赖的 Node.js ESM MCP 服务，让 Cursor、Claude Desktop、Windsurf、Cline 等 AI 编程工具直接调用：**Seedance 2.6 / HappyWan / PixVerse V7 / Kling 4.5 / MiniMax-H3 / 香蕉 3 (Banana 3)** 实时零售比价与官方云厂商基准对比、AI 短剧全流程预算估算、实时模型广场状态查询（`https://yw.ljvideo.cn/api/model-catalog` + 离线兜底）、以及三协议（原生 / New API / 火山方舟）可运行代码生成。
