@@ -243,9 +243,60 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         })
       );
       assert.equal(listOfflineAll.source, "snapshot_fallback");
-      assert.equal(listOfflineAll.models.length, 14);
+      assert.equal(listOfflineAll.models.length, 15);
       const sd25Offline = listOfflineAll.models.find((m) => m.model_id === "model-380066518676792496");
       assert.equal(sd25Offline.status, "MAINTENANCE");
+      const superDealOffline = listOfflineAll.models.find((m) => m.model_id === "model-1797839494588339");
+      assert.equal(superDealOffline.max_reference_images, 30);
+      assert.equal(superDealOffline.max_reference_videos, 10);
+      assert.equal(superDealOffline.max_reference_audios, 10);
+      const banana3Offline = listOfflineAll.models.find((m) => m.model_id === "model-1796815661017002");
+      assert.equal(banana3Offline.status, "ACTIVE");
+      assert.equal(banana3Offline.variants[0].price_cny, 0.345);
+      assert.equal(banana3Offline.variants[1].price_cny, 0.46);
+      assert.equal(banana3Offline.variants[2].price_cny, 0.69);
+
+      // PixVerse V7 60s 1080P (~62% below ~¥0.90/s official 1080P)
+      const cmpPv7 = parseToolJson(
+        await client.request("tools/call", {
+          name: "compare_ai_video_pricing",
+          arguments: { duration_seconds: 60, resolution: "1080P", family: "pixverse-v7" },
+        })
+      );
+      assert.equal(cmpPv7.cheapest_option.model_id, "model-1797423901545409");
+      assert.equal(cmpPv7.cheapest_option.clip_cost_cny, 20.7);
+      assert.equal(cmpPv7.cheapest_option.official_benchmark.official_clip_cost_cny, 54);
+
+      // Kling 4.5 1080P routing tip mentions 480P draft workflow
+      const cmpKling = parseToolJson(
+        await client.request("tools/call", {
+          name: "compare_ai_video_pricing",
+          arguments: { duration_seconds: 30, resolution: "1080P", family: "kling-4.5" },
+        })
+      );
+      assert.equal(cmpKling.cheapest_option.model_id, "model-390902319505469232");
+      assert.ok(cmpKling.routing_tips.some((t) => t.includes("480P draft mode")));
+
+      // Banana 3 keyframe budget estimate check
+      const budgetBanana = parseToolJson(
+        await client.request("tools/call", {
+          name: "estimate_short_drama_budget",
+          arguments: {
+            episode_count: 1,
+            episode_duration_seconds: 15,
+            shots_per_episode: 1,
+            keyframes_per_shot: 2,
+            retake_factor: 1.0,
+            resolution: "720P",
+            family: "seedance-2.6",
+            prefer_flash: true,
+            image_model: "banana-3",
+            image_resolution: "2K",
+          },
+        })
+      );
+      assert.equal(budgetBanana.image_keyframes.model_id, "model-1796815661017002");
+      assert.equal(budgetBanana.image_keyframes.base_cost_cny, 0.92);
 
       const listLive = parseToolJson(
         await client.request("tools/call", {

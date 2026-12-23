@@ -1,13 +1,13 @@
 /**
- * Verified YWave (https://yw.ljvideo.cn) public retail pricing catalog (2026-12-21).
+ * Verified YWave (https://yw.ljvideo.cn) public retail pricing catalog (2026-12-23).
  * All prices are stored in integer micro-yuan (1 CNY = 1,000,000 micro-yuan, 1 Credit = 1 CNY)
  * to eliminate IEEE-754 floating-point drift during comparisons and batch budget rollups.
  */
 
-export const SNAPSHOT_DATE = "2026-12-21";
+export const SNAPSHOT_DATE = "2026-12-23";
 export const APPROX_CNY_PER_USD = 7.2;
 export const MICRO_YUAN_PER_CNY = 1_000_000;
-export const UTM_QUERY = "utm_source=mcp_github&utm_campaign=ywave_mcp_dec21";
+export const UTM_QUERY = "utm_source=mcp_github&utm_campaign=ywave_mcp_dec23";
 
 export const PLATFORM_INFO = {
   name: "YWave",
@@ -65,11 +65,17 @@ export const OFFICIAL_BENCHMARKS_MICRO_YUAN_PER_SEC = {
       "1080P": 1_200_000, // ¥1.20/s
     },
   },
+  "pixverse-v7": {
+    provider: "PixVerse Official (1080P reference)",
+    rates_by_resolution: {
+      "1080P": 900_000, // ~¥0.90/s
+    },
+  },
 };
 
 /**
- * Verified 2026-12-21 public retail model snapshot.
- * `status` reflects live `https://yw.ljvideo.cn/api/model-catalog` check on 2026-12-21.
+ * Verified 2026-12-23 public retail model snapshot.
+ * `status` reflects live `https://yw.ljvideo.cn/api/model-catalog` check on 2026-12-23.
  */
 export const VERIFIED_MODELS = [
   {
@@ -135,7 +141,7 @@ export const VERIFIED_MODELS = [
     family: "seedance-2.6",
     tier: "flagship",
     category: "VIDEO",
-    status: "ACTIVE",
+    status: "MAINTENANCE",
     supports_first_last_frame: false,
     supports_reference_images: true,
     max_reference_images: 30,
@@ -143,7 +149,7 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 0,
     supports_reference_audios: true,
     max_reference_audios: 10,
-    notes: "Best Flagship route for short 4–15s clips (no ref video).",
+    notes: "Best Flagship per-second route for 10–15s clips (no ref video). Marked MAINTENANCE on live catalog check 2026-12-23; verify with list_ywave_models or route 5–30s jobs to Super Deal (model-1797839494588339).",
     variants: [
       {
         code: "720P",
@@ -151,7 +157,7 @@ export const VERIFIED_MODELS = [
         billing_unit: "SECOND",
         price_micro_yuan: 333_500,
         reference_video_price_micro_yuan: null,
-        min_duration_seconds: 4,
+        min_duration_seconds: 10,
         max_duration_seconds: 30,
       },
     ],
@@ -159,19 +165,19 @@ export const VERIFIED_MODELS = [
   {
     id: "model-1797839494588339",
     name: "Seedance 2.6 Super Deal Per-Run",
-    display_name_zh: "seedance2.6超级特惠",
+    display_name_zh: "特惠版 seedance2.6超级特惠",
     family: "seedance-2.6",
     tier: "flagship",
     category: "VIDEO",
     status: "ACTIVE",
-    supports_first_last_frame: true,
+    supports_first_last_frame: false,
     supports_reference_images: true,
     max_reference_images: 30,
     supports_reference_videos: true,
-    max_reference_videos: 5,
+    max_reference_videos: 10,
     supports_reference_audios: true,
     max_reference_audios: 10,
-    notes: "Flat ¥5.175/run (5–30s). Beats Flagship per-second at 16–30s.",
+    notes: "Flat ¥5.175/run (5–30s, 30 ref images + 10 ref videos + 10 ref audios). Beats Flagship per-second (¥0.3335/s) at >=16s (16–30s).",
     variants: [
       {
         code: "720P",
@@ -349,14 +355,14 @@ export const VERIFIED_MODELS = [
     tier: "special",
     category: "VIDEO",
     status: "ACTIVE",
-    supports_first_last_frame: true,
+    supports_first_last_frame: false,
     supports_reference_images: true,
     max_reference_images: 30,
     supports_reference_videos: false,
     max_reference_videos: 0,
     supports_reference_audios: true,
     max_reference_audios: 5,
-    notes: "Ultra-long 10–60s single-shot generation.",
+    notes: "Ultra-long 10–60s single-shot generation. 1080P ¥0.345/s (60s ¥20.70) is ~62% below ~¥0.90/s official 1080P.",
     variants: [
       {
         code: "480P",
@@ -402,7 +408,7 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 0,
     supports_reference_audios: false,
     max_reference_audios: 0,
-    notes: "10–45s video generation supporting first/last frame control.",
+    notes: "10–45s video generation with first/last frame control. Recommended workflow: validate motion in 480P draft mode (¥0.184/s), then render final cut in 1080P (¥0.6325/s).",
     variants: [
       {
         code: "480P",
@@ -436,10 +442,10 @@ export const VERIFIED_MODELS = [
     supports_reference_images: true,
     max_reference_images: 30,
     supports_reference_videos: true,
-    max_reference_videos: 5,
+    max_reference_videos: 10,
     supports_reference_audios: true,
     max_reference_audios: 10,
-    notes: "4–30s legacy Seedance 2.5 route. Marked MAINTENANCE on live catalog check 2026-12-21; verify with list_ywave_models before batch jobs.",
+    notes: "4–30s legacy Seedance 2.5 route. Marked MAINTENANCE on live catalog check 2026-12-23; verify with list_ywave_models before batch jobs.",
     variants: [
       {
         code: "480P",
@@ -496,7 +502,7 @@ export const VERIFIED_MODELS = [
     family: "magic-mj",
     tier: "standard",
     category: "IMAGE",
-    status: "ACTIVE",
+    status: "MAINTENANCE",
     supports_first_last_frame: false,
     supports_reference_images: true,
     max_reference_images: 20,
@@ -504,7 +510,7 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 0,
     supports_reference_audios: false,
     max_reference_audios: 0,
-    notes: "Generates a 4-image grid per call (1K ¥0.575/run, 2K ¥0.92/run).",
+    notes: "Generates a 4-image grid per call (1K ¥0.575/run, 2K ¥0.92/run). Marked MAINTENANCE on live catalog check 2026-12-23; verify live status via list_ywave_models.",
     variants: [
       {
         code: "1K",
@@ -520,6 +526,52 @@ export const VERIFIED_MODELS = [
         resolution: "2K",
         billing_unit: "CALL",
         price_micro_yuan: 920_000,
+        reference_video_price_micro_yuan: null,
+        min_duration_seconds: null,
+        max_duration_seconds: null,
+      },
+    ],
+  },
+  {
+    id: "model-1796815661017002",
+    name: "Banana 3 (香蕉 3)",
+    display_name_zh: "香蕉 3",
+    family: "banana-3",
+    tier: "standard",
+    category: "IMAGE",
+    status: "ACTIVE",
+    supports_first_last_frame: false,
+    supports_reference_images: true,
+    max_reference_images: 9,
+    supports_reference_videos: false,
+    max_reference_videos: 0,
+    supports_reference_audios: false,
+    max_reference_audios: 0,
+    notes: "High-fidelity per-image generation with up to 9 reference images (1K ¥0.345, 2K ¥0.46, 4K ¥0.69).",
+    variants: [
+      {
+        code: "DEFAULT",
+        resolution: "1K",
+        billing_unit: "IMAGE",
+        price_micro_yuan: 345_000,
+        reference_video_price_micro_yuan: null,
+        min_duration_seconds: null,
+        max_duration_seconds: null,
+      },
+      {
+        code: "IMAGE_2K",
+        resolution: "2K",
+        billing_unit: "IMAGE",
+        price_micro_yuan: 460_000,
+        reference_video_price_micro_yuan: null,
+        min_duration_seconds: null,
+        max_duration_seconds: null,
+      },
+      {
+        code: "IMAGE_4K",
+        resolution: "4K",
+        billing_unit: "IMAGE",
+        price_micro_yuan: 690_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: null,
         max_duration_seconds: null,
@@ -693,11 +745,29 @@ function buildRoutingTips(family, resolution, durationSeconds, includeRefVideo) 
     }
     if (durationSeconds >= 16 && durationSeconds <= 30) {
       tips.push(
-        "Seedance 2.6 Flagship 720P: Super Deal Per-Run (model-1797839494588339, ¥5.175/run) beats Flagship Per-Second (¥0.3335/s) at 16–30s."
+        "Seedance 2.6 Flagship 720P: Super Deal Per-Run (model-1797839494588339, ¥5.175/run, 30 ref images + 10 ref videos + 10 ref audios) beats Flagship Per-Second (¥0.3335/s) at >=16s."
+      );
+    } else if (durationSeconds >= 5 && durationSeconds <= 15 && includeRefVideo) {
+      tips.push(
+        "Seedance 2.6 Flagship 720P with ref video: Super Deal Per-Run (model-1797839494588339, ¥5.175/run) supports up to 30 ref images + 10 ref videos + 10 ref audios."
       );
     } else if (durationSeconds >= 4 && durationSeconds <= 15 && !includeRefVideo) {
       tips.push(
-        "Seedance 2.6 Flagship 720P: For 4–15s clips without ref video, Flagship Per-Second (model-392314331259042377, ¥0.3335/s) is cheaper than Super Deal Per-Run (¥5.175)."
+        "Seedance 2.6 Flagship 720P: For 4–15s clips without ref video, Flagship Per-Second (model-392314331259042377, ¥0.3335/s) is cheaper than Super Deal Per-Run (¥5.175) when active."
+      );
+    }
+  }
+  if (family === "all" || family === "kling-4.5") {
+    if (resolution === "1080P" && durationSeconds >= 10 && durationSeconds <= 45) {
+      tips.push(
+        "Kling 4.5 workflow: Validate motion and first/last frames in 480P draft mode (model-390902319505469232, ¥0.184/s) before rendering the final 1080P shot (¥0.6325/s)."
+      );
+    }
+  }
+  if (family === "all" || family === "pixverse-v7") {
+    if (resolution === "1080P" && durationSeconds >= 10 && durationSeconds <= 60) {
+      tips.push(
+        "PixVerse V7 1080P (model-1797423901545409): ¥0.345/s up to 60s (¥20.70/clip) saves ~62% vs ~¥0.90/s official 1080P."
       );
     }
   }
@@ -804,7 +874,7 @@ export function compareAiVideoPricing(params = {}) {
     note:
       sanitized.length === 0
         ? "No single-call model matches these exact constraints. Try another resolution, duration, or disable include_reference_video."
-        : "Prices verified 2026-12-21 from https://yw.ljvideo.cn/api/model-catalog. Call list_ywave_models to verify live status before batch jobs.",
+        : "Prices verified 2026-12-23 from https://yw.ljvideo.cn/api/model-catalog. Call list_ywave_models to verify live status before batch jobs.",
   };
 }
 
@@ -836,8 +906,8 @@ export function estimateShortDramaBudget(params = {}) {
   if (!Number.isFinite(retakeFactor) || retakeFactor < 1 || retakeFactor > 10) {
     throw new Error("retake_factor must be a number between 1.0 and 10.0.");
   }
-  if (!["lj-image-2.6", "magic-mj", "none"].includes(imageModelKey)) {
-    throw new Error('image_model must be one of: "lj-image-2.6", "magic-mj", "none".');
+  if (!["lj-image-2.6", "magic-mj", "banana-3", "none"].includes(imageModelKey)) {
+    throw new Error('image_model must be one of: "lj-image-2.6", "magic-mj", "banana-3", "none".');
   }
   if (!["1K", "2K", "4K"].includes(imageResolution)) {
     throw new Error('image_resolution must be one of: "1K", "2K", "4K".');
@@ -909,7 +979,9 @@ export function estimateShortDramaBudget(params = {}) {
       note:
         imageModelKey === "magic-mj"
           ? "Magic MJ outputs a 4-image grid per call; billed per keyframe call count above."
-          : "LJ image2.6 bills per individual generated image.",
+          : imageModelKey === "banana-3"
+            ? "Banana 3 (香蕉 3) bills per individual generated image (up to 9 reference images)."
+            : "LJ image2.6 bills per individual generated image.",
     };
   }
 

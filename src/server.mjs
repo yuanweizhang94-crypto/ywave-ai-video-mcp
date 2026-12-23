@@ -20,7 +20,7 @@ import {
 import { generateApiSnippet } from "./snippets.mjs";
 
 const SERVER_NAME = "ywave-ai-video-mcp";
-const SERVER_VERSION = "1.0.0";
+const SERVER_VERSION = "1.1.0";
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
 const LIVE_CATALOG_TIMEOUT_MS = 6000;
@@ -60,7 +60,7 @@ const TOOLS = [
         include_maintenance: {
           type: "boolean",
           default: false,
-          description: "When true, include models marked MAINTENANCE in the 2026-12-21 snapshot.",
+          description: "When true, include models marked MAINTENANCE in the 2026-12-23 snapshot.",
         },
       },
     },
@@ -68,7 +68,7 @@ const TOOLS = [
   {
     name: "estimate_short_drama_budget",
     description:
-      "Estimate total production budget (CNY & approx USD) for an AI short drama, ad batch, or multi-episode series using optimal YWave video routes (splitting long shots if needed) plus optional LJ image2.6 / Magic MJ keyframes and retake multiplier.",
+      "Estimate total production budget (CNY & approx USD) for an AI short drama, ad batch, or multi-episode series using optimal YWave video routes (splitting long shots if needed) plus optional LJ image2.6 / Banana 3 / Magic MJ keyframes and retake multiplier.",
     inputSchema: {
       type: "object",
       properties: {
@@ -126,7 +126,7 @@ const TOOLS = [
         },
         image_model: {
           type: "string",
-          enum: ["lj-image-2.6", "magic-mj", "none"],
+          enum: ["lj-image-2.6", "banana-3", "magic-mj", "none"],
           default: "lj-image-2.6",
           description: "Image model used for keyframes.",
         },
@@ -147,7 +147,7 @@ const TOOLS = [
   {
     name: "list_ywave_models",
     description:
-      "Fetch YWave's live public model catalog (https://yw.ljvideo.cn/api/model-catalog) with automatic offline fallback to the verified 2026-12-21 snapshot. Returns exact model IDs, live ACTIVE/MAINTENANCE status, capabilities, and variant pricing without exposing signed URLs.",
+      "Fetch YWave's live public model catalog (https://yw.ljvideo.cn/api/model-catalog) with automatic offline fallback to the verified 2026-12-23 snapshot. Returns exact model IDs, live ACTIVE/MAINTENANCE status, capabilities, and variant pricing without exposing signed URLs.",
     inputSchema: {
       type: "object",
       properties: {
@@ -170,12 +170,12 @@ const TOOLS = [
         include_full_catalog: {
           type: "boolean",
           default: false,
-          description: "When true (and live fetch succeeds), return all matching live models instead of prioritizing the 14 curated models.",
+          description: "When true (and live fetch succeeds), return all matching live models instead of prioritizing the 15 curated models.",
         },
         offline_only: {
           type: "boolean",
           default: false,
-          description: "Skip live network fetch and return the verified 2026-12-21 snapshot directly.",
+          description: "Skip live network fetch and return the verified 2026-12-23 snapshot directly.",
         },
       },
     },
@@ -373,7 +373,7 @@ async function listYwaveModels(params = {}) {
       total_models_in_source: totalCatalogCount,
       active_models_in_source: liveActiveCount,
       returned_count: filtered.length,
-      scope: includeFullCatalog || query.trim() ? "full_matching" : "curated_14",
+      scope: includeFullCatalog || query.trim() ? "full_matching" : "curated_15",
     },
     filters: { category, query, active_only: activeOnly },
     terms: PLATFORM_INFO.terms,
