@@ -1,6 +1,7 @@
 # ywave-ai-video-mcp
 
 [![MCP Server](https://img.shields.io/badge/MCP-stdio%20%7C%20Zero%20Deps-blue)](https://modelcontextprotocol.io)
+[![Glama MCP Server](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-ai-video-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-ai-video-mcp)
 [![Node >= 18](https://img.shields.io/badge/Node-%3E%3D18.0-brightgreen)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![YWave API Docs](https://img.shields.io/badge/YWave%20API%20Docs-No%20Login-orange)](https://yw.ljvideo.cn/api-docs?utm_source=mcp_github&utm_campaign=ywave_mcp_dec23)
@@ -13,6 +14,16 @@ Zero-dependency **Model Context Protocol (MCP)** server for AI coding assistants
 > - **免企业营业执照、免邀请码**，微信 / 支付宝 **¥10 起充**（¥1 = 1 积分永久不过期）
 > - 平台确认失败任务**自动退积分**（¥0 成本），**5% 终身推荐返积分**已开启
 > - 免登录 API 文档：[yw.ljvideo.cn/api-docs](https://yw.ljvideo.cn/api-docs?utm_source=mcp_github&utm_campaign=ywave_mcp_dec23) · 实时模型广场：[yw.ljvideo.cn/models](https://yw.ljvideo.cn/models?utm_source=mcp_github&utm_campaign=ywave_mcp_dec23)
+
+---
+
+## Glama MCP Server Listing
+
+View and inspect this server on Glama: **[ywave-ai-video-mcp on Glama](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-ai-video-mcp)**.
+
+On the Glama listing page, you can:
+- browse the server's 4 tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
