@@ -20,7 +20,7 @@ import {
 import { generateApiSnippet } from "./snippets.mjs";
 
 const SERVER_NAME = "ywave-ai-video-mcp";
-const SERVER_VERSION = "1.1.0";
+const SERVER_VERSION = "1.2.0";
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
 const LIVE_CATALOG_TIMEOUT_MS = 6000;
@@ -29,7 +29,7 @@ const TOOLS = [
   {
     name: "compare_ai_video_pricing",
     description:
-      "Compare verified YWave public retail pricing (per-second vs per-run routes) across Seedance 2.6, HappyWan, PixVerse V7, Kling 4.5, Seedance 2.5, and MiniMax-H3, benchmarked against Volcengine & Alibaba Cloud Bailian official rates.",
+      "Compare verified YWave public retail pricing (per-second vs per-run routes) across Seedance 2.6 ($0.02/s, save 85%+ vs fal.ai & BytePlus), Meta Muse Video 2 (30s Native Synced Audio ~$0.37 / ¥1.90 flat), HappyWan (45s), PixVerse V7 (60s), Kling 4.5, and Seedance 2.5 against official cloud rates.",
     inputSchema: {
       type: "object",
       properties: {
@@ -42,13 +42,13 @@ const TOOLS = [
         },
         resolution: {
           type: "string",
-          enum: ["480P", "720P", "768P", "1080P"],
+          enum: ["480P", "720P", "1080P"],
           default: "720P",
           description: "Target video resolution tier.",
         },
         family: {
           type: "string",
-          enum: ["all", "seedance-2.6", "seedance-2.5", "happywan", "pixverse-v7", "kling-4.5", "minimax-h3"],
+          enum: ["all", "seedance-2.6", "muse-video-2", "happywan", "pixverse-v7", "kling-4.5", "seedance-2.5"],
           default: "all",
           description: "Optional model family filter.",
         },
@@ -60,7 +60,7 @@ const TOOLS = [
         include_maintenance: {
           type: "boolean",
           default: false,
-          description: "When true, include models marked MAINTENANCE in the 2026-12-23 snapshot.",
+          description: "When true, include models marked MAINTENANCE in the 2026-12-26 snapshot.",
         },
       },
     },
@@ -109,13 +109,13 @@ const TOOLS = [
         },
         resolution: {
           type: "string",
-          enum: ["480P", "720P", "768P", "1080P"],
+          enum: ["480P", "720P", "1080P"],
           default: "720P",
           description: "Target video resolution.",
         },
         family: {
           type: "string",
-          enum: ["auto", "seedance-2.6", "seedance-2.5", "happywan", "pixverse-v7", "kling-4.5", "minimax-h3"],
+          enum: ["auto", "seedance-2.6", "muse-video-2", "happywan", "pixverse-v7", "kling-4.5", "seedance-2.5"],
           default: "auto",
           description: "Model family preference (auto selects lowest-cost active route).",
         },
@@ -147,7 +147,7 @@ const TOOLS = [
   {
     name: "list_ywave_models",
     description:
-      "Fetch YWave's live public model catalog (https://yw.ljvideo.cn/api/model-catalog) with automatic offline fallback to the verified 2026-12-23 snapshot. Returns exact model IDs, live ACTIVE/MAINTENANCE status, capabilities, and variant pricing without exposing signed URLs.",
+      "Fetch YWave's live public model catalog (https://yw.ljvideo.cn/api/model-catalog) with automatic offline fallback to the verified 2026-12-26 snapshot. Returns exact model IDs, live ACTIVE/MAINTENANCE status, capabilities, and variant pricing without exposing signed URLs.",
     inputSchema: {
       type: "object",
       properties: {
@@ -175,7 +175,7 @@ const TOOLS = [
         offline_only: {
           type: "boolean",
           default: false,
-          description: "Skip live network fetch and return the verified 2026-12-23 snapshot directly.",
+          description: "Skip live network fetch and return the verified 2026-12-26 snapshot directly.",
         },
       },
     },
@@ -183,7 +183,7 @@ const TOOLS = [
   {
     name: "generate_api_snippet",
     description:
-      "Generate runnable Python, Node.js, or cURL integration code for YWave's 3 protocols (Native Open API /api/open/v1, New API /api/compat/v1, Volcengine Ark /api/compat/v3) with Idempotency-Key retry safety and China or Global Acceleration endpoints.",
+      "Generate runnable Python, Node.js, or cURL integration code for YWave Global White-Label Gateway (https://studio.imzyw.com/api/open/v1) or China Direct protocols (/api/open/v1, /api/compat/v1, /api/compat/v3 on yw.ljvideo.cn) with Idempotency-Key retry safety.",
     inputSchema: {
       type: "object",
       properties: {
@@ -197,13 +197,13 @@ const TOOLS = [
           type: "string",
           enum: ["native", "new_api", "volcengine_ark"],
           default: "native",
-          description: "Target YWave protocol.",
+          description: "Target YWave protocol (global gateway uses unified native /api/open/v1).",
         },
         region: {
           type: "string",
           enum: ["china", "global"],
-          default: "china",
-          description: "China direct (yw.ljvideo.cn) or global acceleration (api.lingjingcz.com).",
+          default: "global",
+          description: "Global English white-label gateway (https://studio.imzyw.com/api/open/v1) or China direct (https://yw.ljvideo.cn).",
         },
         model_id: {
           type: "string",
@@ -466,7 +466,7 @@ async function dispatchMessage(rawText) {
             version: SERVER_VERSION,
           },
           instructions:
-            "Use YWave tools to compare verified AI video API pricing (Seedance 2.6, HappyWan, PixVerse V7, Kling 4.5, MiniMax-H3), estimate short-drama budgets, fetch live model status from yw.ljvideo.cn, and generate runnable Native/New-API/Volcengine-Ark code snippets.",
+            "Use YWave tools to compare verified AI video API pricing (Seedance 2.6 from $0.02/s, Meta Muse Video 2 30s Native Audio ~$0.37 / ¥1.90, PixVerse V7 60s, HappyWan 45s, Kling 4.5), estimate short-drama budgets, fetch live model status, and generate runnable code snippets for https://studio.imzyw.com/api/open/v1 (Global) and https://yw.ljvideo.cn (China).",
         });
         return;
       }

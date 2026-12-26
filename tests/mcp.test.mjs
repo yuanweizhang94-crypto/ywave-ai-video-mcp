@@ -147,7 +147,7 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         "generate_api_snippet",
       ]);
 
-      // 5. compare_ai_video_pricing — Seedance 2.6 Flash 30s (Per-Run ¥2.875 beats Per-Sec ¥3.45)
+      // 5. compare_ai_video_pricing — Seedance 2.6 Flash 30s (Per-Run ¥3.00 beats Per-Sec ¥3.60)
       const cmpFlash30 = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
@@ -155,14 +155,14 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         })
       );
       assert.equal(cmpFlash30.cheapest_option.model_id, "model-392334768842175204");
-      assert.equal(cmpFlash30.cheapest_option.clip_cost_cny, 2.875);
+      assert.equal(cmpFlash30.cheapest_option.clip_cost_cny, 3);
       assert.equal(cmpFlash30.cheapest_option.official_benchmark.official_clip_cost_cny, 45.3);
       const flashPerSecOpt = cmpFlash30.options.find((o) => o.model_id === "model-392400771926196214");
-      assert.equal(flashPerSecOpt.clip_cost_cny, 3.45);
+      assert.equal(flashPerSecOpt.clip_cost_cny, 3.6);
       const superDealOpt = cmpFlash30.options.find((o) => o.model_id === "model-1797839494588339");
-      assert.equal(superDealOpt.clip_cost_cny, 5.175);
+      assert.equal(superDealOpt.clip_cost_cny, 5);
 
-      // Flagship 20s: Super Deal ¥5.175 beats Flagship Per-Sec (20 * 0.3335 = ¥6.67)
+      // Flagship/Ref 20s: Flash Per-Sec with ref video = 20 * 0.12 = ¥2.40; Full Saver = ¥5.00
       const cmp20 = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
@@ -170,10 +170,10 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         })
       );
       assert.equal(cmp20.cheapest_option.model_id, "model-392400771926196214");
-      assert.equal(cmp20.cheapest_option.clip_cost_cny, 2.3);
+      assert.equal(cmp20.cheapest_option.clip_cost_cny, 2.4);
       assert.ok(!cmp20.options.some((o) => o.model_id === "model-392334768842175204"), "No-ref model must be excluded");
 
-      // HappyWan 45s 720P no ref video -> Per-Run ¥5.175 vs Bailian ¥27.00
+      // HappyWan 45s 720P no ref video -> Per-Run ¥7.475 vs Bailian ¥27.00
       const cmpHw45 = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
@@ -181,10 +181,10 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         })
       );
       assert.equal(cmpHw45.cheapest_option.model_id, "model-391156574416556714");
-      assert.equal(cmpHw45.cheapest_option.clip_cost_cny, 5.175);
+      assert.equal(cmpHw45.cheapest_option.clip_cost_cny, 7.475);
       assert.equal(cmpHw45.cheapest_option.official_benchmark.official_clip_cost_cny, 27);
 
-      // HappyWan 45s 720P WITH ref video -> Special Per-Sec 45 * 0.161 = ¥7.245
+      // HappyWan 45s 720P WITH ref video -> Special Per-Sec 45 * 0.18 = ¥8.10
       const cmpHw45Ref = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
@@ -192,23 +192,24 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         })
       );
       assert.equal(cmpHw45Ref.cheapest_option.model_id, "model-388373234946412546");
-      assert.equal(cmpHw45Ref.cheapest_option.clip_cost_cny, 7.245);
+      assert.equal(cmpHw45Ref.cheapest_option.clip_cost_cny, 8.1);
 
-      // MiniMax-H3 15s 768P -> ¥0.65
-      const cmpMm = parseToolJson(
+      // Meta Muse Video 2 30s 720P Native Synced Audio -> ¥1.90 flat (~$0.37 vs ¥17.28 / $2.40 official, 89.0% off)
+      const cmpMuse = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
-          arguments: { duration_seconds: 15, resolution: "768P" },
+          arguments: { duration_seconds: 30, resolution: "720P", family: "muse-video-2" },
         })
       );
-      assert.equal(cmpMm.cheapest_option.model_id, "model-1793543789907796");
-      assert.equal(cmpMm.cheapest_option.clip_cost_cny, 0.65);
+      assert.equal(cmpMuse.cheapest_option.model_id, "model-394873088030400010");
+      assert.equal(cmpMuse.cheapest_option.clip_cost_cny, 1.9);
+      assert.equal(cmpMuse.cheapest_option.official_benchmark.official_clip_cost_cny, 17.28);
 
       // 6. estimate_short_drama_budget — exact integer micro-yuan math
       // 10 eps * 60s / 4 shots = 15s per shot, 40 total shots
-      // Flash Per-Sec 15 * 0.115 = ¥1.725 * 40 = ¥69.00
-      // LJ image2.6 1K: 40 * 0.05 = ¥2.00
-      // Subtotal = ¥71.00 * 1.5 retake = ¥106.50, suggested top-up = ¥110
+      // Flash Per-Sec 15 * 0.12 = ¥1.80 * 40 = ¥72.00
+      // LJ image2.6 1K: 40 * 0.04 = ¥1.60
+      // Subtotal = ¥73.60 * 1.5 retake = ¥110.40, suggested top-up = ¥120
       const budget = parseToolJson(
         await client.request("tools/call", {
           name: "estimate_short_drama_budget",
@@ -227,13 +228,13 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         })
       );
       assert.equal(budget.selected_video_model.model_id, "model-392400771926196214");
-      assert.equal(budget.selected_video_model.cost_per_shot_cny, 1.725);
-      assert.equal(budget.selected_video_model.base_cost_cny, 69);
-      assert.equal(budget.image_keyframes.base_cost_cny, 2);
-      assert.equal(budget.totals.base_subtotal_cny, 71);
-      assert.equal(budget.totals.total_with_retakes_cny, 106.5);
-      assert.equal(budget.totals.cost_per_episode_cny, 10.65);
-      assert.equal(budget.totals.suggested_topup_cny, 110);
+      assert.equal(budget.selected_video_model.cost_per_shot_cny, 1.8);
+      assert.equal(budget.selected_video_model.base_cost_cny, 72);
+      assert.equal(budget.image_keyframes.base_cost_cny, 1.6);
+      assert.equal(budget.totals.base_subtotal_cny, 73.6);
+      assert.equal(budget.totals.total_with_retakes_cny, 110.4);
+      assert.equal(budget.totals.cost_per_episode_cny, 11.04);
+      assert.equal(budget.totals.suggested_topup_cny, 120);
 
       // 7. list_ywave_models (offline deterministic fallback check + live catalog check)
       const listOfflineAll = parseToolJson(
@@ -330,22 +331,23 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
       assert.ok(pyNative.code.includes("model-392400771926196214"));
       assert.ok(pyNative.code.includes("YWAVE_API_KEY"));
 
-      const nodeArk = parseToolJson(
+      const nodeGlobal = parseToolJson(
         await client.request("tools/call", {
           name: "generate_api_snippet",
           arguments: {
             language: "node",
             protocol: "volcengine_ark",
             region: "global",
-            model_id: "model-388373234946412546",
+            model_id: "model-394873088030400010",
             duration_seconds: 30,
-            resolution: "1080p",
+            resolution: "720p",
           },
         })
       );
-      assert.equal(nodeArk.base_url, "https://api.lingjingcz.com/api/compat/v3");
-      assert.ok(nodeArk.code.includes("/contents/generations/tasks"));
-      assert.ok(nodeArk.code.includes("Authorization"));
+      assert.equal(nodeGlobal.base_url, "https://studio.imzyw.com/api/open/v1");
+      assert.equal(nodeGlobal.protocol, "native");
+      assert.ok(nodeGlobal.code.includes("/videos/generations"));
+      assert.ok(nodeGlobal.code.includes("X-API-Key"));
 
       const curlImg = parseToolJson(
         await client.request("tools/call", {

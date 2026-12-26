@@ -1,7 +1,7 @@
 {
   "name": "ywave-ai-video-mcp",
-  "version": "1.1.0",
-  "description": "Zero-dependency MCP server for comparing AI video generation pricing (Seedance 2.6, HappyWan, PixVerse V7, Kling 4.5, MiniMax-H3), estimating short-drama budgets, browsing live YWave models, and generating Native / New API / Volcengine Ark snippets.",
+  "version": "1.2.0",
+  "description": "Zero-dependency MCP server for comparing AI video API pricing — Seedance 2.6 ($0.02/s, save 85%+ vs fal.ai & BytePlus), Meta Muse Video 2 (30s Native Audio ~$0.37 / ¥1.90), PixVerse V7 (60s), HappyWan (45s) & Kling 4.5 — estimating short-drama budgets, browsing live models, and generating code snippets.",
   "type": "module",
   "main": "./src/server.mjs",
   "bin": {
@@ -28,17 +28,18 @@
     "ai-video",
     "ai-video-api",
     "seedance-2-6",
-    "seedance-2-5",
+    "meta-muse-video-2",
+    "muse-video-2",
     "happywan",
     "pixverse-v7",
     "kling-4-5",
-    "minimax-h3",
+    "fal-ai-alternative",
     "volcengine-ark",
     "cursor-mcp",
     "claude-desktop",
     "ywave"
   ],
-  "homepage": "https://yw.ljvideo.cn/?utm_source=mcp_github&utm_campaign=ywave_mcp_dec21",
+  "homepage": "https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=package_json&utm_campaign=ywave-ai-video-mcp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yuanweizhang94-crypto/ywave-ai-video-mcp.git"

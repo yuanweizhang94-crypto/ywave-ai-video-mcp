@@ -1,54 +1,69 @@
 /**
- * Verified YWave (https://yw.ljvideo.cn) public retail pricing catalog (2026-12-23).
- * All prices are stored in integer micro-yuan (1 CNY = 1,000,000 micro-yuan, 1 Credit = 1 CNY)
- * to eliminate IEEE-754 floating-point drift during comparisons and batch budget rollups.
+ * Verified YWave (https://studio.imzyw.com & https://yw.ljvideo.cn) public retail pricing catalog (2026-12-26).
+ * All prices are stored in integer micro-yuan (1 CNY = 1,000,000 micro-yuan, 1 Credit = 1 CNY;
+ * global prepaid packs average ~$0.195–$0.214/credit) to eliminate IEEE-754 floating-point drift.
  */
 
-export const SNAPSHOT_DATE = "2026-12-23";
-export const APPROX_CNY_PER_USD = 7.2;
+export const SNAPSHOT_DATE = "2026-12-26";
+export const APPROX_CNY_PER_USD = 5.13; // reflects ~$0.195 USD per 1.00 YWave credit on global Studio packs
 export const MICRO_YUAN_PER_CNY = 1_000_000;
-export const UTM_QUERY = "utm_source=mcp_github&utm_campaign=ywave_mcp_dec23";
+export const UTM_QUERY = "utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp";
 
 export const PLATFORM_INFO = {
   name: "YWave",
+  global_studio_url: `https://studio.imzyw.com/?${UTM_QUERY}`,
+  global_api_key_url: `https://ai.gptyw.pro/video-api.html?${UTM_QUERY}`,
+  z2u_escrow_store_url: "https://www.z2u.com/shop/ywshop",
+  cn_video_store_url: `https://ai.gptyw.pro/video.html?${UTM_QUERY}`,
   site_url: `https://yw.ljvideo.cn/?${UTM_QUERY}`,
   api_docs_url: `https://yw.ljvideo.cn/api-docs?${UTM_QUERY}`,
   models_url: `https://yw.ljvideo.cn/models?${UTM_QUERY}`,
   live_catalog_endpoint: "https://yw.ljvideo.cn/api/model-catalog",
   endpoints: {
+    global: {
+      native: "https://studio.imzyw.com/api/open/v1",
+    },
     china: {
       native: "https://yw.ljvideo.cn/api/open/v1",
       new_api: "https://yw.ljvideo.cn/api/compat/v1",
       volcengine_ark: "https://yw.ljvideo.cn/api/compat/v3",
     },
-    global: {
-      native: "https://api.lingjingcz.com/api/open/v1",
-      new_api: "https://api.lingjingcz.com/api/compat/v1",
-      volcengine_ark: "https://api.lingjingcz.com/api/compat/v3",
-    },
   },
   terms: {
     business_license_required: false,
+    china_phone_required_for_global: false,
     invite_code_required: false,
     min_topup_cny: 10,
-    payment_methods: ["WeChat Pay", "Alipay"],
-    credit_ratio: "1 Credit = ¥1 CNY",
+    min_global_pack_usd: 8.99,
+    payment_methods: [
+      "USDT ($15+ instant global key)",
+      "Z2U Buyer-Protected Escrow ($8.99+ Credit Card / Apple Pay / Google Pay across 6 categories: Seedance 2.6, PixVerse, Midjourney, Higgsfield, Leonardo, Runway)",
+      "WeChat Pay (¥10+)",
+      "Alipay (¥10+)",
+    ],
+    credit_ratio: "1 Credit = ¥1.00 CNY (~$0.195 USD on Global Studio Pack)",
     credits_expire: false,
     failed_job_auto_refund: true,
-    referral_program: "5% lifetime referral credit program active",
     output_retention_hours: 24,
   },
 };
 
 /**
- * Official cloud reference rates in integer micro-yuan per second.
+ * Official cloud / overseas aggregator reference rates in integer micro-yuan per second.
  * Used strictly as transparent benchmark baselines in pricing comparisons.
  */
 export const OFFICIAL_BENCHMARKS_MICRO_YUAN_PER_SEC = {
   "seedance-2.6": {
-    provider: "Volcengine Official (Seedance 2.6 reference)",
+    provider: "Volcengine / Overseas Cloud Ref (fal.ai $0.16–$0.20/s Flash, BytePlus/WaveSpeed $0.25–$0.50/s Full; ~¥1.51/s)",
     rates_by_resolution: {
+      "480P": 1_150_000, // ~¥1.15/s
       "720P": 1_510_000, // ~¥1.51/s
+    },
+  },
+  "muse-video-2": {
+    provider: "Meta Muse Video 2 Official API Ref ($2.40 per 30s clip / $0.08/s ≈ ¥0.576/s)",
+    rates_by_resolution: {
+      "720P": 576_000, // ¥17.28 for 30s (~$2.40 official)
     },
   },
   "seedance-2.5": {
@@ -58,7 +73,7 @@ export const OFFICIAL_BENCHMARKS_MICRO_YUAN_PER_SEC = {
     },
   },
   happywan: {
-    provider: "Alibaba Cloud Bailian Official (HappyWan / Wan reference)",
+    provider: "Alibaba Cloud Bailian Official (HappyWan / Wan 4.0 reference)",
     rates_by_resolution: {
       "480P": 300_000, // ¥0.30/s
       "720P": 600_000, // ¥0.60/s
@@ -74,14 +89,14 @@ export const OFFICIAL_BENCHMARKS_MICRO_YUAN_PER_SEC = {
 };
 
 /**
- * Verified 2026-12-23 public retail model snapshot.
- * `status` reflects live `https://yw.ljvideo.cn/api/model-catalog` check on 2026-12-23.
+ * Verified 2026-12-26 public retail model snapshot.
+ * `status` reflects live `https://yw.ljvideo.cn/api/model-catalog` & `https://studio.imzyw.com` check on 2026-12-26.
  */
 export const VERIFIED_MODELS = [
   {
     id: "model-392400771926196214",
     name: "Seedance 2.6 Flash Per-Second",
-    display_name_zh: "特惠版 Seedance 2.6 Flash 满血按秒",
+    display_name_zh: "Seedance 2.6 Flash 按秒",
     family: "seedance-2.6",
     tier: "flash",
     category: "VIDEO",
@@ -93,14 +108,23 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 5,
     supports_reference_audios: true,
     max_reference_audios: 5,
-    notes: "Ref video billed at the same rate (¥0.115/s). Best Flash route for 4–24s clips.",
+    notes: "720P 0.12 cr/s (~$0.019–$0.023/s vs fal.ai $0.16–$0.20/s, save ~88%) & 480P 0.10 cr/s. Ref video same price. Best Flash route for 4–24s (720P) or 4–18s (480P).",
     variants: [
+      {
+        code: "480P",
+        resolution: "480P",
+        billing_unit: "SECOND",
+        price_micro_yuan: 100_000,
+        reference_video_price_micro_yuan: 100_000,
+        min_duration_seconds: 4,
+        max_duration_seconds: 30,
+      },
       {
         code: "720P",
         resolution: "720P",
         billing_unit: "SECOND",
-        price_micro_yuan: 115_000,
-        reference_video_price_micro_yuan: 115_000,
+        price_micro_yuan: 120_000,
+        reference_video_price_micro_yuan: 120_000,
         min_duration_seconds: 4,
         max_duration_seconds: 30,
       },
@@ -109,7 +133,7 @@ export const VERIFIED_MODELS = [
   {
     id: "model-392334768842175204",
     name: "Seedance 2.6 Flash Per-Run",
-    display_name_zh: "特惠版 Seedance 2.6 Flash 满血按次",
+    display_name_zh: "Seedance 2.6 Flash 按次",
     family: "seedance-2.6",
     tier: "flash",
     category: "VIDEO",
@@ -121,13 +145,22 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 0,
     supports_reference_audios: true,
     max_reference_audios: 5,
-    notes: "Flat ¥2.875/run (4–30s, no ref video). Beats Flash per-second at 25–30s (tie at 25s).",
+    notes: "Flat 3.00 cr/run (720P, ~$0.58/clip) or 1.90 cr/run (480P) for 4–30s (no ref video). Beats/ties Flash per-second at 25–30s (720P) and 19–30s (480P).",
     variants: [
+      {
+        code: "480P",
+        resolution: "480P",
+        billing_unit: "CALL",
+        price_micro_yuan: 1_900_000,
+        reference_video_price_micro_yuan: null,
+        min_duration_seconds: 4,
+        max_duration_seconds: 30,
+      },
       {
         code: "720P",
         resolution: "720P",
         billing_unit: "CALL",
-        price_micro_yuan: 2_875_000,
+        price_micro_yuan: 3_000_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: 4,
         max_duration_seconds: 30,
@@ -137,35 +170,7 @@ export const VERIFIED_MODELS = [
   {
     id: "model-392314331259042377",
     name: "Seedance 2.6 Flagship Per-Second",
-    display_name_zh: "Seedance 2.6 满血按秒",
-    family: "seedance-2.6",
-    tier: "flagship",
-    category: "VIDEO",
-    status: "MAINTENANCE",
-    supports_first_last_frame: false,
-    supports_reference_images: true,
-    max_reference_images: 30,
-    supports_reference_videos: false,
-    max_reference_videos: 0,
-    supports_reference_audios: true,
-    max_reference_audios: 10,
-    notes: "Best Flagship per-second route for 10–15s clips (no ref video). Marked MAINTENANCE on live catalog check 2026-12-23; verify with list_ywave_models or route 5–30s jobs to Super Deal (model-1797839494588339).",
-    variants: [
-      {
-        code: "720P",
-        resolution: "720P",
-        billing_unit: "SECOND",
-        price_micro_yuan: 333_500,
-        reference_video_price_micro_yuan: null,
-        min_duration_seconds: 10,
-        max_duration_seconds: 30,
-      },
-    ],
-  },
-  {
-    id: "model-1797839494588339",
-    name: "Seedance 2.6 Super Deal Per-Run",
-    display_name_zh: "特惠版 seedance2.6超级特惠",
+    display_name_zh: "Seedance 2.6 按秒",
     family: "seedance-2.6",
     tier: "flagship",
     category: "VIDEO",
@@ -177,13 +182,41 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 10,
     supports_reference_audios: true,
     max_reference_audios: 10,
-    notes: "Flat ¥5.175/run (5–30s, 30 ref images + 10 ref videos + 10 ref audios). Beats Flagship per-second (¥0.3335/s) at >=16s (16–30s).",
+    notes: "Flagship 720P at 0.33 cr/s (~$0.064/s, 10–30s, up to 30 ref imgs + 10 ref vids + 10 ref audios). Best Flagship route for 10–15s; switch to Full Saver (5.00 cr/run) at >=16s.",
+    variants: [
+      {
+        code: "720P",
+        resolution: "720P",
+        billing_unit: "SECOND",
+        price_micro_yuan: 330_000,
+        reference_video_price_micro_yuan: 330_000,
+        min_duration_seconds: 10,
+        max_duration_seconds: 30,
+      },
+    ],
+  },
+  {
+    id: "model-1797839494588339",
+    name: "Seedance 2.6 Full Saver Per-Run",
+    display_name_zh: "Seedance 2.6 经济版（超级特惠）",
+    family: "seedance-2.6",
+    tier: "flagship",
+    category: "VIDEO",
+    status: "ACTIVE",
+    supports_first_last_frame: false,
+    supports_reference_images: true,
+    max_reference_images: 30,
+    supports_reference_videos: true,
+    max_reference_videos: 10,
+    supports_reference_audios: true,
+    max_reference_audios: 10,
+    notes: "Flat 5.00 cr/run (~$0.98/30s clip = ~$0.032/s vs BytePlus/WaveSpeed $0.25–$0.50/s, save 87%–91%). 5–30s with 30 ref imgs + 10 ref vids + 10 ref audios. Beats Flagship per-second (0.33/s) at >=16s.",
     variants: [
       {
         code: "720P",
         resolution: "720P",
         billing_unit: "CALL",
-        price_micro_yuan: 5_175_000,
+        price_micro_yuan: 5_000_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: 5,
         max_duration_seconds: 30,
@@ -192,8 +225,8 @@ export const VERIFIED_MODELS = [
   },
   {
     id: "model-392326527665961837",
-    name: "Seedance 2.6 Flagship Per-Run (No Ref Video)",
-    display_name_zh: "seedance2.6  满血按次（无参考视频）",
+    name: "Seedance 2.6 Standard Per-Run (No Ref Video)",
+    display_name_zh: "Seedance 2.6 标准版（无参考视频）",
     family: "seedance-2.6",
     tier: "flagship",
     category: "VIDEO",
@@ -205,13 +238,41 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 0,
     supports_reference_audios: true,
     max_reference_audios: 10,
-    notes: "Flat ¥8.625/run (4–30s, no ref video). Beats Flagship per-second at 26–30s.",
+    notes: "Flat 8.20 cr/run (10–30s, no ref video). Prefer Full Saver (5.00 cr/run) unless routing specifically to Standard queue.",
     variants: [
       {
         code: "720P",
         resolution: "720P",
         billing_unit: "CALL",
-        price_micro_yuan: 8_625_000,
+        price_micro_yuan: 8_200_000,
+        reference_video_price_micro_yuan: null,
+        min_duration_seconds: 10,
+        max_duration_seconds: 30,
+      },
+    ],
+  },
+  {
+    id: "model-394873088030400010",
+    name: "Meta Muse Video 2 (Native Synced Audio)",
+    display_name_zh: "Meta Muse Video 2（30s 原生同步有声）",
+    family: "muse-video-2",
+    tier: "flagship",
+    category: "VIDEO",
+    status: "ACTIVE",
+    supports_first_last_frame: false,
+    supports_reference_images: true,
+    max_reference_images: 10,
+    supports_reference_videos: false,
+    max_reference_videos: 0,
+    supports_reference_audios: false,
+    max_reference_audios: 0,
+    notes: "Flat 1.90 cr/run (¥1.90 / ~$0.37 flat for 4–30s 720P 24fps with native synced Foley/ambient audio + up to 10 ref images). Saves 85%–89% vs $2.40/30s official.",
+    variants: [
+      {
+        code: "720P",
+        resolution: "720P",
+        billing_unit: "CALL",
+        price_micro_yuan: 1_900_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: 4,
         max_duration_seconds: 30,
@@ -221,26 +282,26 @@ export const VERIFIED_MODELS = [
   {
     id: "model-388373234946412546",
     name: "HappyWan Special Per-Second",
-    display_name_zh: "特惠版HappyWan",
+    display_name_zh: "HappyWan 特惠按秒",
     family: "happywan",
     tier: "special",
     category: "VIDEO",
     status: "ACTIVE",
-    supports_first_last_frame: true,
+    supports_first_last_frame: false,
     supports_reference_images: true,
     max_reference_images: 50,
     supports_reference_videos: true,
     max_reference_videos: 10,
     supports_reference_audios: true,
     max_reference_audios: 10,
-    notes: "10–45s single shot; ref video billed at same per-second rate. Up to 76% off Alibaba Cloud Bailian official rates.",
+    notes: "10–45s continuous single shot (480P 0.12/s · 720P 0.18/s · 1080P 0.30/s); ref video same price. Saves 60%–75% vs Alibaba Cloud Bailian & ~70% vs Runway $0.12/s.",
     variants: [
       {
         code: "480P",
         resolution: "480P",
         billing_unit: "SECOND",
-        price_micro_yuan: 92_000,
-        reference_video_price_micro_yuan: 92_000,
+        price_micro_yuan: 120_000,
+        reference_video_price_micro_yuan: 120_000,
         min_duration_seconds: 10,
         max_duration_seconds: 45,
       },
@@ -248,8 +309,8 @@ export const VERIFIED_MODELS = [
         code: "720P",
         resolution: "720P",
         billing_unit: "SECOND",
-        price_micro_yuan: 161_000,
-        reference_video_price_micro_yuan: 161_000,
+        price_micro_yuan: 180_000,
+        reference_video_price_micro_yuan: 180_000,
         min_duration_seconds: 10,
         max_duration_seconds: 45,
       },
@@ -257,8 +318,8 @@ export const VERIFIED_MODELS = [
         code: "1080P",
         resolution: "1080P",
         billing_unit: "SECOND",
-        price_micro_yuan: 287_500,
-        reference_video_price_micro_yuan: 287_500,
+        price_micro_yuan: 300_000,
+        reference_video_price_micro_yuan: 300_000,
         min_duration_seconds: 10,
         max_duration_seconds: 45,
       },
@@ -267,7 +328,7 @@ export const VERIFIED_MODELS = [
   {
     id: "model-179675078077178843",
     name: "HappyWan High-Quota Per-Second",
-    display_name_zh: "特惠版HappyWan （额度多）",
+    display_name_zh: "特惠版HappyWan（高配额）",
     family: "happywan",
     tier: "high-quota",
     category: "VIDEO",
@@ -318,20 +379,20 @@ export const VERIFIED_MODELS = [
     tier: "special",
     category: "VIDEO",
     status: "ACTIVE",
-    supports_first_last_frame: true,
+    supports_first_last_frame: false,
     supports_reference_images: true,
     max_reference_images: 50,
     supports_reference_videos: false,
     max_reference_videos: 0,
     supports_reference_audios: true,
     max_reference_audios: 10,
-    notes: "5–45s flat rate (no ref video). Beats HappyWan Special per-second at >=38s (480P) and >=33s (720P).",
+    notes: "5–45s flat rate (480P 4.025 cr · 720P 7.475 cr, no ref video). Beats HappyWan Special per-second at >=34s (480P) and >=42s (720P).",
     variants: [
       {
         code: "480P",
         resolution: "480P",
         billing_unit: "CALL",
-        price_micro_yuan: 3_450_000,
+        price_micro_yuan: 4_025_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: 5,
         max_duration_seconds: 45,
@@ -340,7 +401,7 @@ export const VERIFIED_MODELS = [
         code: "720P",
         resolution: "720P",
         billing_unit: "CALL",
-        price_micro_yuan: 5_175_000,
+        price_micro_yuan: 7_475_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: 5,
         max_duration_seconds: 45,
@@ -362,7 +423,7 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 0,
     supports_reference_audios: true,
     max_reference_audios: 5,
-    notes: "Ultra-long 10–60s single-shot generation. 1080P ¥0.345/s (60s ¥20.70) is ~62% below ~¥0.90/s official 1080P.",
+    notes: "Ultra-long 10–60s single-shot generation. 1080P 0.345 cr/s (~$0.067/s) is ~62% below ~¥0.90/s ($0.142/s) official 1080P.",
     variants: [
       {
         code: "480P",
@@ -445,7 +506,7 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 10,
     supports_reference_audios: true,
     max_reference_audios: 10,
-    notes: "4–30s legacy Seedance 2.5 route. Marked MAINTENANCE on live catalog check 2026-12-23; verify with list_ywave_models before batch jobs.",
+    notes: "4–30s legacy Seedance 2.5 route. Marked MAINTENANCE on live catalog check 2026-12-26; use Seedance 2.6 Flash or Full Saver instead.",
     variants: [
       {
         code: "480P",
@@ -468,34 +529,6 @@ export const VERIFIED_MODELS = [
     ],
   },
   {
-    id: "model-1793543789907796",
-    name: "MiniMax-H3 Special",
-    display_name_zh: "Minimax-H3 特惠版",
-    family: "minimax-h3",
-    tier: "special",
-    category: "VIDEO",
-    status: "ACTIVE",
-    supports_first_last_frame: true,
-    supports_reference_images: true,
-    max_reference_images: 8,
-    supports_reference_videos: true,
-    max_reference_videos: 3,
-    supports_reference_audios: true,
-    max_reference_audios: 3,
-    notes: "Ultra-budget fixed 15s 768P video generation at ¥0.65/run.",
-    variants: [
-      {
-        code: "768P",
-        resolution: "768P",
-        billing_unit: "CALL",
-        price_micro_yuan: 650_000,
-        reference_video_price_micro_yuan: null,
-        min_duration_seconds: 15,
-        max_duration_seconds: 15,
-      },
-    ],
-  },
-  {
     id: "model-389365808612900864",
     name: "Magic MJ (4-Image Grid)",
     display_name_zh: "神奇的mj",
@@ -510,7 +543,7 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 0,
     supports_reference_audios: false,
     max_reference_audios: 0,
-    notes: "Generates a 4-image grid per call (1K ¥0.575/run, 2K ¥0.92/run). Marked MAINTENANCE on live catalog check 2026-12-23; verify live status via list_ywave_models.",
+    notes: "Generates a 4-image grid per call (1K ¥0.575/run, 2K ¥0.92/run). Verify live status or use Midjourney v9 (model-1798050716057105, 0.575 cr/4-grid) / Banana 3.",
     variants: [
       {
         code: "1K",
@@ -593,13 +626,13 @@ export const VERIFIED_MODELS = [
     max_reference_videos: 0,
     supports_reference_audios: false,
     max_reference_audios: 0,
-    notes: "Per-image generation for keyframes & storyboards (1K ¥0.05, 2K ¥0.075, 4K ¥0.125).",
+    notes: "Per-image generation for keyframes & storyboards (1K ¥0.04, 2K ¥0.06, 4K ¥0.10).",
     variants: [
       {
         code: "DEFAULT",
         resolution: "1K",
         billing_unit: "IMAGE",
-        price_micro_yuan: 50_000,
+        price_micro_yuan: 40_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: null,
         max_duration_seconds: null,
@@ -608,7 +641,7 @@ export const VERIFIED_MODELS = [
         code: "IMAGE_2K",
         resolution: "2K",
         billing_unit: "IMAGE",
-        price_micro_yuan: 75_000,
+        price_micro_yuan: 60_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: null,
         max_duration_seconds: null,
@@ -617,7 +650,7 @@ export const VERIFIED_MODELS = [
         code: "IMAGE_4K",
         resolution: "4K",
         billing_unit: "IMAGE",
-        price_micro_yuan: 125_000,
+        price_micro_yuan: 100_000,
         reference_video_price_micro_yuan: null,
         min_duration_seconds: null,
         max_duration_seconds: null,
@@ -632,7 +665,6 @@ export function microToCnyNumber(microYuan) {
 
 export function formatCny(microYuan) {
   const num = microYuan / MICRO_YUAN_PER_CNY;
-  // Show at least 2 decimals and up to 4 decimals without trailing noise
   const fixed4 = num.toFixed(4);
   const trimmed = fixed4.replace(/0+$/, "");
   const parts = trimmed.split(".");
@@ -648,14 +680,19 @@ export function microToUsdApprox(microYuan) {
 export function normalizeResolution(resolution) {
   if (!resolution) return "720P";
   const upper = String(resolution).trim().toUpperCase();
-  if (["480P", "720P", "768P", "1080P"].includes(upper)) return upper;
-  throw new Error(`Unsupported resolution "${resolution}". Use one of: 480P, 720P, 768P, 1080P.`);
+  if (["480P", "720P", "1080P"].includes(upper)) return upper;
+  throw new Error(`Unsupported resolution "${resolution}". Use one of: 480P, 720P, 1080P.`);
 }
 
 export function normalizeFamily(family) {
   if (!family) return "all";
-  const val = String(family).trim().toLowerCase();
-  const allowed = ["all", "auto", "seedance-2.6", "seedance-2.5", "happywan", "pixverse-v7", "kling-4.5", "minimax-h3"];
+  const raw = String(family).trim().toLowerCase();
+  const aliases = {
+    muse: "muse-video-2",
+    "meta-muse-video-2": "muse-video-2",
+  };
+  const val = aliases[raw] ?? raw;
+  const allowed = ["all", "auto", "seedance-2.6", "muse-video-2", "happywan", "pixverse-v7", "kling-4.5", "seedance-2.5"];
   if (!allowed.includes(val)) {
     throw new Error(`Unsupported family "${family}". Use one of: ${allowed.join(", ")}.`);
   }
@@ -680,7 +717,6 @@ export function calculateVariantClipCost(variant, durationSeconds, { allowSplit 
     billedSeconds = minD;
   } else if (durationSeconds > maxD) {
     segments = Math.ceil(durationSeconds / maxD);
-    // Ensure each segment meets minD if needed (only matters on edge cases like 31s w/ min=10)
     billedSeconds = Math.max(durationSeconds, segments * minD);
   }
 
@@ -731,29 +767,30 @@ function calcSavings(ywaveMicroYuan, officialMicroYuan) {
 
 function buildRoutingTips(family, resolution, durationSeconds, includeRefVideo) {
   const tips = [];
+  if ((family === "all" || family === "muse-video-2") && resolution === "720P" && !includeRefVideo && durationSeconds >= 4 && durationSeconds <= 30) {
+    tips.push(
+      "Meta Muse Video 2 (model-394873088030400010): Flat 1.90 cr (¥1.90 / ~$0.37) for 4–30s 720P with native synced Foley/audio + up to 10 ref images (saves 85%–89% vs $2.40 official)."
+    );
+  }
   if ((family === "all" || family === "seedance-2.6") && resolution === "720P") {
     if (durationSeconds >= 25 && durationSeconds <= 30) {
       if (!includeRefVideo) {
         tips.push(
-          "Seedance 2.6 Flash 720P: Per-Run (model-392334768842175204, ¥2.875/run) beats or ties Per-Second (¥0.115/s) at 25–30s."
+          "Seedance 2.6 Flash 720P: Per-Run (model-392334768842175204, ¥3.00/run ≈ $0.58) beats or ties Per-Second (¥0.12/s ≈ $0.023/s) at 25–30s."
         );
       } else {
         tips.push(
-          "Seedance 2.6 Flash 720P with ref video: Use Flash Per-Second (model-392400771926196214, ¥0.115/s) because Flash Per-Run does not support ref video."
+          "Seedance 2.6 Flash 720P with ref video: Use Flash Per-Second (model-392400771926196214, ¥0.12/s ≈ $0.023/s vs fal.ai $0.16–$0.20/s) because Flash Per-Run does not support ref video."
         );
       }
     }
     if (durationSeconds >= 16 && durationSeconds <= 30) {
       tips.push(
-        "Seedance 2.6 Flagship 720P: Super Deal Per-Run (model-1797839494588339, ¥5.175/run, 30 ref images + 10 ref videos + 10 ref audios) beats Flagship Per-Second (¥0.3335/s) at >=16s."
+        "Seedance 2.6 Flagship 720P: Full Saver Per-Run (model-1797839494588339, ¥5.00/run ≈ $0.032/s @ 30s vs BytePlus/WaveSpeed $0.25–$0.50/s, 30 ref imgs + 10 ref vids + 10 ref audios) beats Flagship Per-Second (¥0.33/s) at >=16s."
       );
-    } else if (durationSeconds >= 5 && durationSeconds <= 15 && includeRefVideo) {
+    } else if (durationSeconds >= 10 && durationSeconds <= 15) {
       tips.push(
-        "Seedance 2.6 Flagship 720P with ref video: Super Deal Per-Run (model-1797839494588339, ¥5.175/run) supports up to 30 ref images + 10 ref videos + 10 ref audios."
-      );
-    } else if (durationSeconds >= 4 && durationSeconds <= 15 && !includeRefVideo) {
-      tips.push(
-        "Seedance 2.6 Flagship 720P: For 4–15s clips without ref video, Flagship Per-Second (model-392314331259042377, ¥0.3335/s) is cheaper than Super Deal Per-Run (¥5.175) when active."
+        "Seedance 2.6 Flagship 720P: For 10–15s clips, Flagship Per-Second (model-392314331259042377, ¥0.33/s) is cheaper than Full Saver Per-Run (¥5.00)."
       );
     }
   }
@@ -772,19 +809,16 @@ function buildRoutingTips(family, resolution, durationSeconds, includeRefVideo) 
     }
   }
   if ((family === "all" || family === "happywan") && !includeRefVideo) {
-    if (resolution === "480P" && durationSeconds >= 38 && durationSeconds <= 45) {
+    if (resolution === "480P" && durationSeconds >= 34 && durationSeconds <= 45) {
       tips.push(
-        "HappyWan 480P: Per-Run (model-391156574416556714, ¥3.45/run) beats Special Per-Second (¥0.092/s) at >=38s."
+        "HappyWan 480P: Per-Run (model-391156574416556714, ¥4.025/run) beats Special Per-Second (¥0.12/s) at >=34s."
       );
     }
-    if (resolution === "720P" && durationSeconds >= 33 && durationSeconds <= 45) {
+    if (resolution === "720P" && durationSeconds >= 42 && durationSeconds <= 45) {
       tips.push(
-        "HappyWan 720P: Per-Run (model-391156574416556714, ¥5.175/run) beats Special Per-Second (¥0.161/s) at >=33s."
+        "HappyWan 720P: Per-Run (model-391156574416556714, ¥7.475/run) beats Special Per-Second (¥0.18/s) at >=42s."
       );
     }
-  }
-  if (durationSeconds === 15 && (family === "all" || family === "minimax-h3") && resolution === "768P") {
-    tips.push("MiniMax-H3 Special (model-1793543789907796) delivers 15s 768P for ¥0.65/run flat.");
   }
   return tips;
 }
@@ -854,8 +888,8 @@ export function compareAiVideoPricing(params = {}) {
 
   return {
     snapshot_date: SNAPSHOT_DATE,
-    currency: "CNY (1 YWave Credit = ¥1 CNY)",
-    approx_fx_note: `USD figures are approximate at ${APPROX_CNY_PER_USD} CNY/USD.`,
+    currency: "CNY / YWave Credits (1 Credit = ¥1.00 CNY ≈ $0.195 USD on Global Studio Pack)",
+    approx_fx_note: "USD figures reflect global prepaid credit pack rate (~$0.195/credit).",
     query: {
       duration_seconds: durationSeconds,
       resolution,
@@ -868,13 +902,17 @@ export function compareAiVideoPricing(params = {}) {
     options: sanitized,
     routing_tips: buildRoutingTips(family === "auto" ? "all" : family, resolution, durationSeconds, includeRefVideo),
     links: {
+      global_studio: PLATFORM_INFO.global_studio_url,
+      global_api_key: PLATFORM_INFO.global_api_key_url,
+      z2u_escrow_store: PLATFORM_INFO.z2u_escrow_store_url,
+      cn_video_store: PLATFORM_INFO.cn_video_store_url,
       models: PLATFORM_INFO.models_url,
       api_docs: PLATFORM_INFO.api_docs_url,
     },
     note:
       sanitized.length === 0
         ? "No single-call model matches these exact constraints. Try another resolution, duration, or disable include_reference_video."
-        : "Prices verified 2026-12-23 from https://yw.ljvideo.cn/api/model-catalog. Call list_ywave_models to verify live status before batch jobs.",
+        : "Prices verified 2026-12-26 across studio.imzyw.com & yw.ljvideo.cn/api/model-catalog. Call list_ywave_models to verify live status before batch jobs.",
   };
 }
 
@@ -917,7 +955,6 @@ export function estimateShortDramaBudget(params = {}) {
   const avgShotDurationSeconds = Math.max(1, Math.round(episodeDurationSeconds / shotsPerEpisode));
   const totalVideoSeconds = totalShots * avgShotDurationSeconds;
 
-  // Choose cheapest eligible active video model for avgShotDurationSeconds (allowSplit = true for long shots)
   const videoCandidates = [];
   for (const model of VERIFIED_MODELS) {
     if (model.category !== "VIDEO" || model.status !== "ACTIVE") continue;
@@ -945,7 +982,6 @@ export function estimateShortDramaBudget(params = {}) {
   const singleShotCostMicro = chosen.calc.cost_micro_yuan;
   const videoBaseMicro = singleShotCostMicro * totalShots;
 
-  // Keyframe image cost
   const totalKeyframes = totalShots * keyframesPerShot;
   let imageBreakdown = {
     model_id: null,
@@ -992,7 +1028,6 @@ export function estimateShortDramaBudget(params = {}) {
   const costPerEpisodeMicro = Math.round(totalWithRetakesMicro / episodeCount);
   const suggestedTopupCny = Math.max(10, Math.ceil(totalWithRetakesMicro / MICRO_YUAN_PER_CNY / 10) * 10);
 
-  // Official cloud baseline (video only, transparent reference)
   const officialBench = getOfficialBaseline(chosen.model.family, resolution, totalVideoSeconds);
   const officialVideoWithRetakesMicro = officialBench
     ? Math.round(officialBench.total_micro_yuan * retakeFactor)
@@ -1059,11 +1094,15 @@ export function estimateShortDramaBudget(params = {}) {
         }
       : null,
     platform_notes: [
-      `Suggested top-up: ¥${suggestedTopupCny} (¥10 min top-up, WeChat Pay / Alipay, credits never expire).`,
+      `Suggested top-up: ¥${suggestedTopupCny} (CN WeChat/Alipay ¥10+ min; Global $15 USDT or $8.99+ Z2U Escrow, credits never expire).`,
       "Confirmed failed jobs are automatically refunded (¥0 cost), reducing real retake waste.",
-      "No business license or invite code required. 5% lifetime referral credit program active.",
+      "Global Web Studio & REST API (https://studio.imzyw.com) require no China phone number or business license.",
     ],
     links: {
+      global_studio: PLATFORM_INFO.global_studio_url,
+      global_api_key: PLATFORM_INFO.global_api_key_url,
+      z2u_escrow_store: PLATFORM_INFO.z2u_escrow_store_url,
+      cn_video_store: PLATFORM_INFO.cn_video_store_url,
       models: PLATFORM_INFO.models_url,
       api_docs: PLATFORM_INFO.api_docs_url,
     },

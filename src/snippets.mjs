@@ -371,9 +371,13 @@ export function generateApiSnippet(params = {}) {
     throw new Error("duration_seconds must be an integer between 1 and 60.");
   }
 
-  const baseUrl = PLATFORM_INFO.endpoints[region][protocol];
+  const isGlobal = region === "global";
+  const effectiveProtocol = isGlobal ? "native" : protocol;
+  const baseUrl = isGlobal
+    ? PLATFORM_INFO.endpoints.global.native
+    : PLATFORM_INFO.endpoints.china[protocol];
   const isImage = isImageModel(modelId);
-  const args = { baseUrl, protocol, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage };
+  const args = { baseUrl, protocol: effectiveProtocol, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage };
 
   let code = "";
   if (language === "python") code = buildPythonSnippet(args);
@@ -382,15 +386,24 @@ export function generateApiSnippet(params = {}) {
 
   return {
     language,
-    protocol,
+    protocol: effectiveProtocol,
+    requested_protocol: protocol,
     region,
     base_url: baseUrl,
-    auth_header: protocol === "native" ? "X-API-Key: $YWAVE_API_KEY" : "Authorization: Bearer $YWAVE_API_KEY",
+    auth_header: effectiveProtocol === "native" ? "X-API-Key: $YWAVE_API_KEY" : "Authorization: Bearer $YWAVE_API_KEY",
     env_var: "YWAVE_API_KEY",
     model_id: modelId,
     media_type: isImage ? "IMAGE" : "VIDEO",
+    ...(isGlobal && protocol !== "native"
+      ? {
+          protocol_note:
+            "Global white-label gateway (https://studio.imzyw.com/api/open/v1) exposes the unified /api/open/v1 REST endpoint (accepts X-API-Key or Authorization: Bearer); /api/compat/v1 and /api/compat/v3 are domestic compatibility routes on https://yw.ljvideo.cn.",
+        }
+      : {}),
     idempotency_tip: "Always pass a deterministic Idempotency-Key per shot so network retries never double-charge.",
     persistence_tip: "Download and persist finished media within 24 hours of task SUCCESS.",
+    global_studio_url: PLATFORM_INFO.global_studio_url,
+    global_api_key_url: PLATFORM_INFO.global_api_key_url,
     docs_url: PLATFORM_INFO.api_docs_url,
     models_url: PLATFORM_INFO.models_url,
     code,
