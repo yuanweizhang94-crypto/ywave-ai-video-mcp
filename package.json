@@ -1,7 +1,7 @@
 {
   "name": "ywave-ai-video-mcp",
-  "version": "1.2.0",
-  "description": "Zero-dependency MCP server for comparing AI video API pricing — Seedance 2.6 ($0.02/s, save 85%+ vs fal.ai & BytePlus), Meta Muse Video 2 (30s Native Audio ~$0.37 / ¥1.90), PixVerse V7 (60s), HappyWan (45s) & Kling 4.5 — estimating short-drama budgets, browsing live models, and generating code snippets.",
+  "version": "1.3.0",
+  "description": "Zero-dependency MCP server for live YWave AI video API pricing (Seedance 2.6 $0.037–$0.044/s, save 75%–80% vs Western APIs, HappyWan 2–45s, PixVerse V7 60s, Kling 4.5, YW Image 2.6 Fast, Nano Banana 3), short-drama budgeting, 12h live health auto-routing, and studio.imzyw.com snippets.",
   "type": "module",
   "main": "./src/server.mjs",
   "bin": {
@@ -28,13 +28,12 @@
     "ai-video",
     "ai-video-api",
     "seedance-2-6",
-    "meta-muse-video-2",
-    "muse-video-2",
     "happywan",
     "pixverse-v7",
     "kling-4-5",
-    "fal-ai-alternative",
-    "volcengine-ark",
+    "yw-image-2-6",
+    "nano-banana-3",
+    "health-routing",
     "cursor-mcp",
     "claude-desktop",
     "ywave"

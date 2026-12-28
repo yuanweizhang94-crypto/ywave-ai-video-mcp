@@ -2,11 +2,9 @@
 /**
  * YWave AI Video MCP Server (Zero-dependency Node.js ESM, MCP stdio JSON-RPC 2.0)
  *
- * Supports both:
- *  - Newline-delimited JSON framing (MCP stdio 2024-11-05 / 2025-03-26+)
- *  - Content-Length header framing (LSP / legacy MCP stdio clients)
- *
- * Automatically mirrors the framing mode used by the connected client.
+ * Synced 2026-12-28 with unified global gateway:
+ *   REST API:         https://studio.imzyw.com/api/open/v1
+ *   Live 12h Health:  https://studio.imzyw.com/api/public/models
  */
 import {
   PLATFORM_INFO,
@@ -14,13 +12,13 @@ import {
   VERIFIED_MODELS,
   compareAiVideoPricing,
   estimateShortDramaBudget,
-  formatCny,
-  microToCnyNumber,
+  formatCredits,
+  microToNumber,
 } from "./pricing-data.mjs";
 import { generateApiSnippet } from "./snippets.mjs";
 
 const SERVER_NAME = "ywave-ai-video-mcp";
-const SERVER_VERSION = "1.2.0";
+const SERVER_VERSION = "1.3.0";
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
 const LIVE_CATALOG_TIMEOUT_MS = 6000;
@@ -29,208 +27,74 @@ const TOOLS = [
   {
     name: "compare_ai_video_pricing",
     description:
-      "Compare verified YWave public retail pricing (per-second vs per-run routes) across Seedance 2.6 ($0.02/s, save 85%+ vs fal.ai & BytePlus), Meta Muse Video 2 (30s Native Synced Audio ~$0.37 / ¥1.90 flat), HappyWan (45s), PixVerse V7 (60s), Kling 4.5, and Seedance 2.5 against official cloud rates.",
+      "Compare live YWave credit pricing (synced 2026-12-28 from https://studio.imzyw.com/api/public/models) across Seedance 2.6 Flash ($0.037–$0.044/s, save 75%–80% vs Western APIs), Seedance 2.6 Pro Saver, HappyWan (Promo & Per-Sec, 2–45s), PixVerse V7 (60s), Kling 4.5 (4–45s), and Seedance 2.5.",
     inputSchema: {
       type: "object",
       properties: {
-        duration_seconds: {
-          type: "integer",
-          minimum: 1,
-          maximum: 180,
-          default: 15,
-          description: "Target clip duration in seconds.",
-        },
-        resolution: {
-          type: "string",
-          enum: ["480P", "720P", "1080P"],
-          default: "720P",
-          description: "Target video resolution tier.",
-        },
-        family: {
-          type: "string",
-          enum: ["all", "seedance-2.6", "muse-video-2", "happywan", "pixverse-v7", "kling-4.5", "seedance-2.5"],
-          default: "all",
-          description: "Optional model family filter.",
-        },
-        include_reference_video: {
-          type: "boolean",
-          default: false,
-          description: "When true, only include models that accept reference video input.",
-        },
-        include_maintenance: {
-          type: "boolean",
-          default: false,
-          description: "When true, include models marked MAINTENANCE in the 2026-12-26 snapshot.",
-        },
+        duration_seconds: { type: "integer", minimum: 1, maximum: 180, default: 15, description: "Target clip duration in seconds." },
+        resolution: { type: "string", enum: ["480P", "720P", "1080P"], default: "720P", description: "Target video resolution tier." },
+        family: { type: "string", enum: ["all", "seedance-2.6", "happywan", "pixverse-v7", "kling-4.5", "seedance-2.5"], default: "all", description: "Optional model family filter." },
+        pack: { type: "string", enum: ["studio", "creator", "starter"], default: "studio", description: "Prepaid credit pack for USD conversion." },
+        include_reference_video: { type: "boolean", default: false, description: "When true, only include models that accept reference video input." },
+        exclude_volatile: { type: "boolean", default: false, description: "When true, exclude flash promo pools marked volatilePool=true." },
       },
     },
   },
   {
     name: "estimate_short_drama_budget",
     description:
-      "Estimate total production budget (CNY & approx USD) for an AI short drama, ad batch, or multi-episode series using optimal YWave video routes (splitting long shots if needed) plus optional LJ image2.6 / Banana 3 / Magic MJ keyframes and retake multiplier.",
+      "Estimate total credits & USD budget for an AI short drama, ad batch, or multi-episode series using optimal YWave video routes (splitting long shots if needed) plus optional YW Image 2.6 Fast or Nano Banana 3 keyframes and retake multiplier.",
     inputSchema: {
       type: "object",
       properties: {
-        episode_count: {
-          type: "integer",
-          minimum: 1,
-          maximum: 1000,
-          default: 10,
-          description: "Number of episodes or video deliverables.",
-        },
-        episode_duration_seconds: {
-          type: "integer",
-          minimum: 4,
-          maximum: 3600,
-          default: 60,
-          description: "Target runtime per episode in seconds.",
-        },
-        shots_per_episode: {
-          type: "integer",
-          minimum: 1,
-          maximum: 200,
-          default: 4,
-          description: "Number of generated shots per episode.",
-        },
-        keyframes_per_shot: {
-          type: "integer",
-          minimum: 0,
-          maximum: 20,
-          default: 1,
-          description: "Number of storyboard/keyframe images generated per shot.",
-        },
-        retake_factor: {
-          type: "number",
-          minimum: 1,
-          maximum: 10,
-          default: 1.5,
-          description: "Generation retry/selection multiplier (e.g. 1.5 means 50% extra takes).",
-        },
-        resolution: {
-          type: "string",
-          enum: ["480P", "720P", "1080P"],
-          default: "720P",
-          description: "Target video resolution.",
-        },
-        family: {
-          type: "string",
-          enum: ["auto", "seedance-2.6", "muse-video-2", "happywan", "pixverse-v7", "kling-4.5", "seedance-2.5"],
-          default: "auto",
-          description: "Model family preference (auto selects lowest-cost active route).",
-        },
-        prefer_flash: {
-          type: "boolean",
-          default: true,
-          description: "Allow Flash-tier routes (set false to restrict to Flagship/Standard).",
-        },
-        image_model: {
-          type: "string",
-          enum: ["lj-image-2.6", "banana-3", "magic-mj", "none"],
-          default: "lj-image-2.6",
-          description: "Image model used for keyframes.",
-        },
-        image_resolution: {
-          type: "string",
-          enum: ["1K", "2K", "4K"],
-          default: "1K",
-          description: "Keyframe image resolution.",
-        },
-        include_reference_video: {
-          type: "boolean",
-          default: false,
-          description: "Require video model to support reference video input.",
-        },
+        episode_count: { type: "integer", minimum: 1, maximum: 1000, default: 10 },
+        episode_duration_seconds: { type: "integer", minimum: 4, maximum: 3600, default: 60 },
+        shots_per_episode: { type: "integer", minimum: 1, maximum: 200, default: 4 },
+        keyframes_per_shot: { type: "integer", minimum: 0, maximum: 20, default: 1 },
+        retake_factor: { type: "number", minimum: 1, maximum: 10, default: 1.5 },
+        resolution: { type: "string", enum: ["480P", "720P", "1080P"], default: "720P" },
+        family: { type: "string", enum: ["auto", "seedance-2.6", "happywan", "pixverse-v7", "kling-4.5", "seedance-2.5"], default: "auto" },
+        pack: { type: "string", enum: ["studio", "creator", "starter"], default: "studio" },
+        prefer_flash: { type: "boolean", default: true },
+        exclude_volatile: { type: "boolean", default: false },
+        image_model: { type: "string", enum: ["yw-image-2.6-fast", "nano-banana-3", "none"], default: "yw-image-2.6-fast" },
+        image_resolution: { type: "string", enum: ["1K", "2K", "4K"], default: "1K" },
+        include_reference_video: { type: "boolean", default: false },
       },
     },
   },
   {
     name: "list_ywave_models",
     description:
-      "Fetch YWave's live public model catalog (https://yw.ljvideo.cn/api/model-catalog) with automatic offline fallback to the verified 2026-12-26 snapshot. Returns exact model IDs, live ACTIVE/MAINTENANCE status, capabilities, and variant pricing without exposing signed URLs.",
+      "Fetch YWave's live public catalog & 12-hour health metrics (https://studio.imzyw.com/api/public/models) with automatic offline fallback to the 2026-12-28 snapshot. Returns exact model IDs, health.successRate, health.avgDurationSec, statusNote (e.g. Fastest & Stable / Stable / Flash pool · May pause), and volatilePool flags without exposing signed URLs.",
     inputSchema: {
       type: "object",
       properties: {
-        category: {
-          type: "string",
-          enum: ["ALL", "VIDEO", "IMAGE"],
-          default: "ALL",
-          description: "Filter models by media category.",
-        },
-        query: {
-          type: "string",
-          default: "",
-          description: "Optional case-insensitive substring match against model ID or name.",
-        },
-        active_only: {
-          type: "boolean",
-          default: true,
-          description: "When true, return only ACTIVE models.",
-        },
-        include_full_catalog: {
-          type: "boolean",
-          default: false,
-          description: "When true (and live fetch succeeds), return all matching live models instead of prioritizing the 15 curated models.",
-        },
-        offline_only: {
-          type: "boolean",
-          default: false,
-          description: "Skip live network fetch and return the verified 2026-12-26 snapshot directly.",
-        },
+        category: { type: "string", enum: ["ALL", "VIDEO", "IMAGE"], default: "ALL" },
+        query: { type: "string", default: "" },
+        active_only: { type: "boolean", default: true },
+        exclude_volatile: { type: "boolean", default: false },
+        min_success_rate: { type: "number", minimum: 0, maximum: 100, default: 0, description: "Filter out models whose live 12h health.successRate is below this threshold." },
+        include_full_catalog: { type: "boolean", default: false },
+        offline_only: { type: "boolean", default: false },
       },
     },
   },
   {
     name: "generate_api_snippet",
     description:
-      "Generate runnable Python, Node.js, or cURL integration code for YWave Global White-Label Gateway (https://studio.imzyw.com/api/open/v1) or China Direct protocols (/api/open/v1, /api/compat/v1, /api/compat/v3 on yw.ljvideo.cn) with Idempotency-Key retry safety.",
+      "Generate runnable Python, Node.js, or cURL integration code for https://studio.imzyw.com/api/open/v1 with optional live 12h health auto-check (/api/public/models) and Idempotency-Key retry safety.",
     inputSchema: {
       type: "object",
       properties: {
-        language: {
-          type: "string",
-          enum: ["python", "node", "curl"],
-          default: "python",
-          description: "Output programming language.",
-        },
-        protocol: {
-          type: "string",
-          enum: ["native", "new_api", "volcengine_ark"],
-          default: "native",
-          description: "Target YWave protocol (global gateway uses unified native /api/open/v1).",
-        },
-        region: {
-          type: "string",
-          enum: ["china", "global"],
-          default: "global",
-          description: "Global English white-label gateway (https://studio.imzyw.com/api/open/v1) or China direct (https://yw.ljvideo.cn).",
-        },
-        model_id: {
-          type: "string",
-          default: "model-392400771926196214",
-          description: "Exact YWave model code (model-<digits>).",
-        },
-        duration_seconds: {
-          type: "integer",
-          minimum: 1,
-          maximum: 60,
-          default: 15,
-          description: "Video clip duration in seconds (ignored for image models).",
-        },
-        resolution: {
-          type: "string",
-          default: "720p",
-          description: "Resolution tier (e.g. 480p, 720p, 1080p, or 1K/2K/4K for images).",
-        },
-        aspect_ratio: {
-          type: "string",
-          default: "16:9",
-          description: "Output aspect ratio (e.g. 16:9, 9:16, 1:1).",
-        },
-        prompt: {
-          type: "string",
-          description: "Prompt text embedded in the snippet.",
-        },
+        language: { type: "string", enum: ["python", "node", "curl"], default: "python" },
+        protocol: { type: "string", enum: ["native", "new_api", "volcengine_ark"], default: "native", description: "native uses X-API-Key; others emit Authorization: Bearer against unified /api/open/v1." },
+        model_id: { type: "string", default: "model-392400771926196214" },
+        duration_seconds: { type: "integer", minimum: 1, maximum: 60, default: 15 },
+        resolution: { type: "string", default: "720p" },
+        aspect_ratio: { type: "string", default: "16:9" },
+        include_health_check: { type: "boolean", default: true },
+        prompt: { type: "string" },
       },
     },
   },
@@ -240,9 +104,11 @@ function sanitizeSnapshotModel(m) {
   return {
     model_id: m.id,
     name: m.name,
-    display_name: m.display_name_zh,
     category: m.category,
     status: m.status,
+    volatile_pool: Boolean(m.volatile_pool),
+    status_note: { en: m.status_note },
+    health: null,
     supports_first_last_frame: m.supports_first_last_frame,
     supports_reference_images: m.supports_reference_images,
     max_reference_images: m.max_reference_images,
@@ -254,13 +120,13 @@ function sanitizeSnapshotModel(m) {
       code: v.code,
       resolution: v.resolution,
       billing_unit: v.billing_unit,
-      price_cny: microToCnyNumber(v.price_micro_yuan),
+      price_credits: microToNumber(v.price_micro),
       price_formatted:
         v.billing_unit === "SECOND"
-          ? `${formatCny(v.price_micro_yuan)}/s`
+          ? `${formatCredits(v.price_micro)}/s`
           : v.billing_unit === "IMAGE"
-            ? `${formatCny(v.price_micro_yuan)}/image`
-            : `${formatCny(v.price_micro_yuan)}/run`,
+            ? `${formatCredits(v.price_micro)}/img`
+            : `${formatCredits(v.price_micro)}/clip`,
       duration_range_seconds:
         v.min_duration_seconds != null && v.max_duration_seconds != null
           ? `${v.min_duration_seconds}-${v.max_duration_seconds}s`
@@ -272,14 +138,30 @@ function sanitizeSnapshotModel(m) {
 function sanitizeLiveModel(m) {
   const cat = String(m.category || "").toUpperCase();
   const normalizedCategory = cat.startsWith("VIDEO") ? "VIDEO" : cat.startsWith("IMAGE") ? "IMAGE" : cat || "OTHER";
+  const h = m.health
+    ? {
+        window_hours: m.health.windowHours ?? 12,
+        success_rate: m.health.successRate ?? null,
+        avg_duration_sec: m.health.avgDurationSec ?? null,
+      }
+    : null;
+  const note = m.statusNote
+    ? {
+        code: m.statusNote.code ?? null,
+        tier: m.statusNote.tier ?? null,
+        en: m.statusNote.en ?? null,
+        ru: m.statusNote.ru ?? null,
+      }
+    : null;
   return {
     model_id: m.code || (m.id ? `model-${m.id}` : ""),
     name: m.displayName || m.code || "",
-    display_name: m.displayName || "",
     manufacturer: m.manufacturer || null,
     category: normalizedCategory,
-    raw_category: m.category || null,
     status: m.status || "UNKNOWN",
+    volatile_pool: Boolean(m.volatilePool),
+    status_note: note,
+    health: h,
     supports_first_last_frame: Boolean(m.supportsFirstLastFrames || (m.supportsFirstFrame && m.supportsLastFrame)),
     supports_reference_images: Boolean(m.supportsReferenceImages),
     max_reference_images: Number(m.maxReferenceImages ?? 0),
@@ -292,9 +174,8 @@ function sanitizeLiveModel(m) {
           code: v.code || "",
           display_name: v.displayName || v.code || "",
           billing_unit: v.billingUnit || "",
-          price_cny: v.creditsPerUnit != null ? Number(v.creditsPerUnit) : null,
-          reference_video_price_cny:
-            v.referenceVideoUnitPrice != null ? Number(v.referenceVideoUnitPrice) : null,
+          price_credits: v.creditsPerUnit != null ? Number(v.creditsPerUnit) : null,
+          reference_video_price_credits: v.referenceVideoUnitPrice != null ? Number(v.referenceVideoUnitPrice) : null,
           duration_range_seconds:
             v.minDurationSeconds != null && v.maxDurationSeconds != null
               ? `${v.minDurationSeconds}-${v.maxDurationSeconds}s`
@@ -304,14 +185,18 @@ function sanitizeLiveModel(m) {
   };
 }
 
-function filterModels(items, { category, query, activeOnly }) {
+function filterModels(items, { category, query, activeOnly, excludeVolatile, minSuccessRate }) {
   const q = query.trim().toLowerCase();
   return items.filter((item) => {
     if (activeOnly && item.status !== "ACTIVE") return false;
+    if (excludeVolatile && item.volatile_pool) return false;
+    if (minSuccessRate > 0 && item.health && item.health.success_rate != null && item.health.success_rate < minSuccessRate) {
+      return false;
+    }
     if (category === "VIDEO" && item.category !== "VIDEO") return false;
     if (category === "IMAGE" && item.category !== "IMAGE") return false;
     if (q) {
-      const hay = `${item.model_id} ${item.name} ${item.display_name || ""} ${item.manufacturer || ""}`.toLowerCase();
+      const hay = `${item.model_id} ${item.name} ${item.manufacturer || ""} ${item.status_note?.en || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -322,6 +207,8 @@ async function listYwaveModels(params = {}) {
   const category = String(params.category ?? "ALL").trim().toUpperCase();
   const query = String(params.query ?? "");
   const activeOnly = params.active_only !== undefined ? Boolean(params.active_only) : true;
+  const excludeVolatile = Boolean(params.exclude_volatile ?? false);
+  const minSuccessRate = Number(params.min_success_rate ?? 0);
   const includeFullCatalog = Boolean(params.include_full_catalog ?? false);
   const offlineOnly = Boolean(params.offline_only ?? false);
 
@@ -341,9 +228,7 @@ async function listYwaveModels(params = {}) {
         headers: { Accept: "application/json" },
         signal: AbortSignal.timeout(LIVE_CATALOG_TIMEOUT_MS),
       });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       if (!payload || !Array.isArray(payload.data)) {
         throw new Error("Unexpected catalog JSON shape");
@@ -351,7 +236,6 @@ async function listYwaveModels(params = {}) {
       const sanitizedAll = payload.data.map(sanitizeLiveModel);
       totalCatalogCount = sanitizedAll.length;
       liveActiveCount = sanitizedAll.filter((m) => m.status === "ACTIVE").length;
-
       const curatedIds = new Set(VERIFIED_MODELS.map((m) => m.id));
       models = includeFullCatalog || query.trim()
         ? sanitizedAll
@@ -363,7 +247,7 @@ async function listYwaveModels(params = {}) {
     }
   }
 
-  const filtered = filterModels(models, { category, query, activeOnly });
+  const filtered = filterModels(models, { category, query, activeOnly, excludeVolatile, minSuccessRate });
 
   return {
     source,
@@ -373,13 +257,18 @@ async function listYwaveModels(params = {}) {
       total_models_in_source: totalCatalogCount,
       active_models_in_source: liveActiveCount,
       returned_count: filtered.length,
-      scope: includeFullCatalog || query.trim() ? "full_matching" : "curated_15",
+      scope: includeFullCatalog || query.trim() ? "full_matching" : "curated_14",
     },
-    filters: { category, query, active_only: activeOnly },
+    filters: { category, query, active_only: activeOnly, exclude_volatile: excludeVolatile, min_success_rate: minSuccessRate },
     terms: PLATFORM_INFO.terms,
     links: {
-      models: PLATFORM_INFO.models_url,
-      api_docs: PLATFORM_INFO.api_docs_url,
+      global_studio: PLATFORM_INFO.global_studio_url,
+      api_base: PLATFORM_INFO.api_base_url,
+      live_health_api: PLATFORM_INFO.live_catalog_endpoint,
+      telegram_bot: PLATFORM_INFO.telegram_bot_url,
+      api_guide: PLATFORM_INFO.global_api_key_url,
+      tutorials: PLATFORM_INFO.english_tutorials_url,
+      z2u_escrow_store: PLATFORM_INFO.z2u_escrow_store_url,
     },
     models: filtered,
   };
@@ -401,7 +290,7 @@ async function handleToolCall(name, args = {}) {
 }
 
 // --- Dual-mode JSON-RPC stdio transport (newline-delimited JSON & Content-Length) ---
-let detectedFraming = "newline"; // updated dynamically when first request arrives
+let detectedFraming = "newline";
 let inputBuffer = Buffer.alloc(0);
 
 function writeMessage(obj) {
@@ -443,11 +332,7 @@ async function dispatchMessage(rawText) {
 
   const hasId = Object.prototype.hasOwnProperty.call(msg, "id") && msg.id !== undefined;
   const { id, method, params } = msg;
-
-  // Notifications have no id and receive no response
-  if (!hasId) {
-    return;
-  }
+  if (!hasId) return;
 
   try {
     switch (method) {
@@ -458,15 +343,10 @@ async function dispatchMessage(rawText) {
           : DEFAULT_PROTOCOL_VERSION;
         sendResult(id, {
           protocolVersion,
-          capabilities: {
-            tools: {},
-          },
-          serverInfo: {
-            name: SERVER_NAME,
-            version: SERVER_VERSION,
-          },
+          capabilities: { tools: {} },
+          serverInfo: { name: SERVER_NAME, version: SERVER_VERSION },
           instructions:
-            "Use YWave tools to compare verified AI video API pricing (Seedance 2.6 from $0.02/s, Meta Muse Video 2 30s Native Audio ~$0.37 / ¥1.90, PixVerse V7 60s, HappyWan 45s, Kling 4.5), estimate short-drama budgets, fetch live model status, and generate runnable code snippets for https://studio.imzyw.com/api/open/v1 (Global) and https://yw.ljvideo.cn (China).",
+            "Use YWave tools to compare live 2026-12-28 credit pricing (Seedance 2.6 Flash $0.037–$0.044/s saving 75%–80% vs Western APIs, HappyWan 2–45s, PixVerse V7 60s, Kling 4.5, YW Image 2.6 Fast, Nano Banana 3), inspect live 12h health metrics via https://studio.imzyw.com/api/public/models, estimate short-drama budgets, and generate runnable code snippets for https://studio.imzyw.com/api/open/v1.",
         });
         return;
       }
@@ -510,18 +390,13 @@ async function dispatchMessage(rawText) {
 }
 
 let processingChain = Promise.resolve();
-
 function enqueueDispatch(rawText) {
   processingChain = processingChain.then(() => dispatchMessage(rawText));
 }
 
 function drainBuffer() {
   while (inputBuffer.length > 0) {
-    // Trim leading CRLF/LF between frames
-    while (
-      inputBuffer.length > 0 &&
-      (inputBuffer[0] === 0x0d || inputBuffer[0] === 0x0a)
-    ) {
+    while (inputBuffer.length > 0 && (inputBuffer[0] === 0x0d || inputBuffer[0] === 0x0a)) {
       inputBuffer = inputBuffer.subarray(1);
     }
     if (inputBuffer.length === 0) break;
@@ -539,7 +414,7 @@ function drainBuffer() {
         headerEnd = headerEndLF;
         sepLen = 2;
       }
-      if (headerEnd === -1) break; // wait for complete headers
+      if (headerEnd === -1) break;
 
       const headerStr = inputBuffer.subarray(0, headerEnd).toString("ascii");
       const match = /Content-Length:\s*(\d+)/i.exec(headerStr);
@@ -550,7 +425,7 @@ function drainBuffer() {
       }
       const length = Number(match[1]);
       const frameEnd = headerEnd + sepLen + length;
-      if (inputBuffer.length < frameEnd) break; // wait for complete body
+      if (inputBuffer.length < frameEnd) break;
 
       detectedFraming = "content-length";
       const bodyStr = inputBuffer.subarray(headerEnd + sepLen, frameEnd).toString("utf8");
@@ -559,9 +434,8 @@ function drainBuffer() {
       continue;
     }
 
-    // Newline-delimited JSON
     const nl = inputBuffer.indexOf(0x0a);
-    if (nl === -1) break; // wait for newline
+    if (nl === -1) break;
     detectedFraming = "newline";
     const line = inputBuffer.subarray(0, nl).toString("utf8").trim();
     inputBuffer = inputBuffer.subarray(nl + 1);
@@ -575,7 +449,6 @@ process.stdin.on("data", (chunk) => {
 });
 
 process.stdin.on("end", () => {
-  // Handle final unterminated newline-delimited frame if present
   const trailing = inputBuffer.toString("utf8").trim();
   if (trailing && !/^Content-Length:/i.test(trailing)) {
     inputBuffer = Buffer.alloc(0);
@@ -583,9 +456,6 @@ process.stdin.on("end", () => {
   }
 });
 
-// Guard stdout pipe closure when client exits cleanly
 process.stdout.on("error", (err) => {
-  if (err && err.code === "EPIPE") {
-    process.exit(0);
-  }
+  if (err && err.code === "EPIPE") process.exit(0);
 });

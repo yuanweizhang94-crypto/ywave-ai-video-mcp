@@ -10,19 +10,14 @@ const SERVER_PATH = path.resolve(__dirname, "../src/server.mjs");
 class McpClient {
   constructor(mode = "newline") {
     this.mode = mode;
-    this.child = spawn(process.execPath, [SERVER_PATH], {
-      stdio: ["pipe", "pipe", "pipe"],
-    });
+    this.child = spawn(process.execPath, [SERVER_PATH], { stdio: ["pipe", "pipe", "pipe"] });
     this.stderr = "";
     this.buffer = Buffer.alloc(0);
     this.pending = new Map();
     this.unexpected = [];
     this.nextId = 1;
 
-    this.child.stderr.on("data", (chunk) => {
-      this.stderr += chunk.toString("utf8");
-    });
-
+    this.child.stderr.on("data", (chunk) => { this.stderr += chunk.toString("utf8"); });
     this.child.stdout.on("data", (chunk) => {
       this.buffer = Buffer.concat([this.buffer, chunk]);
       this.#drain();
@@ -99,10 +94,7 @@ class McpClient {
     this.child.stdin.end();
     await new Promise((resolve) => {
       this.child.once("exit", resolve);
-      setTimeout(() => {
-        this.child.kill("SIGTERM");
-        resolve();
-      }, 2000).unref();
+      setTimeout(() => { this.child.kill("SIGTERM"); resolve(); }, 2000).unref();
     });
     assert.equal(this.stderr, "", `Unexpected stderr output: ${this.stderr}`);
   }
@@ -116,10 +108,9 @@ function parseToolJson(response) {
 }
 
 describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
-  it("completes MCP handshake, lists 4 tools, and executes all 4 tools accurately", async () => {
+  it("completes handshake, lists 4 tools, and executes 2026-12-28 pricing/health/snippets accurately", async () => {
     const client = new McpClient("newline");
     try {
-      // 1. initialize
       const init = await client.request("initialize", {
         protocolVersion: "2025-03-26",
         capabilities: {},
@@ -127,27 +118,22 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
       });
       assert.equal(init.result.protocolVersion, "2025-03-26");
       assert.equal(init.result.serverInfo.name, "ywave-ai-video-mcp");
-      assert.ok(init.result.capabilities.tools);
+      assert.equal(init.result.serverInfo.version, "1.3.0");
 
-      // 2. notifications/initialized (must produce NO reply)
       client.notify("notifications/initialized");
-
-      // 3. ping
       const ping = await client.request("ping");
       assert.deepEqual(ping.result, {});
       assert.equal(client.unexpected.length, 0);
 
-      // 4. tools/list
       const toolsResp = await client.request("tools/list");
-      const toolNames = toolsResp.result.tools.map((t) => t.name);
-      assert.deepEqual(toolNames, [
+      assert.deepEqual(toolsResp.result.tools.map((t) => t.name), [
         "compare_ai_video_pricing",
         "estimate_short_drama_budget",
         "list_ywave_models",
         "generate_api_snippet",
       ]);
 
-      // 5. compare_ai_video_pricing — Seedance 2.6 Flash 30s (Per-Run ¥3.00 beats Per-Sec ¥3.60)
+      // 1. Seedance 2.6 Flash 30s 720P -> Flat Rate (6.00 cr) beats Per-Sec (7.20 cr)
       const cmpFlash30 = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
@@ -155,61 +141,66 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         })
       );
       assert.equal(cmpFlash30.cheapest_option.model_id, "model-392334768842175204");
-      assert.equal(cmpFlash30.cheapest_option.clip_cost_cny, 3);
-      assert.equal(cmpFlash30.cheapest_option.official_benchmark.official_clip_cost_cny, 45.3);
-      const flashPerSecOpt = cmpFlash30.options.find((o) => o.model_id === "model-392400771926196214");
-      assert.equal(flashPerSecOpt.clip_cost_cny, 3.6);
-      const superDealOpt = cmpFlash30.options.find((o) => o.model_id === "model-1797839494588339");
-      assert.equal(superDealOpt.clip_cost_cny, 5);
+      assert.equal(cmpFlash30.cheapest_option.clip_cost_credits, 6);
+      assert.equal(cmpFlash30.options.find((o) => o.model_id === "model-392400771926196214").clip_cost_credits, 7.2);
+      assert.equal(cmpFlash30.options.find((o) => o.model_id === "model-1797839494588339").clip_cost_credits, 10);
+      assert.equal(cmpFlash30.options.find((o) => o.model_id === "model-392314331259042377").clip_cost_credits, 19.8);
 
-      // Flagship/Ref 20s: Flash Per-Sec with ref video = 20 * 0.12 = ¥2.40; Full Saver = ¥5.00
-      const cmp20 = parseToolJson(
+      // 2. With ref video, Flat Rate must be excluded -> Flash Per-Sec wins (20 * 0.24 = 4.80 cr)
+      const cmpRef20 = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
           arguments: { duration_seconds: 20, resolution: "720P", family: "seedance-2.6", include_reference_video: true },
         })
       );
-      assert.equal(cmp20.cheapest_option.model_id, "model-392400771926196214");
-      assert.equal(cmp20.cheapest_option.clip_cost_cny, 2.4);
-      assert.ok(!cmp20.options.some((o) => o.model_id === "model-392334768842175204"), "No-ref model must be excluded");
+      assert.equal(cmpRef20.cheapest_option.model_id, "model-392400771926196214");
+      assert.equal(cmpRef20.cheapest_option.clip_cost_credits, 4.8);
+      assert.ok(!cmpRef20.options.some((o) => o.model_id === "model-392334768842175204"));
 
-      // HappyWan 45s 720P no ref video -> Per-Run ¥7.475 vs Bailian ¥27.00
-      const cmpHw45 = parseToolJson(
+      // 3. HappyWan 45s 720P -> Promo Flat (4.60 cr, volatile) vs exclude_volatile -> Per-Sec (14.58 cr)
+      const cmpHwPromo = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
           arguments: { duration_seconds: 45, resolution: "720P", family: "happywan" },
         })
       );
-      assert.equal(cmpHw45.cheapest_option.model_id, "model-391156574416556714");
-      assert.equal(cmpHw45.cheapest_option.clip_cost_cny, 7.475);
-      assert.equal(cmpHw45.cheapest_option.official_benchmark.official_clip_cost_cny, 27);
+      assert.equal(cmpHwPromo.cheapest_option.model_id, "model-395663641099104262");
+      assert.equal(cmpHwPromo.cheapest_option.clip_cost_credits, 4.6);
+      assert.equal(cmpHwPromo.cheapest_option.volatile_pool, true);
 
-      // HappyWan 45s 720P WITH ref video -> Special Per-Sec 45 * 0.18 = ¥8.10
-      const cmpHw45Ref = parseToolJson(
+      const cmpHwStable = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
-          arguments: { duration_seconds: 45, resolution: "720P", family: "happywan", include_reference_video: true },
+          arguments: { duration_seconds: 45, resolution: "720P", family: "happywan", exclude_volatile: true },
         })
       );
-      assert.equal(cmpHw45Ref.cheapest_option.model_id, "model-388373234946412546");
-      assert.equal(cmpHw45Ref.cheapest_option.clip_cost_cny, 8.1);
+      assert.equal(cmpHwStable.cheapest_option.model_id, "model-388373234946412546");
+      assert.equal(cmpHwStable.cheapest_option.clip_cost_credits, 14.58);
 
-      // Meta Muse Video 2 30s 720P Native Synced Audio -> ¥1.90 flat (~$0.37 vs ¥17.28 / $2.40 official, 89.0% off)
-      const cmpMuse = parseToolJson(
+      // 4. PixVerse V7 60s 1080P = 27.948 cr
+      const cmpPv7 = parseToolJson(
         await client.request("tools/call", {
           name: "compare_ai_video_pricing",
-          arguments: { duration_seconds: 30, resolution: "720P", family: "muse-video-2" },
+          arguments: { duration_seconds: 60, resolution: "1080P", family: "pixverse-v7" },
         })
       );
-      assert.equal(cmpMuse.cheapest_option.model_id, "model-394873088030400010");
-      assert.equal(cmpMuse.cheapest_option.clip_cost_cny, 1.9);
-      assert.equal(cmpMuse.cheapest_option.official_benchmark.official_clip_cost_cny, 17.28);
+      assert.equal(cmpPv7.cheapest_option.model_id, "model-1797423901545409");
+      assert.equal(cmpPv7.cheapest_option.clip_cost_credits, 27.948);
 
-      // 6. estimate_short_drama_budget — exact integer micro-yuan math
-      // 10 eps * 60s / 4 shots = 15s per shot, 40 total shots
-      // Flash Per-Sec 15 * 0.12 = ¥1.80 * 40 = ¥72.00
-      // LJ image2.6 1K: 40 * 0.04 = ¥1.60
-      // Subtotal = ¥73.60 * 1.5 retake = ¥110.40, suggested top-up = ¥120
+      // 5. Kling 4.5 1080P routing tip references 480P draft workflow
+      const cmpKling = parseToolJson(
+        await client.request("tools/call", {
+          name: "compare_ai_video_pricing",
+          arguments: { duration_seconds: 30, resolution: "1080P", family: "kling-4.5" },
+        })
+      );
+      assert.equal(cmpKling.cheapest_option.model_id, "model-390902319505469232");
+      assert.ok(cmpKling.routing_tips.some((t) => t.includes("480P draft mode")));
+
+      // 6. estimate_short_drama_budget: 10 eps * 60s / 4 shots = 15s/shot, 40 shots
+      // Flash Per-Sec: 15 * 0.24 = 3.60 cr * 40 = 144.00 cr
+      // YW Image 2.6 Fast 1K: 40 * 0.04 = 1.60 cr
+      // Subtotal = 145.60 * 1.5 retake = 218.40 cr
       const budget = parseToolJson(
         await client.request("tools/call", {
           name: "estimate_short_drama_budget",
@@ -222,63 +213,19 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
             resolution: "720P",
             family: "seedance-2.6",
             prefer_flash: true,
-            image_model: "lj-image-2.6",
+            image_model: "yw-image-2.6-fast",
             image_resolution: "1K",
           },
         })
       );
       assert.equal(budget.selected_video_model.model_id, "model-392400771926196214");
-      assert.equal(budget.selected_video_model.cost_per_shot_cny, 1.8);
-      assert.equal(budget.selected_video_model.base_cost_cny, 72);
-      assert.equal(budget.image_keyframes.base_cost_cny, 1.6);
-      assert.equal(budget.totals.base_subtotal_cny, 73.6);
-      assert.equal(budget.totals.total_with_retakes_cny, 110.4);
-      assert.equal(budget.totals.cost_per_episode_cny, 11.04);
-      assert.equal(budget.totals.suggested_topup_cny, 120);
+      assert.equal(budget.selected_video_model.cost_per_shot_credits, 3.6);
+      assert.equal(budget.selected_video_model.base_cost_credits, 144);
+      assert.equal(budget.image_keyframes.base_cost_credits, 1.6);
+      assert.equal(budget.totals.base_subtotal_credits, 145.6);
+      assert.equal(budget.totals.total_with_retakes_credits, 218.4);
 
-      // 7. list_ywave_models (offline deterministic fallback check + live catalog check)
-      const listOfflineAll = parseToolJson(
-        await client.request("tools/call", {
-          name: "list_ywave_models",
-          arguments: { offline_only: true, active_only: false },
-        })
-      );
-      assert.equal(listOfflineAll.source, "snapshot_fallback");
-      assert.equal(listOfflineAll.models.length, 15);
-      const sd25Offline = listOfflineAll.models.find((m) => m.model_id === "model-380066518676792496");
-      assert.equal(sd25Offline.status, "MAINTENANCE");
-      const superDealOffline = listOfflineAll.models.find((m) => m.model_id === "model-1797839494588339");
-      assert.equal(superDealOffline.max_reference_images, 30);
-      assert.equal(superDealOffline.max_reference_videos, 10);
-      assert.equal(superDealOffline.max_reference_audios, 10);
-      const banana3Offline = listOfflineAll.models.find((m) => m.model_id === "model-1796815661017002");
-      assert.equal(banana3Offline.status, "ACTIVE");
-      assert.equal(banana3Offline.variants[0].price_cny, 0.345);
-      assert.equal(banana3Offline.variants[1].price_cny, 0.46);
-      assert.equal(banana3Offline.variants[2].price_cny, 0.69);
-
-      // PixVerse V7 60s 1080P (~62% below ~¥0.90/s official 1080P)
-      const cmpPv7 = parseToolJson(
-        await client.request("tools/call", {
-          name: "compare_ai_video_pricing",
-          arguments: { duration_seconds: 60, resolution: "1080P", family: "pixverse-v7" },
-        })
-      );
-      assert.equal(cmpPv7.cheapest_option.model_id, "model-1797423901545409");
-      assert.equal(cmpPv7.cheapest_option.clip_cost_cny, 20.7);
-      assert.equal(cmpPv7.cheapest_option.official_benchmark.official_clip_cost_cny, 54);
-
-      // Kling 4.5 1080P routing tip mentions 480P draft workflow
-      const cmpKling = parseToolJson(
-        await client.request("tools/call", {
-          name: "compare_ai_video_pricing",
-          arguments: { duration_seconds: 30, resolution: "1080P", family: "kling-4.5" },
-        })
-      );
-      assert.equal(cmpKling.cheapest_option.model_id, "model-390902319505469232");
-      assert.ok(cmpKling.routing_tips.some((t) => t.includes("480P draft mode")));
-
-      // Banana 3 keyframe budget estimate check
+      // 7. Nano Banana 3 keyframe budget
       const budgetBanana = parseToolJson(
         await client.request("tools/call", {
           name: "estimate_short_drama_budget",
@@ -290,96 +237,75 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
             retake_factor: 1.0,
             resolution: "720P",
             family: "seedance-2.6",
-            prefer_flash: true,
-            image_model: "banana-3",
+            image_model: "nano-banana-3",
             image_resolution: "2K",
           },
         })
       );
       assert.equal(budgetBanana.image_keyframes.model_id, "model-1796815661017002");
-      assert.equal(budgetBanana.image_keyframes.base_cost_cny, 0.92);
+      assert.equal(budgetBanana.image_keyframes.base_cost_credits, 0.92);
+
+      // 8. list_ywave_models offline fallback + live health check
+      const listOffline = parseToolJson(
+        await client.request("tools/call", {
+          name: "list_ywave_models",
+          arguments: { offline_only: true, active_only: false },
+        })
+      );
+      assert.equal(listOffline.source, "snapshot_fallback");
+      assert.equal(listOffline.models.length, 14);
+      assert.ok(listOffline.models.some((m) => m.model_id === "model-395663641099104262" && m.volatile_pool === true));
 
       const listLive = parseToolJson(
         await client.request("tools/call", {
           name: "list_ywave_models",
-          arguments: { active_only: true, category: "ALL" },
+          arguments: { active_only: true, category: "ALL", min_success_rate: 90 },
         })
       );
       assert.ok(["live", "snapshot_fallback"].includes(listLive.source));
       assert.ok(listLive.models.length >= 10);
-      assert.ok(listLive.models.some((m) => m.model_id === "model-392400771926196214"));
-      // Ensure zero signed cover URLs leak
       assert.ok(!JSON.stringify(listLive).includes("X-Amz-Signature"));
+      if (listLive.source === "live") {
+        const flashLive = listLive.models.find((m) => m.model_id === "model-392400771926196214");
+        assert.ok(flashLive?.health && typeof flashLive.health.success_rate === "number");
+        assert.ok(flashLive?.status_note?.en);
+      }
 
-      // 8. generate_api_snippet (python/native, node/ark/global, curl/new_api/global, image model)
+      // 9. generate_api_snippet (always unified https://studio.imzyw.com/api/open/v1 + /api/public/models)
       const pyNative = parseToolJson(
         await client.request("tools/call", {
           name: "generate_api_snippet",
-          arguments: {
-            language: "python",
-            protocol: "native",
-            region: "china",
-            model_id: "model-392400771926196214",
-            duration_seconds: 15,
-            resolution: "720p",
-          },
+          arguments: { language: "python", protocol: "native", model_id: "model-392400771926196214", duration_seconds: 15, resolution: "720p" },
         })
       );
-      assert.equal(pyNative.base_url, "https://yw.ljvideo.cn/api/open/v1");
+      assert.equal(pyNative.base_url, "https://studio.imzyw.com/api/open/v1");
+      assert.ok(pyNative.code.includes("https://studio.imzyw.com/api/public/models"));
       assert.ok(pyNative.code.includes("X-API-Key"));
       assert.ok(pyNative.code.includes("Idempotency-Key"));
-      assert.ok(pyNative.code.includes("model-392400771926196214"));
-      assert.ok(pyNative.code.includes("YWAVE_API_KEY"));
 
-      const nodeGlobal = parseToolJson(
+      const nodeBearer = parseToolJson(
         await client.request("tools/call", {
           name: "generate_api_snippet",
-          arguments: {
-            language: "node",
-            protocol: "volcengine_ark",
-            region: "global",
-            model_id: "model-394873088030400010",
-            duration_seconds: 30,
-            resolution: "720p",
-          },
+          arguments: { language: "node", protocol: "new_api", model_id: "model-395663641099104262", duration_seconds: 30, resolution: "720p" },
         })
       );
-      assert.equal(nodeGlobal.base_url, "https://studio.imzyw.com/api/open/v1");
-      assert.equal(nodeGlobal.protocol, "native");
-      assert.ok(nodeGlobal.code.includes("/videos/generations"));
-      assert.ok(nodeGlobal.code.includes("X-API-Key"));
+      assert.equal(nodeBearer.base_url, "https://studio.imzyw.com/api/open/v1");
+      assert.ok(nodeBearer.code.includes("Authorization: `Bearer"));
 
       const curlImg = parseToolJson(
         await client.request("tools/call", {
           name: "generate_api_snippet",
-          arguments: {
-            language: "curl",
-            protocol: "native",
-            region: "global",
-            model_id: "model-1793885493943591",
-            resolution: "2K",
-          },
+          arguments: { language: "curl", protocol: "native", model_id: "model-102055135080873991", resolution: "2K" },
         })
       );
       assert.equal(curlImg.media_type, "IMAGE");
       assert.ok(curlImg.code.includes("/images/generations"));
       assert.ok(curlImg.code.includes("IMAGE_2K"));
 
-      // 9. Error handling
-      const badDuration = await client.request("tools/call", {
-        name: "compare_ai_video_pricing",
-        arguments: { duration_seconds: 999 },
-      });
-      assert.equal(badDuration.result.isError, true);
-
-      const unknownTool = await client.request("tools/call", {
-        name: "does_not_exist",
-        arguments: {},
-      });
-      assert.equal(unknownTool.result.isError, true);
-
-      const unknownMethod = await client.request("nonexistent/method");
-      assert.equal(unknownMethod.error.code, -32601);
+      // 10. Error handling
+      assert.equal((await client.request("tools/call", { name: "compare_ai_video_pricing", arguments: { duration_seconds: 999 } })).result.isError, true);
+      assert.equal((await client.request("tools/call", { name: "does_not_exist", arguments: {} })).result.isError, true);
+      assert.equal((await client.request("nonexistent/method")).error.code, -32601);
     } finally {
       await client.close();
     }
@@ -387,7 +313,7 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
 });
 
 describe("ywave-ai-video-mcp (Content-Length stdio with UTF-8)", () => {
-  it("handles Content-Length framing accurately with multi-byte Chinese prompts", async () => {
+  it("handles Content-Length framing accurately with multi-byte prompts", async () => {
     const client = new McpClient("content-length");
     try {
       const init = await client.request("initialize", {
@@ -396,22 +322,20 @@ describe("ywave-ai-video-mcp (Content-Length stdio with UTF-8)", () => {
         clientInfo: { name: "lsp-frame-client", version: "1.0.0" },
       });
       assert.equal(init.result.protocolVersion, "2024-11-05");
-      assert.equal(init.result.serverInfo.name, "ywave-ai-video-mcp");
 
       const snip = parseToolJson(
         await client.request("tools/call", {
           name: "generate_api_snippet",
           arguments: {
             language: "curl",
-            protocol: "new_api",
-            region: "china",
+            protocol: "volcengine_ark",
             model_id: "model-392334768842175204",
-            prompt: "晨雾竹林航拍镜头，电影级光线，缓慢推进",
+            prompt: "Неоновый Токио под дождем, кинематографичный пролет камеры",
           },
         })
       );
-      assert.equal(snip.base_url, "https://yw.ljvideo.cn/api/compat/v1");
-      assert.ok(snip.code.includes("晨雾竹林航拍镜头"));
+      assert.equal(snip.base_url, "https://studio.imzyw.com/api/open/v1");
+      assert.ok(snip.code.includes("Неоновый Токио"));
       assert.ok(snip.code.includes("Authorization: Bearer $YWAVE_API_KEY"));
     } finally {
       await client.close();

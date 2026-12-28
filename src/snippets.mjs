@@ -1,14 +1,12 @@
 /**
- * Runnable API snippet generator for YWave's 3 compatible protocols:
- * - Native Open API (/api/open/v1) with X-API-Key
- * - New API / One-API (/api/compat/v1) with Authorization: Bearer
- * - Volcengine Ark (/api/compat/v3) with Authorization: Bearer
+ * Runnable API snippet generator for YWave Unified Global REST Gateway:
+ *   Base URL:    https://studio.imzyw.com/api/open/v1
+ *   Health URL:  https://studio.imzyw.com/api/public/models
  */
 import { PLATFORM_INFO, VERIFIED_MODELS } from "./pricing-data.mjs";
 
 const ALLOWED_LANGUAGES = ["python", "node", "curl"];
 const ALLOWED_PROTOCOLS = ["native", "new_api", "volcengine_ark"];
-const ALLOWED_REGIONS = ["china", "global"];
 
 function isImageModel(modelId) {
   const known = VERIFIED_MODELS.find((m) => m.id === modelId);
@@ -19,14 +17,17 @@ function escapeSingleQuotedBash(str) {
   return String(str).replace(/'/g, `'\\''`);
 }
 
-function buildPythonSnippet({ baseUrl, protocol, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage }) {
-  const authHeaderKey = protocol === "native" ? "X-API-Key" : "Authorization";
-  const authHeaderVal = protocol === "native" ? 'API_KEY' : 'f"Bearer {API_KEY}"';
+function buildPythonSnippet({ baseUrl, healthUrl, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage, useBearer, includeHealthCheck }) {
+  const authKey = useBearer ? "Authorization" : "X-API-Key";
+  const authVal = useBearer ? 'f"Bearer {API_KEY}"' : "API_KEY";
+  const healthBlock = includeHealthCheck
+    ? `\n# Optional: check live 12h health before submitting batch runs (public, no key required)\nhealth = requests.get("${healthUrl}", headers={"Accept": "application/json", "User-Agent": "ywave-client/1.0"}, timeout=15).json()\ntarget = next((m for m in health.get("data", []) if m.get("code") == "${modelId}"), None)\nif target and target.get("status") != "ACTIVE":\n    raise RuntimeError(f"Model ${modelId} is {target.get('status')}: {target.get('statusNote')}")\n`
+    : "";
 
   if (isImage) {
-    const endpointPath = protocol === "native" ? "/images/generations" : "/images/generations";
-    const imageVariant = resolution.toUpperCase() === "4K" ? "IMAGE_4K" : resolution.toUpperCase() === "2K" ? "IMAGE_2K" : "DEFAULT";
-    const imageRes = resolution.toUpperCase() === "4K" ? "IMAGE_4K" : resolution.toUpperCase() === "2K" ? "IMAGE_2K" : "IMAGE_1K";
+    const upper = resolution.toUpperCase();
+    const imageVariant = upper === "4K" ? "IMAGE_4K" : upper === "2K" ? "IMAGE_2K" : "DEFAULT";
+    const imageRes = upper === "4K" ? "IMAGE_4K" : upper === "2K" ? "IMAGE_2K" : "IMAGE_1K";
     return `import os
 import time
 import uuid
@@ -34,9 +35,9 @@ import requests
 
 BASE_URL = "${baseUrl}"
 API_KEY = os.environ["YWAVE_API_KEY"]
-
+${healthBlock}
 headers = {
-    "${authHeaderKey}": ${authHeaderVal},
+    "${authKey}": ${authVal},
     "Idempotency-Key": f"img-{uuid.uuid4()}",
     "Content-Type": "application/json",
 }
@@ -50,16 +51,15 @@ payload = {
     "media": [],
 }
 
-resp = requests.post(f"{BASE_URL}${endpointPath}", headers=headers, json=payload, timeout=30)
+resp = requests.post(f"{BASE_URL}/images/generations", headers=headers, json=payload, timeout=30)
 resp.raise_for_status()
 data = resp.json()
 print("Queued:", data)
 
-# For async jobs returning data.id, poll GET /runs/{id} and download outputs within 24h.
 run_id = (data.get("data") or {}).get("id")
-if run_id and "${protocol}" == "native":
+if run_id:
     while True:
-        poll = requests.get(f"{BASE_URL}/runs/{run_id}", headers={"X-API-Key": API_KEY}, timeout=15)
+        poll = requests.get(f"{BASE_URL}/runs/{run_id}", headers={"${authKey}": ${authVal}}, timeout=15)
         poll.raise_for_status()
         status_data = poll.json().get("data", {})
         if status_data.get("status") in ("SUCCESS", "FAILED", "CANCELLED"):
@@ -69,56 +69,6 @@ if run_id and "${protocol}" == "native":
 `;
   }
 
-  if (protocol === "volcengine_ark") {
-    return `import os
-import time
-import uuid
-import requests
-
-BASE_URL = "${baseUrl}"
-API_KEY = os.environ["YWAVE_API_KEY"]
-
-headers = {
-    "Authorization": f"Bearer {API_KEY}",
-    "Idempotency-Key": f"ark-{uuid.uuid4()}",
-    "Content-Type": "application/json",
-}
-
-payload = {
-    "model": "${modelId}",
-    "content": [
-        {"type": "text", "text": ${JSON.stringify(prompt)}}
-    ],
-    "duration": ${durationSeconds},
-    "resolution": "${resolution.toLowerCase()}",
-    "ratio": "${aspectRatio}",
-}
-
-resp = requests.post(f"{BASE_URL}/contents/generations/tasks", headers=headers, json=payload, timeout=30)
-resp.raise_for_status()
-task = resp.json()
-print("Task created:", task)
-
-# Poll task status (confirm exact field names in https://yw.ljvideo.cn/api-docs)
-task_id = task.get("id") or (task.get("data") or {}).get("id")
-if task_id:
-    while True:
-        poll = requests.get(
-            f"{BASE_URL}/contents/generations/tasks/{task_id}",
-            headers={"Authorization": f"Bearer {API_KEY}"},
-            timeout=15,
-        )
-        poll.raise_for_status()
-        result = poll.json()
-        state = result.get("status") or (result.get("data") or {}).get("status")
-        if str(state).upper() in ("SUCCEEDED", "SUCCESS", "FAILED", "CANCELLED"):
-            print("Final:", result)
-            break
-        time.sleep(5)
-`;
-  }
-
-  const endpointPath = "/videos/generations";
   return `import os
 import time
 import uuid
@@ -126,9 +76,9 @@ import requests
 
 BASE_URL = "${baseUrl}"
 API_KEY = os.environ["YWAVE_API_KEY"]
-
+${healthBlock}
 headers = {
-    "${authHeaderKey}": ${authHeaderVal},
+    "${authKey}": ${authVal},
     "Idempotency-Key": f"vid-{uuid.uuid4()}",
     "Content-Type": "application/json",
 }
@@ -142,17 +92,16 @@ payload = {
     "media": [],
 }
 
-resp = requests.post(f"{BASE_URL}${endpointPath}", headers=headers, json=payload, timeout=30)
+resp = requests.post(f"{BASE_URL}/videos/generations", headers=headers, json=payload, timeout=30)
 resp.raise_for_status()
 created = resp.json()
 print("Queued:", created)
 
-# Persist finished video to your own OSS/R2/S3 within 24 hours.
+# Persist finished video to your own S3/R2/OSS within 24 hours.
 run_id = (created.get("data") or {}).get("id") or created.get("id")
 if run_id:
-    poll_path = f"/runs/{run_id}" if "${protocol}" == "native" else f"/videos/generations/{run_id}"
     while True:
-        poll = requests.get(f"{BASE_URL}{poll_path}", headers={"${authHeaderKey}": ${authHeaderVal}}, timeout=15)
+        poll = requests.get(f"{BASE_URL}/runs/{run_id}", headers={"${authKey}": ${authVal}}, timeout=15)
         poll.raise_for_status()
         status_data = poll.json().get("data", poll.json())
         state = str(status_data.get("status", "")).upper()
@@ -163,20 +112,23 @@ if run_id:
 `;
 }
 
-function buildNodeSnippet({ baseUrl, protocol, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage }) {
-  const authLine =
-    protocol === "native"
-      ? `"X-API-Key": process.env.YWAVE_API_KEY,`
-      : `Authorization: \`Bearer \${process.env.YWAVE_API_KEY}\`,`;
+function buildNodeSnippet({ baseUrl, healthUrl, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage, useBearer, includeHealthCheck }) {
+  const authLine = useBearer
+    ? `Authorization: \`Bearer \${process.env.YWAVE_API_KEY}\`,`
+    : `"X-API-Key": process.env.YWAVE_API_KEY,`;
+  const healthBlock = includeHealthCheck
+    ? `\n// Check live 12h health before submitting batch runs (public, no key needed)\nconst healthRes = await fetch("${healthUrl}");\nconst healthData = await healthRes.json();\nconst target = (healthData.data || []).find((m) => m.code === "${modelId}");\nif (target && target.status !== "ACTIVE") {\n  throw new Error(\`Model ${modelId} is \${target.status}: \${target.statusNote?.en ?? ""}\`);\n}\n`
+    : "";
 
   if (isImage) {
-    const imageVariant = resolution.toUpperCase() === "4K" ? "IMAGE_4K" : resolution.toUpperCase() === "2K" ? "IMAGE_2K" : "DEFAULT";
-    const imageRes = resolution.toUpperCase() === "4K" ? "IMAGE_4K" : resolution.toUpperCase() === "2K" ? "IMAGE_2K" : "IMAGE_1K";
+    const upper = resolution.toUpperCase();
+    const imageVariant = upper === "4K" ? "IMAGE_4K" : upper === "2K" ? "IMAGE_2K" : "DEFAULT";
+    const imageRes = upper === "4K" ? "IMAGE_4K" : upper === "2K" ? "IMAGE_2K" : "IMAGE_1K";
     return `import crypto from "node:crypto";
 
 const BASE_URL = "${baseUrl}";
 if (!process.env.YWAVE_API_KEY) throw new Error("Set YWAVE_API_KEY first");
-
+${healthBlock}
 const res = await fetch(\`\${BASE_URL}/images/generations\`, {
   method: "POST",
   headers: {
@@ -196,46 +148,15 @@ const res = await fetch(\`\${BASE_URL}/images/generations\`, {
 });
 
 if (!res.ok) throw new Error(\`HTTP \${res.status}: \${await res.text()}\`);
-const data = await res.json();
-console.log("Queued:", data);
+console.log("Queued:", await res.json());
 `;
   }
 
-  if (protocol === "volcengine_ark") {
-    return `import crypto from "node:crypto";
-
-const BASE_URL = "${baseUrl}";
-if (!process.env.YWAVE_API_KEY) throw new Error("Set YWAVE_API_KEY first");
-
-const res = await fetch(\`\${BASE_URL}/contents/generations/tasks\`, {
-  method: "POST",
-  headers: {
-    Authorization: \`Bearer \${process.env.YWAVE_API_KEY}\`,
-    "Idempotency-Key": \`ark-\${crypto.randomUUID()}\`,
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({
-    model: "${modelId}",
-    content: [{ type: "text", text: ${JSON.stringify(prompt)} }],
-    duration: ${durationSeconds},
-    resolution: "${resolution.toLowerCase()}",
-    ratio: "${aspectRatio}",
-  }),
-  signal: AbortSignal.timeout(30_000),
-});
-
-if (!res.ok) throw new Error(\`HTTP \${res.status}: \${await res.text()}\`);
-const task = await res.json();
-console.log("Task created:", task);
-`;
-  }
-
-  const pollPathExpr = protocol === "native" ? "`${BASE_URL}/runs/${runId}`" : "`${BASE_URL}/videos/generations/${runId}`";
   return `import crypto from "node:crypto";
 
 const BASE_URL = "${baseUrl}";
 if (!process.env.YWAVE_API_KEY) throw new Error("Set YWAVE_API_KEY first");
-
+${healthBlock}
 const res = await fetch(\`\${BASE_URL}/videos/generations\`, {
   method: "POST",
   headers: {
@@ -260,10 +181,9 @@ const runId = created?.data?.id ?? created?.id;
 console.log("Queued:", runId, created);
 
 if (runId) {
-  // Poll until SUCCESS / FAILED and persist outputs within 24 hours.
   while (true) {
     await new Promise((r) => setTimeout(r, 5000));
-    const poll = await fetch(${pollPathExpr}, {
+    const poll = await fetch(\`\${BASE_URL}/runs/\${runId}\`, {
       headers: { ${authLine} },
       signal: AbortSignal.timeout(15_000),
     });
@@ -278,64 +198,26 @@ if (runId) {
 `;
 }
 
-function buildCurlSnippet({ baseUrl, protocol, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage }) {
-  const authHeader =
-    protocol === "native" ? `X-API-Key: $YWAVE_API_KEY` : `Authorization: Bearer $YWAVE_API_KEY`;
+function buildCurlSnippet({ baseUrl, healthUrl, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage, useBearer, includeHealthCheck }) {
+  const authHeader = useBearer ? `Authorization: Bearer $YWAVE_API_KEY` : `X-API-Key: $YWAVE_API_KEY`;
+  const healthPrefix = includeHealthCheck
+    ? `# 1. Optional live 12h health check (public, no key needed)\ncurl -sS "${healthUrl}"\n\n# 2. Submit job\n`
+    : "";
 
   if (isImage) {
-    const imageVariant = resolution.toUpperCase() === "4K" ? "IMAGE_4K" : resolution.toUpperCase() === "2K" ? "IMAGE_2K" : "DEFAULT";
-    const imageRes = resolution.toUpperCase() === "4K" ? "IMAGE_4K" : resolution.toUpperCase() === "2K" ? "IMAGE_2K" : "IMAGE_1K";
-    const body = JSON.stringify(
-      {
-        model: modelId,
-        variant: imageVariant,
-        resolution: imageRes,
-        prompt,
-        aspect_ratio: aspectRatio,
-        media: [],
-      },
-      null,
-      2
-    );
-    return `curl -sS -X POST "${baseUrl}/images/generations" \\
+    const upper = resolution.toUpperCase();
+    const imageVariant = upper === "4K" ? "IMAGE_4K" : upper === "2K" ? "IMAGE_2K" : "DEFAULT";
+    const imageRes = upper === "4K" ? "IMAGE_4K" : upper === "2K" ? "IMAGE_2K" : "IMAGE_1K";
+    const body = JSON.stringify({ model: modelId, variant: imageVariant, resolution: imageRes, prompt, aspect_ratio: aspectRatio, media: [] }, null, 2);
+    return `${healthPrefix}curl -sS -X POST "${baseUrl}/images/generations" \\
   -H "${authHeader}" \\
   -H "Idempotency-Key: img-$(uuidgen)" \\
   -H "Content-Type: application/json" \\
   -d '${escapeSingleQuotedBash(body)}'`;
   }
 
-  if (protocol === "volcengine_ark") {
-    const body = JSON.stringify(
-      {
-        model: modelId,
-        content: [{ type: "text", text: prompt }],
-        duration: durationSeconds,
-        resolution: resolution.toLowerCase(),
-        ratio: aspectRatio,
-      },
-      null,
-      2
-    );
-    return `curl -sS -X POST "${baseUrl}/contents/generations/tasks" \\
-  -H "Authorization: Bearer $YWAVE_API_KEY" \\
-  -H "Idempotency-Key: ark-$(uuidgen)" \\
-  -H "Content-Type: application/json" \\
-  -d '${escapeSingleQuotedBash(body)}'`;
-  }
-
-  const body = JSON.stringify(
-    {
-      model: modelId,
-      prompt,
-      duration: durationSeconds,
-      resolution: resolution.toLowerCase(),
-      aspect_ratio: aspectRatio,
-      media: [],
-    },
-    null,
-    2
-  );
-  return `curl -sS -X POST "${baseUrl}/videos/generations" \\
+  const body = JSON.stringify({ model: modelId, prompt, duration: durationSeconds, resolution: resolution.toLowerCase(), aspect_ratio: aspectRatio, media: [] }, null, 2);
+  return `${healthPrefix}curl -sS -X POST "${baseUrl}/videos/generations" \\
   -H "${authHeader}" \\
   -H "Idempotency-Key: vid-$(uuidgen)" \\
   -H "Content-Type: application/json" \\
@@ -345,14 +227,13 @@ function buildCurlSnippet({ baseUrl, protocol, modelId, durationSeconds, resolut
 export function generateApiSnippet(params = {}) {
   const language = String(params.language ?? "python").trim().toLowerCase();
   const protocol = String(params.protocol ?? "native").trim().toLowerCase();
-  const region = String(params.region ?? "china").trim().toLowerCase();
   const modelId = String(params.model_id ?? "model-392400771926196214").trim();
   const durationSeconds = Number(params.duration_seconds ?? 15);
   const resolution = String(params.resolution ?? "720p").trim();
   const aspectRatio = String(params.aspect_ratio ?? "16:9").trim();
+  const includeHealthCheck = params.include_health_check !== undefined ? Boolean(params.include_health_check) : true;
   const prompt = String(
-    params.prompt ??
-      "A sweeping golden-hour aerial shot over misty bamboo mountains, cinematic lighting, smooth camera push-in"
+    params.prompt ?? "A sweeping golden-hour aerial shot over misty bamboo mountains, cinematic lighting, smooth camera push-in"
   ).trim();
 
   if (!ALLOWED_LANGUAGES.includes(language)) {
@@ -361,9 +242,6 @@ export function generateApiSnippet(params = {}) {
   if (!ALLOWED_PROTOCOLS.includes(protocol)) {
     throw new Error(`Unsupported protocol "${protocol}". Use one of: ${ALLOWED_PROTOCOLS.join(", ")}.`);
   }
-  if (!ALLOWED_REGIONS.includes(region)) {
-    throw new Error(`Unsupported region "${region}". Use one of: ${ALLOWED_REGIONS.join(", ")}.`);
-  }
   if (!/^model-\d+$/.test(modelId)) {
     throw new Error(`Invalid model_id "${modelId}". Expected format "model-<digits>".`);
   }
@@ -371,13 +249,11 @@ export function generateApiSnippet(params = {}) {
     throw new Error("duration_seconds must be an integer between 1 and 60.");
   }
 
-  const isGlobal = region === "global";
-  const effectiveProtocol = isGlobal ? "native" : protocol;
-  const baseUrl = isGlobal
-    ? PLATFORM_INFO.endpoints.global.native
-    : PLATFORM_INFO.endpoints.china[protocol];
+  const baseUrl = PLATFORM_INFO.api_base_url;
+  const healthUrl = PLATFORM_INFO.live_catalog_endpoint;
+  const useBearer = protocol !== "native";
   const isImage = isImageModel(modelId);
-  const args = { baseUrl, protocol: effectiveProtocol, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage };
+  const args = { baseUrl, healthUrl, modelId, durationSeconds, resolution, aspectRatio, prompt, isImage, useBearer, includeHealthCheck };
 
   let code = "";
   if (language === "python") code = buildPythonSnippet(args);
@@ -386,26 +262,19 @@ export function generateApiSnippet(params = {}) {
 
   return {
     language,
-    protocol: effectiveProtocol,
-    requested_protocol: protocol,
-    region,
+    protocol: "native",
+    auth_header: useBearer ? "Authorization: Bearer $YWAVE_API_KEY" : "X-API-Key: $YWAVE_API_KEY",
     base_url: baseUrl,
-    auth_header: effectiveProtocol === "native" ? "X-API-Key: $YWAVE_API_KEY" : "Authorization: Bearer $YWAVE_API_KEY",
+    live_health_url: healthUrl,
     env_var: "YWAVE_API_KEY",
     model_id: modelId,
     media_type: isImage ? "IMAGE" : "VIDEO",
-    ...(isGlobal && protocol !== "native"
-      ? {
-          protocol_note:
-            "Global white-label gateway (https://studio.imzyw.com/api/open/v1) exposes the unified /api/open/v1 REST endpoint (accepts X-API-Key or Authorization: Bearer); /api/compat/v1 and /api/compat/v3 are domestic compatibility routes on https://yw.ljvideo.cn.",
-        }
-      : {}),
     idempotency_tip: "Always pass a deterministic Idempotency-Key per shot so network retries never double-charge.",
     persistence_tip: "Download and persist finished media within 24 hours of task SUCCESS.",
     global_studio_url: PLATFORM_INFO.global_studio_url,
-    global_api_key_url: PLATFORM_INFO.global_api_key_url,
-    docs_url: PLATFORM_INFO.api_docs_url,
-    models_url: PLATFORM_INFO.models_url,
+    telegram_bot_url: PLATFORM_INFO.telegram_bot_url,
+    api_guide_url: PLATFORM_INFO.global_api_key_url,
+    tutorials_url: PLATFORM_INFO.english_tutorials_url,
     code,
   };
 }
