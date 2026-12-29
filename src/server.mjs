@@ -16,9 +16,19 @@ import {
   microToNumber,
 } from "./pricing-data.mjs";
 import { generateApiSnippet } from "./snippets.mjs";
+import {
+  EXECUTOR_DEFAULTS,
+  checkBalance,
+  enhanceVideo,
+  generateAudio,
+  generateImage,
+  generateVideo,
+  getRun,
+  uploadMedia,
+} from "./executor.mjs";
 
 const SERVER_NAME = "ywave-ai-video-mcp";
-const SERVER_VERSION = "1.3.0";
+const SERVER_VERSION = "2.0.0";
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
 const LIVE_CATALOG_TIMEOUT_MS = 6000;
@@ -96,6 +106,150 @@ const TOOLS = [
         include_health_check: { type: "boolean", default: true },
         prompt: { type: "string" },
       },
+    },
+  },
+  {
+    name: "ywave_check_balance",
+    description:
+      "Check live YWave account credit balance via GET /api/open/v1/balance (requires YWAVE_API_KEY; defaults to https://studio.imzyw.com/api/open/v1, set YWAVE_REGION=cn for https://yw.ljvideo.cn/api/open/v1). Returns friendly key setup instructions when no key is set.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        region: { type: "string", enum: ["global", "cn"], description: "Optional endpoint region override." },
+      },
+    },
+  },
+  {
+    name: "ywave_upload_media",
+    description:
+      "Upload a local image, video, or audio file via POST /api/open/v1/media/upload and return its reusable storageKey and url.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file_path: { type: "string", description: "Local path to the media file." },
+        region: { type: "string", enum: ["global", "cn"] },
+      },
+      required: ["file_path"],
+    },
+  },
+  {
+    name: "ywave_generate_image",
+    description:
+      "Generate an image keyframe via POST /api/open/v1/images/generations (default YW Image 2.6 Fast, 1K, 9:16). Auto-uploads local ref_image_paths and optionally polls/downloads when wait=true.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        prompt: { type: "string" },
+        model: { type: "string", default: EXECUTOR_DEFAULTS.imageModel },
+        variant: { type: "string" },
+        resolution: { type: "string", enum: ["1K", "2K", "4K", "IMAGE_1K", "IMAGE_2K", "IMAGE_4K"], default: "1K" },
+        aspect_ratio: { type: "string", default: "9:16" },
+        ref_image_paths: { type: "array", items: { type: "string" } },
+        media: { type: "array", items: { type: "object" } },
+        idempotency_key: { type: "string" },
+        dry_run: { type: "boolean", default: false },
+        wait: { type: "boolean", default: false },
+        output_dir: { type: "string" },
+        poll_interval_ms: { type: "integer", minimum: 50, maximum: 60000 },
+        timeout_ms: { type: "integer", minimum: 1000, maximum: 1800000 },
+        region: { type: "string", enum: ["global", "cn"] },
+      },
+      required: ["prompt"],
+    },
+  },
+  {
+    name: "ywave_generate_video",
+    description:
+      "Generate an AI video clip via POST /api/open/v1/videos/generations (default Seedance 2.6 Flash Per-Sec, 480P, 5s). Auto-uploads local ref_image_paths, first_frame_path, last_frame_path, ref_video_paths, and ref_audio_paths; optionally polls/downloads when wait=true.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        prompt: { type: "string" },
+        model: { type: "string", default: EXECUTOR_DEFAULTS.videoModel },
+        variant: { type: "string" },
+        resolution: { type: "string", enum: ["480P", "720P", "1080P", "VIDEO_480P", "VIDEO_720P", "VIDEO_1080P"], default: "480P" },
+        aspect_ratio: { type: "string", default: "9:16" },
+        duration: { type: "integer", minimum: 1, maximum: 60, default: 5 },
+        ref_image_paths: { type: "array", items: { type: "string" } },
+        first_frame_path: { type: "string" },
+        last_frame_path: { type: "string" },
+        ref_video_paths: { type: "array", items: { type: "string" } },
+        ref_audio_paths: { type: "array", items: { type: "string" } },
+        media: { type: "array", items: { type: "object" } },
+        idempotency_key: { type: "string" },
+        dry_run: { type: "boolean", default: false },
+        wait: { type: "boolean", default: false },
+        output_dir: { type: "string" },
+        poll_interval_ms: { type: "integer", minimum: 50, maximum: 60000 },
+        timeout_ms: { type: "integer", minimum: 1000, maximum: 1800000 },
+        region: { type: "string", enum: ["global", "cn"] },
+      },
+      required: ["prompt"],
+    },
+  },
+  {
+    name: "ywave_generate_audio",
+    description:
+      "Generate dubbing, narration, or voiceover audio via POST /api/open/v1/audios/generations (default Seed Audio 1.5).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        text: { type: "string" },
+        prompt: { type: "string" },
+        voice: { type: "string" },
+        model: { type: "string", default: EXECUTOR_DEFAULTS.audioModel },
+        variant: { type: "string", default: "DEFAULT" },
+        ref_audio_paths: { type: "array", items: { type: "string" } },
+        media: { type: "array", items: { type: "object" } },
+        idempotency_key: { type: "string" },
+        dry_run: { type: "boolean", default: false },
+        wait: { type: "boolean", default: false },
+        output_dir: { type: "string" },
+        poll_interval_ms: { type: "integer", minimum: 50, maximum: 60000 },
+        timeout_ms: { type: "integer", minimum: 1000, maximum: 1800000 },
+        region: { type: "string", enum: ["global", "cn"] },
+      },
+      required: ["text"],
+    },
+  },
+  {
+    name: "ywave_enhance_video",
+    description:
+      "Upscale and enhance a video clip to 720p/1080p/2k/4k via POST /api/open/v1/videos/enhancements/generations. Accepts local video_path (auto-uploaded) or existing storage_key.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        video_path: { type: "string" },
+        storage_key: { type: "string" },
+        media: { type: "array", items: { type: "object" } },
+        model: { type: "string", default: EXECUTOR_DEFAULTS.enhanceModel },
+        variant: { type: "string" },
+        resolution: { type: "string", enum: ["720P", "1080P", "2K", "4K", "VIDEO_720P", "VIDEO_1080P", "VIDEO_2K", "VIDEO_4K"], default: "1080P" },
+        idempotency_key: { type: "string" },
+        dry_run: { type: "boolean", default: false },
+        wait: { type: "boolean", default: false },
+        output_dir: { type: "string" },
+        poll_interval_ms: { type: "integer", minimum: 50, maximum: 60000 },
+        timeout_ms: { type: "integer", minimum: 1000, maximum: 1800000 },
+        region: { type: "string", enum: ["global", "cn"] },
+      },
+    },
+  },
+  {
+    name: "ywave_get_run",
+    description:
+      "Poll a single async job via GET /api/open/v1/runs/{runId}. Set wait=true to poll until SUCCESS/FAILED and output_path to download the finished file locally.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        run_id: { type: "string" },
+        wait: { type: "boolean", default: false },
+        output_path: { type: "string" },
+        poll_interval_ms: { type: "integer", minimum: 50, maximum: 60000 },
+        timeout_ms: { type: "integer", minimum: 1000, maximum: 1800000 },
+        region: { type: "string", enum: ["global", "cn"] },
+      },
+      required: ["run_id"],
     },
   },
 ];
@@ -284,6 +438,20 @@ async function handleToolCall(name, args = {}) {
       return await listYwaveModels(args);
     case "generate_api_snippet":
       return generateApiSnippet(args);
+    case "ywave_check_balance":
+      return await checkBalance(args);
+    case "ywave_upload_media":
+      return await uploadMedia(args);
+    case "ywave_generate_image":
+      return await generateImage(args);
+    case "ywave_generate_video":
+      return await generateVideo(args);
+    case "ywave_generate_audio":
+      return await generateAudio(args);
+    case "ywave_enhance_video":
+      return await enhanceVideo(args);
+    case "ywave_get_run":
+      return await getRun(args);
     default:
       throw new Error(`Unknown tool: ${name}`);
   }

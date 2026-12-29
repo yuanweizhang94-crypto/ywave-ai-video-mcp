@@ -34,7 +34,9 @@ Requires **Node.js 18+**. Zero `npm install`, zero API key needed for pricing/he
 }
 ```
 
-## Available MCP Tools (4 Tools)
+## Available MCP Tools (11 Tools — Planning + Live Execution)
+
+### Pricing, Health & Codegen (No API Key Required)
 
 | Tool | Purpose | Key Inputs |
 | :--- | :--- | :--- |
@@ -42,6 +44,22 @@ Requires **Node.js 18+**. Zero `npm install`, zero API key needed for pricing/he
 | `estimate_short_drama_budget` | Calculate exact credit & USD budgets across episodes, shots, keyframes (`YW Image 2.6 Fast` / `Nano Banana 3`), and retake factors. | `episode_count`, `episode_duration_seconds`, `shots_per_episode`, `keyframes_per_shot`, `retake_factor`, `image_model`, `pack`, `exclude_volatile` |
 | `list_ywave_models` | Query live **`https://studio.imzyw.com/api/public/models`** with 12h `health.successRate`, `health.avgDurationSec`, `statusNote` (`Fastest & Stable` / `Stable` / `Flash pool · May pause`), and `volatilePool` filtering. | `category`, `query`, `active_only`, `exclude_volatile`, `min_success_rate`, `include_full_catalog`, `offline_only` |
 | `generate_api_snippet` | Output runnable `python`, `node`, or `curl` snippets targeting **`https://studio.imzyw.com/api/open/v1`** with optional live 12h health check & `Idempotency-Key`. | `language`, `protocol`, `model_id`, `duration_seconds`, `resolution`, `aspect_ratio`, `include_health_check`, `prompt` |
+
+### Direct Executable API Tools (Requires `YWAVE_API_KEY`)
+
+Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_REGION=cn` to route to Mainland China **`https://yw.ljvideo.cn/api/open/v1`**, or `YWAVE_API_BASE` for any Open v1-compatible gateway. Without `YWAVE_API_KEY`, tools return clear setup links instead of crashing.
+
+| Tool | Purpose | Key Inputs |
+| :--- | :--- | :--- |
+| `ywave_check_balance` | Fetch live account credits (`GET /balance`). | `region` |
+| `ywave_upload_media` | Upload local image/video/audio (`POST /media/upload`) and return `storageKey`. | `file_path`, `region` |
+| `ywave_generate_image` | Generate keyframes with optional local `ref_image_paths` auto-upload (`wait=true` downloads output). | `prompt`, `model`, `resolution`, `aspect_ratio`, `ref_image_paths`, `dry_run`, `wait`, `output_dir` |
+| `ywave_generate_video` | Generate clips with auto-uploaded first/last frames & reference media (`Seedance 2.6 Flash` default). | `prompt`, `model`, `resolution`, `duration`, `first_frame_path`, `last_frame_path`, `ref_image_paths`, `dry_run`, `wait`, `output_dir` |
+| `ywave_generate_audio` | Generate dubbing / voiceover via `Seed Audio 1.5`. | `text`, `prompt`, `voice`, `model`, `dry_run`, `wait`, `output_dir` |
+| `ywave_enhance_video` | Upscale video to `720p`/`1080p`/`2k`/`4k`. | `video_path` or `storage_key`, `resolution`, `dry_run`, `wait`, `output_dir` |
+| `ywave_get_run` | Poll a single run (`GET /runs/{runId}`) and optionally download the finished asset. | `run_id`, `wait`, `output_path`, `poll_interval_ms`, `timeout_ms` |
+
+> **Looking for the Chinese-first full studio kit** (Web workspace, batch storyboard CLI with resume, subtitle removal, and `ywave-drama-pipeline` Agent Skill)? Check out [`ywave-studio-kit`](https://github.com/yuanweizhang94-crypto/ywave-studio-kit).
 
 ---
 
