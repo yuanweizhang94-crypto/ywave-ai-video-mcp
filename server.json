@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.yuanweizhang94-crypto/ywave-ai-video-mcp",
+  "name": "com.imzyw.studio/ywave-ai-video-mcp",
   "title": "YWave AI Video MCP",
   "description": "Live AI video pricing, 12h health routing, drama budgets & Open v1 generation MCP (11 tools).",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "websiteUrl": "https://studio.imzyw.com/",
   "repository": {
     "url": "https://github.com/yuanweizhang94-crypto/ywave-ai-video-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "ywave-ai-video-mcp",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "transport": {
         "type": "stdio"
       }

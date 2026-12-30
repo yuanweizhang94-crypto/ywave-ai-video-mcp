@@ -124,7 +124,7 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
       });
       assert.equal(init.result.protocolVersion, "2025-03-26");
       assert.equal(init.result.serverInfo.name, "ywave-ai-video-mcp");
-      assert.equal(init.result.serverInfo.version, "2.0.0");
+      assert.equal(init.result.serverInfo.version, "2.0.1");
 
       client.notify("notifications/initialized");
       const ping = await client.request("ping");

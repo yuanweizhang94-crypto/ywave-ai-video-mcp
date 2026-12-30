@@ -28,7 +28,7 @@ import {
 } from "./executor.mjs";
 
 const SERVER_NAME = "ywave-ai-video-mcp";
-const SERVER_VERSION = "2.0.0";
+const SERVER_VERSION = "2.0.1";
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
 const LIVE_CATALOG_TIMEOUT_MS = 6000;
