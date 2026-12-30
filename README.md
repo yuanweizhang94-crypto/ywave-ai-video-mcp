@@ -24,6 +24,23 @@ Zero-dependency **Model Context Protocol (MCP)** server synced **2026-12-28** di
 
 ---
 
+
+> **NEW (Dec 31, 2026) — Zero-Install Remote MCP + Browser Infinite Canvas**: Connect Claude Code, Cursor, Codex, or Antigravity directly to our hosted **16-tool Streamable HTTP MCP Server** (`https://studio.imzyw.com/api/mcp`) paired with the live **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, and one-click **CapCut `.zip` / DaVinci Resolve / Premiere `.fcpxml` / `.edl`** timeline export). Credits never expire, auto-refund on failure, instant Email + Password signup, Card / Apple Pay / 0% USDT (`+5%` bonus).
+>
+> ```json
+> {
+>   "mcpServers": {
+>     "ywave-canvas": {
+>       "type": "http",
+>       "url": "https://studio.imzyw.com/api/mcp",
+>       "headers": { "Authorization": "Bearer yw_live_YOUR_ACCESS_KEY" }
+>     }
+>   }
+> }
+> ```
+> Explore live templates free at **[studio.imzyw.com/canvas](https://studio.imzyw.com/canvas)** · Full EN/RU guide at **[studio.imzyw.com/guide](https://studio.imzyw.com/guide)**.
+
+
 ## Quick Setup (Cursor / Claude Desktop / Windsurf / Cline)
 
 Requires **Node.js 18+**. Zero `npm install`, zero API key needed for pricing/health/snippet tools:
