@@ -1,18 +1,20 @@
 {
   "name": "ywave-ai-video-mcp",
+  "mcpName": "io.github.yuanweizhang94-crypto/ywave-ai-video-mcp",
   "version": "2.0.0",
   "description": "Zero-dependency executable MCP server (11 tools) for YWave AI video: live pricing & 12h health routing, short-drama budgeting, snippets, plus direct balance, media upload, image/video/audio generation, video upscaling, and run polling against studio.imzyw.com or yw.ljvideo.cn.",
   "type": "module",
   "main": "./src/server.mjs",
   "bin": {
-    "ywave-ai-video-mcp": "./src/server.mjs"
+    "ywave-ai-video-mcp": "src/server.mjs"
   },
   "files": [
     "src/",
     "README.md",
     "LICENSE",
     "smithery.yaml",
-    "glama.json"
+    "glama.json",
+    "server.json"
   ],
   "scripts": {
     "start": "node ./src/server.mjs",

@@ -3,6 +3,7 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yuanweizhang94-crypto-ywave-ai-video-mcp-2f91f784/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yuanweizhang94-crypto-ywave-ai-video-mcp-2f91f784)
 
 [![MCP Server](https://img.shields.io/badge/MCP-stdio%20%7C%20Zero%20Deps-blue)](https://modelcontextprotocol.io)
+[![npm version](https://img.shields.io/npm/v/ywave-ai-video-mcp)](https://www.npmjs.com/package/ywave-ai-video-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-ai-video-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-ai-video-mcp)
 [![Node >= 18](https://img.shields.io/badge/Node-%3E%3D18.0-brightgreen)](https://nodejs.org)
 [![Seedance 2.6](https://img.shields.io/badge/Seedance%202.6-%240.037--%240.044%2Fs%20(Save%2075%25--80%25)-orange)](https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp)
@@ -50,7 +51,7 @@ Requires **Node.js 18+**. Zero `npm install`, zero API key needed for pricing/he
   "mcpServers": {
     "ywave-ai-video": {
       "command": "npx",
-      "args": ["-y", "github:yuanweizhang94-crypto/ywave-ai-video-mcp"]
+      "args": ["-y", "ywave-ai-video-mcp"]
     }
   }
 }
