@@ -9,6 +9,9 @@
 
 Zero-dependency **Model Context Protocol (MCP)** server synced **2026-12-28** directly with live **`https://studio.imzyw.com/api/public/models`** (with built-in 12-hour success rate, average render time, and stability tags). Lets Cursor, Claude Desktop, Windsurf, and Cline compare live AI video credit pricing, estimate multi-episode short-drama budgets, auto-route around busy/volatile pools, and generate runnable code snippets for **`https://studio.imzyw.com/api/open/v1`**.
 
+> ### 🔥 2026-12-30 Highlight: Seedance 2.6 Native 1080P (`model-396607063372597160`)
+> **4–30s Flat-Rate · 30 Images + 10 Reference Videos + 10 Audio Tracks** for just **`8.60 Credits / clip`** — **`$1.52 USDT (+5% bonus ≈ $0.051/s)`** / **`$1.59 Card ($0.053/s)`** / **CN `¥4.30/clip (¥0.143/s)`**. Saves 73%–90% vs `$5.70–$15.00` metered relays! (No first/last frame · elastic promo pool ~15m avg · 100% 12h rate · 100% auto-refund on failure.)
+
 > ### 🚀 Global Web Studio, Unified REST API & Instant Key Delivery (EN/RU)
 > - 🌍 **Web Studio (No +86 Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
 > - ⚡ **Unified REST API Base**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
@@ -82,6 +85,7 @@ Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_REGION=cn` to
 
 | Model | Live Model ID | Spec | Credit Price | Approx. USD | Stability Tag |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **★ Seedance 2.6 Native 1080P (Flat)** | `model-396607063372597160` | **Native 1080P** · 4–30s, 30 img + 10 vid + 10 aud (no 1st/last frame) | **1080P `8.60/clip`** (CN `¥4.30`) | **`$1.52 USDT +5% / $1.59 Card`** (`$0.051/s`) | `Elastic promo pool · ~15m avg` |
 | **Seedance 2.6 Flash (Per-Sec)** | `model-392400771926196214` | 4–30s, 10 img + 5 vid + 5 aud | **480P `0.20/s` · 720P `0.24/s`** | **`$0.037–$0.044/s`** *(75%–80% off)* | `Fastest & Stable` |
 | **Seedance 2.6 Flash (Flat Rate)** | `model-392334768842175204` | 4–30s, no ref video | **480P `3.80` · 720P `6.00`** | **`~$0.70 / ~$1.11`** *(>=20s / >=26s)* | `Fastest & Stable` |
 | **Seedance 2.6 Pro (Per-Sec)** | `model-392314331259042377` | 10–30s, 30 img + 10 vid + 10 aud | **720P `0.66/s`** | **`~$0.122/s`** | `Fastest & Stable` |

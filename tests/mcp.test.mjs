@@ -266,7 +266,8 @@ describe("ywave-ai-video-mcp (newline-delimited stdio)", () => {
         })
       );
       assert.equal(listOffline.source, "snapshot_fallback");
-      assert.equal(listOffline.models.length, 14);
+      assert.equal(listOffline.models.length, 15);
+      assert.ok(listOffline.models.some((m) => m.model_id === "model-396607063372597160" && m.volatile_pool === true));
       assert.ok(listOffline.models.some((m) => m.model_id === "model-395663641099104262" && m.volatile_pool === true));
 
       const listLive = parseToolJson(

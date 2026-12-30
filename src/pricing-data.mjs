@@ -82,6 +82,27 @@ export const WESTERN_BENCHMARKS_USD_MICRO_PER_SEC = {
  */
 export const VERIFIED_MODELS = [
   {
+    id: "model-396607063372597160",
+    name: "Seedance 2.6 Native 1080P (30s + 10 Ref Videos)",
+    family: "seedance-2.6",
+    tier: "pro",
+    category: "VIDEO",
+    status: "ACTIVE",
+    volatile_pool: true,
+    status_note: "Elastic promo pool · ~15m avg (100% 12h)",
+    supports_first_last_frame: false,
+    supports_reference_images: true,
+    max_reference_images: 30,
+    supports_reference_videos: true,
+    max_reference_videos: 10,
+    supports_reference_audios: true,
+    max_reference_audios: 10,
+    notes: "Native 1080P, 4–30s flat 8.60 cr/clip ($1.52 USDT +5% / $1.59 Card = $0.051/s; CN ¥4.30). Saves 73%–90% vs $5.70–$15.00 metered relays. No first/last frame; 100% auto-refund on failure.",
+    variants: [
+      { code: "1080P", resolution: "1080P", billing_unit: "CALL", price_micro: 8_600_000, ref_video_price_micro: null, min_duration_seconds: 4, max_duration_seconds: 30 },
+    ],
+  },
+  {
     id: "model-392400771926196214",
     name: "Seedance 2.6 Flash (Per-Sec)",
     family: "seedance-2.6",
