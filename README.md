@@ -1,19 +1,23 @@
 # ywave-ai-video-mcp — Live AI Video Pricing & 12h Health Routing MCP Server
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yuanweizhang94-crypto-ywave-ai-video-mcp-2f91f784/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yuanweizhang94-crypto-ywave-ai-video-mcp-2f91f784)
+[![M8ven Score](https://m8ven.ai/badge/mcp/yuanweizhang94-crypto/ywave-ai-video-mcp)](https://m8ven.ai/mcp/yuanweizhang94-crypto/ywave-ai-video-mcp?s=readme)
 
 [![MCP Server](https://img.shields.io/badge/MCP-stdio%20%7C%20Zero%20Deps-blue)](https://modelcontextprotocol.io)
 [![npm version](https://img.shields.io/npm/v/ywave-ai-video-mcp)](https://www.npmjs.com/package/ywave-ai-video-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-ai-video-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-ai-video-mcp)
 [![Node >= 18](https://img.shields.io/badge/Node-%3E%3D18.0-brightgreen)](https://nodejs.org)
-[![Seedance 2.6](https://img.shields.io/badge/Seedance%202.6-%240.037--%240.044%2Fs%20(Save%2075%25--80%25)-orange)](https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp)
+[![Seedance 2.6](https://img.shields.io/badge/Seedance%202.6-%240.032--%240.049%2Fs%20Stable%20Pools-orange)](https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp)
 [![Telegram Bot](https://img.shields.io/badge/Telegram-%40YWaveStudioBot%20(%2B5%25%20USDT)-26A5E4)](https://t.me/YWaveStudioBot)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Zero-dependency **Model Context Protocol (MCP)** server synced **2026-12-28** directly with live **`https://studio.imzyw.com/api/public/models`** (with built-in 12-hour success rate, average render time, and stability tags). Lets Cursor, Claude Desktop, Windsurf, and Cline compare live AI video credit pricing, estimate multi-episode short-drama budgets, auto-route around busy/volatile pools, and generate runnable code snippets for **`https://studio.imzyw.com/api/open/v1`**.
+Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** directly with live **`https://studio.imzyw.com/api/public/models`** (with built-in 12-hour success rate, average render time, and stability tags). Lets Cursor, Claude Desktop, Windsurf, and Cline compare live AI video credit pricing, estimate multi-episode short-drama budgets, auto-route around busy/volatile pools, and generate runnable code snippets for **`https://studio.imzyw.com/api/open/v1`**.
 
-> ### 🔥 2026-12-30 Highlight: Seedance 2.6 Native 1080P (`model-396607063372597160`)
-> **4–30s Flat-Rate · 30 Images + 10 Reference Videos + 10 Audio Tracks** for just **`8.60 Credits / clip`** — **`$1.52 USDT (+5% bonus ≈ $0.051/s)`** / **`$1.59 Card ($0.053/s)`** / **CN `¥4.30/clip (¥0.143/s)`**. Saves 73%–90% vs `$5.70–$15.00` metered relays! (No first/last frame · elastic promo pool ~15m avg · 100% 12h rate · 100% auto-refund on failure.)
+> ### 🔥 2027 Stable Flagship Flat-Rate Pools (`$5` Trial Pack + 5-Chain USDT `+5%` Bonus)
+> - **Seedance 2.6 Pro 30s Flat (`model-1797839494588339`)**: 720P flat-rate up to 30s (`8.40 Cr ≈ $1.48 USDT` → `$0.049/s`)
+> - **Seedance 2.6 Flash (`model-392334768842175204` / Per-Sec `model-392400771926196214`)**: 480P `$0.67` · 720P `$0.99` flat (or `$0.032–$0.039/s`, ~2–5 min avg)
+> - **HappyWan 45s Flat (`model-391156574416556714`)**: 480P `$1.38` · 720P `$1.80` · Native 1080P `$2.23` for up to 45s
+> - **MAGI 2.5 Native 1080P 30s (`model-396365914364173362`)**: Native 1080P with up to 10 reference videos · 100% auto-refund on failure · never-expiring credits.
 
 > ### 🚀 Global Web Studio, Unified REST API & Instant Key Delivery (EN/RU)
 > - 🌍 **Web Studio (No +86 Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
