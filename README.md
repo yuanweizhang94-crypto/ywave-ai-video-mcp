@@ -130,6 +130,13 @@ npm test
 - [API Starter Kit (`ywave-seedance-api-starter`)](https://github.com/yuanweizhang94-crypto/ywave-seedance-api-starter)
 - [Zero-Dependency Python Cost CLI (`seedance-cost-cli`)](https://github.com/yuanweizhang94-crypto/seedance-cost-cli)
 
+## Flagship Guides & Live Platform (2027)
+
+- [YWave Global Studio — Infinite Canvas, $5 Trial & 5-Chain USDT (TRC20/BEP20/Arbitrum/Polygon/Solana +5% Bonus)](https://studio.imzyw.com/)
+- [English 2027 Guide: Stable, Fast Flat-Rate Seedance 2.6 Flash ($0.67/30s), 720P, 2.5 & HappyWan 45s](https://gpt.imzyw.com/guides/buy-seedance-2-6-kling-credits-5-dollar-trial-5-chain-usdt-2027.html)
+- [Руководство 2027 (RU): Оплата Seedance 2.6 в USDT (5 сетей, TRC20 без комиссии) и пробный пакет $5](https://gpt.imzyw.com/guides/oplata-seedance-2-6-usdt-5-setey-probnyy-paket-5-dollarov-2027-ru.html)
+- [Hosted 16-Tool Streamable HTTP MCP Endpoint & Docs](https://studio.imzyw.com/api)
+
 ## License
 
 [MIT](./LICENSE)
