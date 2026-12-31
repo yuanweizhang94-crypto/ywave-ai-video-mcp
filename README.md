@@ -1,7 +1,7 @@
 # ywave-ai-video-mcp — Live AI Video Pricing & 12h Health Routing MCP Server
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yuanweizhang94-crypto-ywave-ai-video-mcp-2f91f784/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yuanweizhang94-crypto-ywave-ai-video-mcp-2f91f784)
-[![M8ven Score](https://m8ven.ai/badge/mcp/yuanweizhang94-crypto/ywave-ai-video-mcp)](https://m8ven.ai/mcp/yuanweizhang94-crypto/ywave-ai-video-mcp?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/yuanweizhang94-crypto-ywave-ai-video-mcp-ah38df?v=8ef33009774c24044caf1ada0fc33a49)](https://m8ven.ai/mcp/yuanweizhang94-crypto-ywave-ai-video-mcp-ah38df?s=readme)
 
 [![MCP Server](https://img.shields.io/badge/MCP-stdio%20%7C%20Zero%20Deps-blue)](https://modelcontextprotocol.io)
 [![npm version](https://img.shields.io/npm/v/ywave-ai-video-mcp)](https://www.npmjs.com/package/ywave-ai-video-mcp)
