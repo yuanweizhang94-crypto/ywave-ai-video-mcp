@@ -11,42 +11,83 @@
 [![Telegram Bot](https://img.shields.io/badge/Telegram-%40YWaveStudioBot%20(%2B5%25%20USDT)-26A5E4)](https://t.me/YWaveStudioBot)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** directly with live **`https://studio.imzyw.com/api/public/models`** (with built-in 12-hour success rate, average render time, and stability tags). Lets Cursor, Claude Desktop, Windsurf, and Cline compare live AI video credit pricing, estimate multi-episode short-drama budgets, auto-route around busy/volatile pools, and generate runnable code snippets for **`https://studio.imzyw.com/api/open/v1`**.
+Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** directly with live **`https://studio.imzyw.com/api/public/models`** (39 active models with real-time 12-hour success rates, average queue latency, and pool stability tags). Lets Cursor, Claude Desktop, Claude Code, Windsurf, Cline, and Codex compare live AI video API pricing across metered clouds and flat-rate pools, apply the **15-Second Break-Even Rule**, estimate multi-episode budgets, auto-route around volatile promo pools, and execute jobs via **`https://studio.imzyw.com/api/open/v1`**.
 
-> ### 🔥 2027 Stable Flagship Flat-Rate Pools (`$5` Trial Pack + 5-Chain USDT `+5%` Bonus)
-> - **Seedance 2.6 Pro 30s Flat (`model-1797839494588339`)**: 720P flat-rate up to 30s (`8.40 Cr ≈ $1.48 USDT` → `$0.049/s`)
-> - **Seedance 2.6 Flash (`model-392334768842175204` / Per-Sec `model-392400771926196214`)**: 480P `$0.67` · 720P `$0.99` flat (or `$0.032–$0.039/s`, ~2–5 min avg)
-> - **HappyWan 45s Flat (`model-391156574416556714`)**: 480P `$1.38` · 720P `$1.80` · Native 1080P `$2.23` for up to 45s
-> - **MAGI 2.5 Native 1080P 30s (`model-396365914364173362`)**: Native 1080P with up to 10 reference videos · 100% auto-refund on failure · never-expiring credits.
+> ### 2027 Audited Stable Flat-Rate Pools (`$5` Trial + 5-Chain USDT `+5%` Bonus)
+> - **Seedance 2.6 Pro 30s Flat (Stable · `model-1797839494588339`)**: `8.4 Cr` = **`$1.48/clip`** (`$0.049/s` @ `$89` USDT) / **`$1.75/clip`** (`$0.058/s` @ `$5` Card) — 720P up to 30s, 100% 12h SR, `8.9m` avg (~76%–90% lower than metered APIs)
+> - **Seedance 2.6 Flash 30s Flat (`model-392334768842175204`)**: `3.8 / 5.6 Cr` = **`$0.67–$0.79` (480P) · `$0.99–$1.17` (720P, `$0.033–$0.039/s`)** — 100% 12h SR, `4.5m` avg (for `4–25s` shorts or reference videos, use `Flash Per-Sec` `0.22 Cr/s`, `3.1m` avg)
+> - **HappyWan 45s Flat (Stable · `model-391156574416556714`)**: `7.8 / 10.2 / 12.6 Cr` = **`$1.38–$2.63`** for 45s single-take renders (480P / 720P / 1080P, `$0.031–$0.058/s`) — 100% 12h SR, `12.3m` avg
+> - **MAGI 2.5 Promo 1080P 30s Flat (`model-396365914364173362`)**: `7.0 Cr` = **`$1.24–$1.46`** (`6.3m` avg, native 1080P + 10 ref videos + 1st/last frame; *elastic promo pool — anchor recurring budgets on stable pools*)
+> - **Zero Subscriptions · Never-Expiring Credits · 100% Auto-Refund on Failed Jobs · Business Invoicing Available**
 
-> ### 🚀 Global Web Studio, Unified REST API & Instant Key Delivery (EN/RU)
-> - 🌍 **Web Studio (No +86 Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
-> - ⚡ **Unified REST API Base**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
-> - 🤖 **24/7 USDT Key Delivery (`+5% Bonus Credits`)**: <https://t.me/YWaveStudioBot>
-> - 🔑 **API Pricing & Benchmark Guide**: <https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
-> - 📚 **English Tutorials**: <https://gpt.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
-> - 🛡️ **Z2U Buyer-Protected Escrow (`$8.99+`)**: <https://www.z2u.com/shop/ywshop>
+> ### Global Web Studio, 16-Tool Hosted MCP & Authoritative 2027 Benchmark
+> - **2027 Provider Cost Benchmark (Live Audited Jan 1, 2027)**: <https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html>
+> - **Engineering Deep Dive on Hashnode (15-Second Break-Even Rule)**: <https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark>
+> - **Web Studio (No +86 Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
+> - **Hosted 16-Tool Streamable HTTP MCP**: `https://studio.imzyw.com/api/mcp` · **Unified REST API**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
+> - **24/7 5-Chain USDT Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
+> - **API Pricing Overview & Calculator**: <https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
+> - **Z2U Buyer-Protected Escrow (`$8.99+`)**: <https://www.z2u.com/shop/ywshop>
 
 ---
 
+## 2027 Provider Cost Benchmark (Live Audited Jan 1, 2027)
 
-> **NEW (Dec 31, 2026) — Zero-Install Remote MCP + Browser Infinite Canvas**: Connect Claude Code, Cursor, Codex, or Antigravity directly to our hosted **16-tool Streamable HTTP MCP Server** (`https://studio.imzyw.com/api/mcp`) paired with the live **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, and one-click **CapCut `.zip` / DaVinci Resolve / Premiere `.fcpxml` / `.edl`** timeline export). Credits never expire, auto-refund on failure, instant Email + Password signup, Card / Apple Pay / 0% USDT (`+5%` bonus).
->
-> ```json
-> {
->   "mcpServers": {
->     "ywave-canvas": {
->       "type": "http",
->       "url": "https://studio.imzyw.com/api/mcp",
->       "headers": { "Authorization": "Bearer yw_live_YOUR_ACCESS_KEY" }
->     }
->   }
-> }
-> ```
-> Explore live templates free at **[studio.imzyw.com/canvas](https://studio.imzyw.com/canvas)** · Full EN/RU guide at **[studio.imzyw.com/guide](https://studio.imzyw.com/guide)**.
+Published retail rates audited **2027-01-01** across **GenMagic (`genmagic.co`)**, **PoYo (`poyo.ai`)**, **WaveSpeedAI / fal.ai**, and **YWave Global Studio (`https://studio.imzyw.com/`)**. YWave USD ranges span its `$89` Studio 5-chain USDT (`+5%` bonus, `$0.1766/Cr`) tier to its `$5` Trial Card (`$0.2083/Cr`) tier. Full methodology & live telemetry: **[Seedance 2.6 API Pricing (2027): GenMagic vs PoYo vs fal.ai vs YWave](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)** · **[Hashnode Engineering Breakdown](https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark)**.
 
+| Dimension | GenMagic (`genmagic.co`) | PoYo (`poyo.ai`) | WaveSpeedAI / fal.ai | YWave Global Studio (`studio.imzyw.com`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Billing Model** | Metered per second | Metered per second | Metered per second / serverless | **Hybrid: 15s / 30s / 45s Flat Pools + Per-Sec** |
+| **Seedance 2.6 Flagship · 30s (720P)** | `$7.38` (`$0.246/s`) | `$7.59` (`$0.253/s`) | `$10.26–$15.15` (`$0.342–$0.505/s`) | **`$1.48–$1.75`** (`8.4 Cr` flat · **`$0.049–$0.058/s`**) |
+| **Seedance 2.6 Flash · 30s (720P)** | `$2.97` (`$0.099/s`) | `$3.06` (`$0.102/s`) | `$2.16–$6.09` (`$0.072–$0.203/s`) | **`$0.99–$1.17`** (`5.6 Cr` flat · **`$0.033–$0.039/s`** · 480P `$0.67–$0.79`) |
+| **45s Single-Take Pool** | Metered only | Metered only | Metered only | **HappyWan 45s Flat: `$1.38–$2.63`** (480P / 720P / 1080P) |
+| **30 × 30s 720P Episode Cost** | `$221.40` | `$227.70` | `$307.80–$454.50` | **`$44.50–$52.50`** Pro Flat · **`$29.67`** Flash Flat |
+| **Credit Expiration & Refunds** | PAYG | Prepaid | fal.ai prepaid credits expire after **365 days** | **Credits never expire · 100% auto-refund on failure** |
+| **Hosted MCP & API** | REST API | REST API | REST / SDKs | **16-Tool Hosted MCP (`/api/mcp`) + Open REST API + Infinite Canvas** |
+| **Payment & Invoicing** | Card | Card | Card / Enterprise | **`$5` Trial Card/Apple Pay + 5-Chain USDT (`+5%`) · Business Invoices** |
 
-## Quick Setup (Cursor / Claude Desktop / Windsurf / Cline)
+> **Objective Latency & SLA Trade-Off**: YWave flat-rate pools run on asynchronous batch queues (**`3–12 min` average**; 100% 12-hour live completion rate across core pools on Jan 1, 2027). **Do not use YWave flat-rate queues for `<60s` real-time synchronous consumer UX or strict US data-residency compliance** — for sub-minute interactive pipelines or US-cloud SLA mandates, choose **`fal.ai`** or official cloud APIs.
+
+---
+
+## 15-Second Break-Even Routing Rule
+
+Flat-rate billing is not automatically cheaper for every shot length — route programmatically by duration and reference inputs:
+
+| Workload / Shot Profile | Optimal Route | Math / Break-Even Threshold | Typical Cost & Latency |
+| :--- | :--- | :--- | :--- |
+| **Seedance 2.6 Pro · `10–14s`** *(or needs 1–10 ref videos)* | `Seedance 2.6 Pro (Per-Sec)` (`model-392314331259042377`) | `0.58 Cr/s` × `10–14s` = `5.80–8.12 Cr` (`< 8.4 Cr`) | `$1.02–$1.69` · `7.1m` avg |
+| **Seedance 2.6 Pro · `15–30s`** *(image/audio refs)* | `Seedance 2.6 Pro 30s Flat (Stable)` (`model-1797839494588339`) | **`8.4 / 0.58 = 14.48s` → `≥15s` flat always wins** (seconds 16–30 cost `$0.00` extra) | **`$1.48–$1.75`** (`$0.049–$0.058/s`) · `8.9m` avg |
+| **Seedance 2.6 Flash · `4–25s`** *(or 1st/last frame / ref videos)* | `Seedance 2.6 Flash (Per-Sec)` (`model-392400771926196214`) | `0.22 Cr/s` 720P (`5.6 / 0.22 = 25.45s`) · `0.18 Cr/s` 480P (`21.11s`) | `$0.032–$0.046/s` · **`3.1m` avg** (faster & cheaper) |
+| **Seedance 2.6 Flash · `26–30s`** *(uncut batch)* | `Seedance 2.6 Flash (Flat Rate)` (`model-392334768842175204`) | `3.8 Cr` (480P) / `5.6 Cr` (720P) flat cap | **`$0.67–$1.17`** (`$0.022–$0.039/s`) · `4.5m` avg |
+| **Uncut `31–45s` Long Take** | `HappyWan 45s Flat (Stable)` (`model-391156574416556714`) | `7.8 / 10.2 / 12.6 Cr` flat (480P / 720P / 1080P) | **`$1.38–$2.63`** (`$0.031–$0.058/s`) · `12.3m` avg |
+| **External Metered Crossover** | `Seedance 2.6 Pro 30s Flat` vs GenMagic / PoYo / fal.ai | Beats GenMagic (`$0.246/s`) & PoYo (`$0.253/s`) past **`6–7s`**; beats fal.ai (`$0.505/s`) past **`3–4s`** | **30 clips: `$44.50–$52.50`** vs **`$221.40–$454.50`** |
+
+---
+
+## Option A — Zero-Install Hosted 16-Tool MCP + Infinite Canvas
+
+Connect Claude Code, Cursor, Codex, or Antigravity directly to our hosted **16-tool Streamable HTTP MCP Server** (`https://studio.imzyw.com/api/mcp`) paired with the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, and one-click **CapCut `.zip` / DaVinci Resolve / Premiere `.fcpxml` / `.edl`** timeline export). One never-expiring credit balance powers Web Studio, Infinite Canvas, Open REST API, and Hosted MCP.
+
+```json
+{
+  "mcpServers": {
+    "ywave-canvas": {
+      "type": "http",
+      "url": "https://studio.imzyw.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer yw_live_YOUR_ACCESS_KEY"
+      }
+    }
+  }
+}
+```
+
+Explore live templates free at **[studio.imzyw.com/canvas](https://studio.imzyw.com/canvas)** · Full EN/RU docs at **[studio.imzyw.com/guide](https://studio.imzyw.com/guide)**.
+
+---
+
+## Option B — Local Zero-Dependency stdio MCP (11 Tools)
 
 Requires **Node.js 18+**. Zero `npm install`, zero API key needed for pricing/health/snippet tools:
 
@@ -61,20 +102,18 @@ Requires **Node.js 18+**. Zero `npm install`, zero API key needed for pricing/he
 }
 ```
 
-## Available MCP Tools (11 Tools — Planning + Live Execution)
-
-### Pricing, Health & Codegen (No API Key Required)
+### Pricing, Health & Codegen Tools (No API Key Required)
 
 | Tool | Purpose | Key Inputs |
 | :--- | :--- | :--- |
-| `compare_ai_video_pricing` | Rank live YWave routes (per-second vs flat) and compare vs Western APIs ($0.17–$0.23/s). | `duration_seconds`, `resolution`, `family`, `pack`, `include_reference_video`, `exclude_volatile` |
+| `compare_ai_video_pricing` | Rank live YWave routes (per-second vs flat) and compare vs metered clouds (GenMagic `$0.246/s`, PoYo `$0.253/s`, fal.ai `~$0.505/s`). | `duration_seconds`, `resolution`, `family`, `pack`, `include_reference_video`, `exclude_volatile` |
 | `estimate_short_drama_budget` | Calculate exact credit & USD budgets across episodes, shots, keyframes (`YW Image 2.6 Fast` / `Nano Banana 3`), and retake factors. | `episode_count`, `episode_duration_seconds`, `shots_per_episode`, `keyframes_per_shot`, `retake_factor`, `image_model`, `pack`, `exclude_volatile` |
-| `list_ywave_models` | Query live **`https://studio.imzyw.com/api/public/models`** with 12h `health.successRate`, `health.avgDurationSec`, `statusNote` (`Fastest & Stable` / `Stable` / `Flash pool · May pause`), and `volatilePool` filtering. | `category`, `query`, `active_only`, `exclude_volatile`, `min_success_rate`, `include_full_catalog`, `offline_only` |
+| `list_ywave_models` | Query live **`https://studio.imzyw.com/api/public/models`** (39 models) with 12h `health.successRate`, `health.avgDurationSec`, stability tags, and `volatilePool` filtering. | `category`, `query`, `active_only`, `exclude_volatile`, `min_success_rate`, `include_full_catalog`, `offline_only` |
 | `generate_api_snippet` | Output runnable `python`, `node`, or `curl` snippets targeting **`https://studio.imzyw.com/api/open/v1`** with optional live 12h health check & `Idempotency-Key`. | `language`, `protocol`, `model_id`, `duration_seconds`, `resolution`, `aspect_ratio`, `include_health_check`, `prompt` |
 
 ### Direct Executable API Tools (Requires `YWAVE_API_KEY`)
 
-Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_REGION=cn` to route to Mainland China **`https://yw.ljvideo.cn/api/open/v1`**, or `YWAVE_API_BASE` for any Open v1-compatible gateway. Without `YWAVE_API_KEY`, tools return clear setup links instead of crashing.
+Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_API_BASE` to target any Open v1-compatible gateway. Without `YWAVE_API_KEY`, tools return clear setup links instead of crashing.
 
 | Tool | Purpose | Key Inputs |
 | :--- | :--- | :--- |
@@ -86,41 +125,45 @@ Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_REGION=cn` to
 | `ywave_enhance_video` | Upscale video to `720p`/`1080p`/`2k`/`4k`. | `video_path` or `storage_key`, `resolution`, `dry_run`, `wait`, `output_dir` |
 | `ywave_get_run` | Poll a single run (`GET /runs/{runId}`) and optionally download the finished asset. | `run_id`, `wait`, `output_path`, `poll_interval_ms`, `timeout_ms` |
 
-> **Looking for the Chinese-first full studio kit** (Web workspace, batch storyboard CLI with resume, subtitle removal, and `ywave-drama-pipeline` Agent Skill)? Check out [`ywave-studio-kit`](https://github.com/yuanweizhang94-crypto/ywave-studio-kit).
+> **Looking for the Chinese-first open-source studio kit** (Web workspace, resumable batch storyboard CLI, subtitle removal, and `ywave-drama-pipeline` Agent Skill)? Check out [`ywave-studio-kit`](https://github.com/yuanweizhang94-crypto/ywave-studio-kit).
 
 ---
 
-## Prepaid Credit Packs & Payments
+## Prepaid Credit Packs & Payments (Never Expire)
 
-| Pack | Price (USD) | Credits | Effective Rate |
-| :--- | ---: | ---: | ---: |
-| **Starter Pack** | `$15` | `75 Credits` | `$0.200/cr` |
-| **Creator Pack** | `$39` | `200 Credits` | `$0.195/cr` |
-| **Studio Volume Pack** | `$89` | `480 Credits` | `$0.185/cr` *(default)* |
+| Pack | Price (USD) | Card / Apple Pay Credits | 5-Chain USDT (`+5%`) Credits | Effective Rate (USDT – Card) |
+| :--- | ---: | ---: | ---: | ---: |
+| **Trial Pack** | **`$5`** | `24 Cr` | `25 Cr` | `$0.2000 – $0.2083/Cr` |
+| **Starter Pack** | `$15` | `75 Cr` | `79 Cr` | `$0.1899 – $0.2000/Cr` |
+| **Creator Pack** | `$39` | `200 Cr` | `210 Cr` | `$0.1857 – $0.1950/Cr` |
+| **Studio Volume Pack** | `$89` | `480 Cr` | `504 Cr` | **`$0.1766 – $0.1854/Cr`** |
 
-- **Credit/Debit Card & Apple Pay** (Checkout on `studio.imzyw.com`)
-- **On-Chain USDT (`+5% Bonus Credits`, Web & `@YWaveStudioBot` 24/7 instant key delivery)**
-- **Z2U Escrow (`$8.99+` at `https://www.z2u.com/shop/ywshop`)**
-- Credits never expire · No +86 phone · No monthly subscription · 100% auto-refund on failed jobs.
+- **Creem Card & Apple Pay** (`$5–$500` custom integer top-ups on `studio.imzyw.com`)
+- **0%-Fee 5-Chain USDT (`+5%` Bonus Credits)**: `TRC20 / BEP20 / Arbitrum / Polygon / Solana` (`$5–$1,000` on web checkout or 24/7 via `@YWaveStudioBot`)
+- **Z2U Buyer-Protected Escrow** (`$8.99+` at `https://www.z2u.com/shop/ywshop`)
+- **No monthly subscription · Credits never expire · No +86 phone · 100% auto-refund on failed/moderated jobs · Business invoicing available (tax borne by client).**
 
 ---
 
-## Live Model Pricing Snapshot (2026-12-28 · Studio Pack `$0.1854/cr`)
+## Live Model Pricing Snapshot (Audited 2027-01-01 · 39 Live Models)
 
-| Model | Live Model ID | Spec | Credit Price | Approx. USD | Stability Tag |
+Sampled live from `https://studio.imzyw.com/api/public/models` on **2027-01-01**. USD ranges show `$89` Studio USDT (`$0.1766/Cr`) to `$5` Trial Card (`$0.2083/Cr`).
+
+| Model | Live Model ID | Spec & Reference Limits | Credit Price | USD Range (`$89` USDT – `$5` Card) | Live 12h Health & Pool |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **★ Seedance 2.6 Native 1080P (Flat)** | `model-396607063372597160` | **Native 1080P** · 4–30s, 30 img + 10 vid + 10 aud (no 1st/last frame) | **1080P `8.60/clip`** (CN `¥4.30`) | **`$1.52 USDT +5% / $1.59 Card`** (`$0.051/s`) | `Elastic promo pool · ~15m avg` |
-| **Seedance 2.6 Flash (Per-Sec)** | `model-392400771926196214` | 4–30s, 10 img + 5 vid + 5 aud | **480P `0.20/s` · 720P `0.24/s`** | **`$0.037–$0.044/s`** *(75%–80% off)* | `Fastest & Stable` |
-| **Seedance 2.6 Flash (Flat Rate)** | `model-392334768842175204` | 4–30s, no ref video | **480P `3.80` · 720P `6.00`** | **`~$0.70 / ~$1.11`** *(>=20s / >=26s)* | `Fastest & Stable` |
-| **Seedance 2.6 Pro (Per-Sec)** | `model-392314331259042377` | 10–30s, 30 img + 10 vid + 10 aud | **720P `0.66/s`** | **`~$0.122/s`** | `Fastest & Stable` |
-| **Seedance 2.6 Pro Saver (Flat)** | `model-1797839494588339` | 5–30s, 30 img + 10 vid + 10 aud | **720P `10.00/clip`** | **`~$1.85/clip`** *(>=16s vs Pro Per-Sec)* | `Stable · Longer queue` |
-| **HappyWan Promo (Flat)** | `model-395663641099104262` | 2–45s, no ref video | **480P `2.30` · 720P `4.60`** | **`~$0.43 / ~$0.85`** | `Flash pool · May pause` |
-| **HappyWan (Per-Sec)** | `model-388373234946412546` | 10–45s, 50 img + 10 vid + 10 aud | **480P `0.216/s` · 720P `0.324/s` · 1080P `0.54/s`** | **`$0.040–$0.100/s`** | `Stable` |
-| **HappyWan Flat (Image/Text)** | `model-391156574416556714` | 5–45s, no ref video | **480P `8.05` · 720P `14.95`** | **`~$1.49 / ~$2.77`** *(480P >=38s)* | `Stable · Longer queue` |
-| **Kling 4.5 (Per-Sec)** | `model-390902319505469232` | 4–45s, first/last frame | **480P `0.232/s` · 1080P `0.6815/s`** | **`$0.043 / $0.126/s`** | `Busy · May retry` |
-| **PixVerse V7** | `model-1797423901545409` | 10–60s single shot | **480P `0.1553/s` · 720P `0.2795/s` · 1080P `0.4658/s`** | **`$0.029–$0.086/s`** | `Fastest & Stable` |
-| **YW Image 2.6 Fast** | `model-102055135080873991` | Keyframe image | **1K `0.04` · 2K `0.06` · 4K `0.10`** | **`$0.007–$0.019/img`** | `Fastest & Stable` |
-| **Nano Banana 3** | `model-1796815661017002` | High-fidelity image | **1K `0.345` · 2K `0.46` · 4K `0.69`** | **`$0.064–$0.128/img`** | `Fastest & Stable` |
+| **Seedance 2.6 Pro 30s Flat (Stable)** | `model-1797839494588339` | 720P · 5–30s · 30 img / 0 vid / 10 aud | **720P `8.4 Cr/clip`** | **`$1.48–$1.75/clip`** (`$0.049–$0.058/s`) | `Stable · 100% SR · 8.9m avg` |
+| **Seedance 2.5 30s Flat (Best Value)** | `model-383098755454392198` | 480P / 720P · 4–30s · 30 img / 0 vid / 10 aud | **480P `5.8` · 720P `8.2 Cr/clip`** | **`$1.02–$1.21` / `$1.45–$1.71`** | `Stable · 100% SR · 8.4m avg` |
+| **Seedance 2.6 Flash (Flat Rate)** | `model-392334768842175204` | 480P / 720P · 4–30s · 10 img / 0 vid / 5 aud | **480P `3.8` · 720P `5.6 Cr/clip`** | **`$0.67–$0.79` / `$0.99–$1.17`** | `Fast & Stable · 100% SR · 4.5m avg` |
+| **Seedance 2.6 Flash (Per-Sec)** | `model-392400771926196214` | 480P / 720P · 4–30s · 10 img / 5 vid / 5 aud + 1st/last | **480P `0.18/s` · 720P `0.22/s`** | **`$0.032–$0.046/s`** *(best for 4–25s)* | `Fastest & Stable · 100% SR · 3.1m avg` |
+| **Seedance 2.6 Pro (Per-Sec)** | `model-392314331259042377` | 720P · 10–30s · 30 img / 10 vid / 10 aud | **720P `0.58 Cr/s`** | **`$0.102–$0.121/s`** *(best for 10–14s / ref vid)* | `Stable · 100% SR · 7.1m avg` |
+| **HappyWan 45s Flat (Stable)** | `model-391156574416556714` | 480P / 720P / 1080P · 5–45s · 50 img / 0 vid / 10 aud | **`7.8` / `10.2` / `12.6 Cr/clip`** | **`$1.38–$1.63` / `$1.80–$2.13` / `$2.23–$2.63`** | `Stable · 100% SR · 12.3m avg` |
+| **HappyWan (Per-Sec)** | `model-388373234946412546` | 480P / 720P / 1080P · 10–45s · 50 img / 10 vid / 10 aud | **`0.198` / `0.288` / `0.522 Cr/s`** | **`$0.035–$0.109/s`** | `Stable · 100% SR · 7.4m avg` |
+| **Kling 4.5 (Per-Sec)** | `model-390902319505469232` | 480P / 1080P · 4–45s · 9 img + 1st/last | **480P `0.232/s` · 1080P `0.6815/s`** | **`$0.041–$0.142/s`** | `Stable · 100% SR · 13.3m avg` |
+| **PixVerse V7 (Up to 60s)** | `model-1797423901545409` | 480P / 720P / 1080P · 10–60s · 30 img / 5 aud | **`0.1755` / `0.3159` / `0.5265 Cr/s`** | **`$0.031–$0.110/s`** *(up to 60s)* | `Stable · 100% SR · 6.0m avg` |
+| **Seedance 2.0 Fast 15s Flat (Value)** | `model-380964836437125373` | 720P · 4–15s · 9 img / 0 vid / 3 aud | **720P `2.2 Cr/clip`** | **`$0.39–$0.46/clip`** (`$0.026–$0.031/s`) | `Stable · 100% SR · 5.4m avg` |
+| **YW Image 2.6 Fast** | `model-102055135080873991` | Keyframe image (1K / 2K / 4K) | **1K `0.04` · 2K `0.06` · 4K `0.10`** | **`$0.007–$0.021/img`** | `Fastest & Stable · 100% SR · 0.4m avg` |
+| **Nano Banana 3** | `model-1796815661017002` | High-fidelity image (1K / 2K / 4K) | **1K `0.39` · 2K `0.52` · 4K `0.78`** | **`$0.069–$0.163/img`** | `Fastest & Stable · 100% SR · 0.8m avg` |
+| *MAGI 2.5 Promo (1080P · 30s Flat)* | `model-396365914364173362` | *Native 1080P · 4–30s · 50 img / 10 vid / 10 aud + 1st/last* | *1080P `7.0 Cr/clip`* | *`$1.24–$1.46/clip` (`$0.041–$0.049/s`)* | *`Elastic promo pool (volatilePool) · 100% SR · 6.3m avg`* |
 
 ## Testing
 
@@ -136,6 +179,8 @@ npm test
 
 ## Flagship Guides & Live Platform (2027)
 
+- [2027 Provider Cost Benchmark: GenMagic vs PoYo vs fal.ai vs YWave Global Studio (Live Audited Jan 1, 2027)](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)
+- [Hashnode Engineering Article: Cutting 30-Second Seedance 2.6 API Bills by 80% & The 15-Second Break-Even Rule](https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark)
 - [YWave Global Studio — Infinite Canvas, $5 Trial & 5-Chain USDT (TRC20/BEP20/Arbitrum/Polygon/Solana +5% Bonus)](https://studio.imzyw.com/)
 - [English 2027 Guide: Stable, Fast Flat-Rate Seedance 2.6 Flash ($0.67/30s), 720P, 2.5 & HappyWan 45s](https://gpt.imzyw.com/guides/buy-seedance-2-6-kling-credits-5-dollar-trial-5-chain-usdt-2027.html)
 - [Руководство 2027 (RU): Оплата Seedance 2.6 в USDT (5 сетей, TRC20 без комиссии) и пробный пакет $5](https://gpt.imzyw.com/guides/oplata-seedance-2-6-usdt-5-setey-probnyy-paket-5-dollarov-2027-ru.html)
