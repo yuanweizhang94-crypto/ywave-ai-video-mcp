@@ -1,6 +1,7 @@
 # ywave-ai-video-mcp — Live AI Video Pricing & 12h Health Routing MCP Server
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yuanweizhang94-crypto-ywave-ai-video-mcp-2f91f784/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yuanweizhang94-crypto-ywave-ai-video-mcp-2f91f784)
+[![Free Web Calculator](https://img.shields.io/badge/Free%20Web%20Calculator-studio.imzyw.com%2Ftools-059669)](https://studio.imzyw.com/tools/seedance-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp)
 [![M8ven Score](https://m8ven.ai/badge/mcp/yuanweizhang94-crypto-ywave-ai-video-mcp-ah38df?v=8ef33009774c24044caf1ada0fc33a49)](https://m8ven.ai/mcp/yuanweizhang94-crypto-ywave-ai-video-mcp-ah38df?s=readme)
 
 [![MCP Server](https://img.shields.io/badge/MCP-stdio%20%7C%20Zero%20Deps-blue)](https://modelcontextprotocol.io)
@@ -24,6 +25,9 @@ Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** di
 > - **2027 Provider Cost Benchmark (Live Audited Jan 1, 2027)**: <https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html>
 > - **Engineering Deep Dive on Hashnode (15-Second Break-Even Rule)**: <https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark>
 > - **Web Studio (No +86 Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
+> - **Interactive Same-Model Global Cost Calculator (vs fal.ai, GenMagic, PoYo, WaveSpeed)**: <https://studio.imzyw.com/tools/seedance-cost-calculator>
+> - **Free Browser AI Video Tools (Cinematic Prompt Studio · Shorts Safe-Zone · Storyboard & SRT)**: <https://studio.imzyw.com/tools>
+> - **2027 Global Pricing Benchmark on studio.imzyw.com**: <https://studio.imzyw.com/compare/seedance-2-6-pricing>
 > - **Hosted 16-Tool Streamable HTTP MCP**: `https://studio.imzyw.com/api/mcp` · **Unified REST API**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
 > - **24/7 5-Chain USDT Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
 > - **API Pricing Overview & Calculator**: <https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
