@@ -21,16 +21,18 @@ Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** di
 > - **MAGI 2.5 Promo 1080P 30s Flat (`model-396365914364173362`)**: `7.0 Cr` = **`$1.24–$1.46`** (`6.3m` avg, native 1080P + 10 ref videos + 1st/last frame; *elastic promo pool — anchor recurring budgets on stable pools*)
 > - **Zero Subscriptions · Never-Expiring Credits · 100% Auto-Refund on Failed Jobs · Business Invoicing Available**
 
-> ### Global Web Studio, 16-Tool Hosted MCP & Authoritative 2027 Benchmark
-> - **2027 Provider Cost Benchmark (Live Audited Jan 1, 2027)**: <https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html>
+> ### Global Web Studio, Single-Model Flat Pricing & 16-Tool Hosted MCP (Updated 2027-01-02)
+> - **Dedicated Single-Model Flat Pricing Sheets**: [Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate) · [HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate) · [Kling 4.5 PAYG ($0.041–$0.120/s)](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go) · [MAGI 2.5 Native 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)
+> - **Interactive Global Cost Calculator & 2027 Audit**: <https://studio.imzyw.com/tools/seedance-cost-calculator> · <https://studio.imzyw.com/compare/seedance-2-6-pricing>
+> - **China Domestic Portal (CN · ¥10起充 · 无限画布与剪映草稿)**: <https://video.imzyw.com/>
+> - **2027 Provider Cost Benchmark (Live Audited)**: <https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html>
 > - **Engineering Deep Dive on Hashnode (15-Second Break-Even Rule)**: <https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark>
 > - **Web Studio (No +86 Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
 > - **Interactive Same-Model Global Cost Calculator (vs fal.ai, GenMagic, PoYo, WaveSpeed)**: <https://studio.imzyw.com/tools/seedance-cost-calculator>
 > - **Free Browser AI Video Tools (Cinematic Prompt Studio · Shorts Safe-Zone · Storyboard & SRT)**: <https://studio.imzyw.com/tools>
 > - **2027 Global Pricing Benchmark on studio.imzyw.com**: <https://studio.imzyw.com/compare/seedance-2-6-pricing>
 > - **Hosted 16-Tool Streamable HTTP MCP**: `https://studio.imzyw.com/api/mcp` · **Unified REST API**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
-> - **24/7 5-Chain USDT Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
-> - **API Pricing Overview & Calculator**: <https://ai.gptyw.pro/video-api.html?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
+> - **24/7 5-Chain USDT/USDC Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
 > - **Z2U Buyer-Protected Escrow (`$8.99+`)**: <https://www.z2u.com/shop/ywshop>
 
 ---
