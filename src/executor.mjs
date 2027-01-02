@@ -110,7 +110,7 @@ function missingKeyResponse(cfg, action) {
   const message =
     cfg.region === "cn"
       ? `YWAVE_API_KEY is not set (${action}). Get a Mainland China API key at ${cfg.getKeyUrl} and set: export YWAVE_API_KEY="yw_your_key_here"`
-      : `YWAVE_API_KEY is not set (${action}). Get an API key (no +86 phone required, Card/Apple Pay/USDT) at ${cfg.getKeyUrl}${cfg.telegramBotUrl ? ` or ${cfg.telegramBotUrl}` : ""}, or set YWAVE_REGION=cn for https://yw.ljvideo.cn/developer. Then run: export YWAVE_API_KEY="yw_your_key_here"`;
+      : `YWAVE_API_KEY is not set (${action}). Get an API key (1-click Google/GitHub sign-in, 10-chain USDT/USDC from $2 +5% or Card/Apple Pay from $5) at ${cfg.getKeyUrl}${cfg.telegramBotUrl ? ` or ${cfg.telegramBotUrl}` : ""}, or set YWAVE_REGION=cn for https://yw.ljvideo.cn/developer. Then run: export YWAVE_API_KEY="yw_your_key_here"`;
   return {
     ok: false,
     error: "MISSING_API_KEY",

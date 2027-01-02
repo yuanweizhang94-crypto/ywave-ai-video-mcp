@@ -31,7 +31,7 @@ Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** di
 >   - **CN Live Rates (`2027-01-02` · `1 积分 = ¥1.00 RMB`)**: [Seedance 2.6 30s 720P `¥4.20`](https://yw.ljvideo.cn/models/model-1797839494588339) · [2.6 Flash 30s `¥1.90/¥2.80`](https://yw.ljvideo.cn/models/model-392334768842175204) · [HappyWan 45s `¥3.90/¥5.10/¥6.30`](https://yw.ljvideo.cn/models/model-391156574416556714) · [Seedance 2.5 30s `¥3.00/¥4.10`](https://yw.ljvideo.cn/models/model-383098755454392198) · [MAGI 2.5 1080P `¥3.50`](https://yw.ljvideo.cn/models/model-396365914364173362) · [Kling 4.5 `¥0.16/¥0.47/s`](https://yw.ljvideo.cn/models/model-390902319505469232) · [Seedance 2.0 Fast 15s `¥1.10`](https://yw.ljvideo.cn/models/model-380964836437125373)
 > - **2027 Provider Cost Benchmark (Live Audited)**: <https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html>
 > - **Engineering Deep Dive on Hashnode (15-Second Break-Even Rule)**: <https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark>
-> - **Web Studio (Google One-Click Sign-In · No `+86` Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp> — **Start from `$2` Micro Test (`9.6 Cr` Card / `10.08 Cr` 10-Chain USDT/USDC `+5%`) or `$5` Trial Pack (`24 Cr` / `25 Cr`)** · never-expiring credits · 100% auto-refund
+> - **Web Studio (1-Click Google/GitHub Sign-In · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp> — **Start from `$2` via 10-Chain USDT/USDC (`10.08 Cr`, `+5%` bonus) or `$5` via Card/Apple Pay (`24 Cr`)** · never-expiring credits · 100% auto-refund
 > - **Free Browser AI Video Tools (Cinematic Prompt Studio · Shorts Safe-Zone · Storyboard & SRT · 0-Cr Privacy Face Shield)**: <https://studio.imzyw.com/tools> · <https://studio.imzyw.com/apps>
 > - **Hosted 16-Tool Streamable HTTP MCP**: `https://studio.imzyw.com/api/mcp` · **Unified REST API**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
 > - **24/7 10-Chain Direct USDT/USDC Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
@@ -167,9 +167,9 @@ Full CN comparison & `1 积分 = ¥1.00` conversion sheet: [video.imzyw.com/yw-m
 | **Creator Pack** | `$39` | `200 Cr` | `210 Cr` | `$0.1857 – $0.1950/Cr` |
 | **Studio Volume Pack** | `$89` | `480 Cr` | `504 Cr` | **`$0.1766 – $0.1854/Cr`** |
 
-- **Google One-Click Sign-In · Start from `$2` (`9.6 Cr` Card/Apple Pay or `10.08 Cr` 10-Chain Direct USDT/USDC `+5%` bonus)** — custom integer top-ups `$2–$500` via Creem Card/Apple Pay or `$2–$1,000` via 0%-fee 10-Chain Direct USDT (`TRC20 / BEP20 / Arbitrum / Polygon / Solana`) + USDC (`Base / Arbitrum / Polygon / Solana / BEP20`) on `studio.imzyw.com` or 24/7 via `@YWaveStudioBot`
+- **1-Click Google/GitHub Sign-In · Pay-as-You-Go**: Start from **`$2` via 0%-fee 10-Chain Direct USDT/USDC (`10.08 Cr`, `+5%` bonus, custom `$2–$1,000`)** (`TRC20 / BEP20 / Arbitrum / Polygon / Solana` USDT + `Base / Arbitrum / Polygon / Solana / BEP20` USDC) or **`$5` via Card/Apple Pay (`24 Cr`, custom `$5–$500`)** on `studio.imzyw.com` or 24/7 via `@YWaveStudioBot`
 - **Z2U Buyer-Protected Escrow** (`$8.99+` at `https://www.z2u.com/shop/ywshop`)
-- **No monthly subscription · Never-expiring credits · 100% auto-refund on failed/moderated jobs · No `+86` phone · Business invoicing available (tax borne by client).**
+- **No monthly subscription · Never-expiring credits · 100% auto-refund on failed/moderated jobs · 1-click Google/GitHub sign-in · Business invoicing available (tax borne by client).**
 
 ---
 

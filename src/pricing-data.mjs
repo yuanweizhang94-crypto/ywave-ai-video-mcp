@@ -789,9 +789,9 @@ export function estimateShortDramaBudget(params = {}) {
         }
       : null,
     platform_notes: [
-      `Recommended pack: ${suggestedPack} (On-Chain USDT gives +5% Bonus Credits via Web or @YWaveStudioBot).`,
+      `Recommended pack: ${suggestedPack} (10-Chain USDT/USDC from $2 gives +5% Bonus Credits via Web or @YWaveStudioBot; Card/Apple Pay from $5).`,
       "Confirmed failed jobs are 100% auto-refunded; credits never expire.",
-      "No +86 phone number or monthly subscription required on https://studio.imzyw.com.",
+      "Zero monthly subscriptions; 1-click Google/GitHub sign-in on https://studio.imzyw.com.",
     ],
     links: {
       global_studio: PLATFORM_INFO.global_studio_url,
