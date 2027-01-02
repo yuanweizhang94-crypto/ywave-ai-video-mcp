@@ -14,7 +14,7 @@
 
 Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** directly with live **`https://studio.imzyw.com/api/public/models`** (39 active models with real-time 12-hour success rates, average queue latency, and pool stability tags). Lets Cursor, Claude Desktop, Claude Code, Windsurf, Cline, and Codex compare live AI video API pricing across metered clouds and flat-rate pools, apply the **15-Second Break-Even Rule**, estimate multi-episode budgets, auto-route around volatile promo pools, and execute jobs via **`https://studio.imzyw.com/api/open/v1`**.
 
-> ### 2027 Audited Stable Flat-Rate Pools (`$5` Trial + 5-Chain USDT `+5%` Bonus)
+> ### 2027 Audited Stable Flat-Rate Pools (`$5` Trial + 10-Chain USDT/USDC `+5%` Bonus)
 > - **Seedance 2.6 Pro 30s Flat (Stable · `model-1797839494588339`)**: `8.4 Cr` = **`$1.48/clip`** (`$0.049/s` @ `$89` USDT) / **`$1.75/clip`** (`$0.058/s` @ `$5` Card) — 720P up to 30s, 100% 12h SR, `8.9m` avg (~76%–90% lower than metered APIs)
 > - **Seedance 2.6 Flash 30s Flat (`model-392334768842175204`)**: `3.8 / 5.6 Cr` = **`$0.67–$0.79` (480P) · `$0.99–$1.17` (720P, `$0.033–$0.039/s`)** — 100% 12h SR, `4.5m` avg (for `4–25s` shorts or reference videos, use `Flash Per-Sec` `0.22 Cr/s`, `3.1m` avg)
 > - **HappyWan 45s Flat (Stable · `model-391156574416556714`)**: `7.8 / 10.2 / 12.6 Cr` = **`$1.38–$2.63`** for 45s single-take renders (480P / 720P / 1080P, `$0.031–$0.058/s`) — 100% 12h SR, `12.3m` avg
@@ -32,14 +32,14 @@ Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** di
 > - **Free Browser AI Video Tools (Cinematic Prompt Studio · Shorts Safe-Zone · Storyboard & SRT)**: <https://studio.imzyw.com/tools>
 > - **2027 Global Pricing Benchmark on studio.imzyw.com**: <https://studio.imzyw.com/compare/seedance-2-6-pricing>
 > - **Hosted 16-Tool Streamable HTTP MCP**: `https://studio.imzyw.com/api/mcp` · **Unified REST API**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
-> - **24/7 5-Chain USDT/USDC Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
+> - **24/7 10-Chain USDT/USDC Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
 > - **Z2U Buyer-Protected Escrow (`$8.99+`)**: <https://www.z2u.com/shop/ywshop>
 
 ---
 
 ## 2027 Provider Cost Benchmark (Live Audited Jan 1, 2027)
 
-Published retail rates audited **2027-01-01** across **GenMagic (`genmagic.co`)**, **PoYo (`poyo.ai`)**, **WaveSpeedAI / fal.ai**, and **YWave Global Studio (`https://studio.imzyw.com/`)**. YWave USD ranges span its `$89` Studio 5-chain USDT (`+5%` bonus, `$0.1766/Cr`) tier to its `$5` Trial Card (`$0.2083/Cr`) tier. Full methodology & live telemetry: **[Seedance 2.6 API Pricing (2027): GenMagic vs PoYo vs fal.ai vs YWave](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)** · **[Hashnode Engineering Breakdown](https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark)**.
+Published retail rates audited **2027-01-01** across **GenMagic (`genmagic.co`)**, **PoYo (`poyo.ai`)**, **WaveSpeedAI / fal.ai**, and **YWave Global Studio (`https://studio.imzyw.com/`)**. YWave USD ranges span its `$89` Studio 10-chain USDT/USDC (`+5%` bonus, `$0.1766/Cr`) tier to its `$5` Trial Card (`$0.2083/Cr`) tier. Full methodology & live telemetry: **[Seedance 2.6 API Pricing (2027): GenMagic vs PoYo vs fal.ai vs YWave](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)** · **[Hashnode Engineering Breakdown](https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark)**.
 
 | Dimension | GenMagic (`genmagic.co`) | PoYo (`poyo.ai`) | WaveSpeedAI / fal.ai | YWave Global Studio (`studio.imzyw.com`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -50,7 +50,7 @@ Published retail rates audited **2027-01-01** across **GenMagic (`genmagic.co`)*
 | **30 × 30s 720P Episode Cost** | `$221.40` | `$227.70` | `$307.80–$454.50` | **`$44.50–$52.50`** Pro Flat · **`$29.67`** Flash Flat |
 | **Credit Expiration & Refunds** | PAYG | Prepaid | fal.ai prepaid credits expire after **365 days** | **Credits never expire · 100% auto-refund on failure** |
 | **Hosted MCP & API** | REST API | REST API | REST / SDKs | **16-Tool Hosted MCP (`/api/mcp`) + Open REST API + Infinite Canvas** |
-| **Payment & Invoicing** | Card | Card | Card / Enterprise | **`$5` Trial Card/Apple Pay + 5-Chain USDT (`+5%`) · Business Invoices** |
+| **Payment & Invoicing** | Card | Card | Card / Enterprise | **`$5` Trial Card/Apple Pay + 10-Chain USDT/USDC (`+5%`) · Business Invoices** |
 
 > **Objective Latency & SLA Trade-Off**: YWave flat-rate pools run on asynchronous batch queues (**`3–12 min` average**; 100% 12-hour live completion rate across core pools on Jan 1, 2027). **Do not use YWave flat-rate queues for `<60s` real-time synchronous consumer UX or strict US data-residency compliance** — for sub-minute interactive pipelines or US-cloud SLA mandates, choose **`fal.ai`** or official cloud APIs.
 
@@ -137,7 +137,7 @@ Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_API_BASE` to 
 
 ## Prepaid Credit Packs & Payments (Never Expire)
 
-| Pack | Price (USD) | Card / Apple Pay Credits | 5-Chain USDT (`+5%`) Credits | Effective Rate (USDT – Card) |
+| Pack | Price (USD) | Card / Apple Pay Credits | 10-Chain USDT/USDC (`+5%`) Credits | Effective Rate (USDT/USDC – Card) |
 | :--- | ---: | ---: | ---: | ---: |
 | **Trial Pack** | **`$5`** | `24 Cr` | `25 Cr` | `$0.2000 – $0.2083/Cr` |
 | **Starter Pack** | `$15` | `75 Cr` | `79 Cr` | `$0.1899 – $0.2000/Cr` |
@@ -145,7 +145,7 @@ Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_API_BASE` to 
 | **Studio Volume Pack** | `$89` | `480 Cr` | `504 Cr` | **`$0.1766 – $0.1854/Cr`** |
 
 - **Creem Card & Apple Pay** (`$5–$500` custom integer top-ups on `studio.imzyw.com`)
-- **0%-Fee 5-Chain USDT (`+5%` Bonus Credits)**: `TRC20 / BEP20 / Arbitrum / Polygon / Solana` (`$5–$1,000` on web checkout or 24/7 via `@YWaveStudioBot`)
+- **0%-Fee 10-Chain USDT/USDC (`+5%` Bonus Credits)**: USDT (`TRC20 / BEP20 / Arbitrum / Polygon / Solana`) + USDC (`Base / Arbitrum / Polygon / Solana / BEP20`) (`$5–$1,000` on web checkout or 24/7 via `@YWaveStudioBot`)
 - **Z2U Buyer-Protected Escrow** (`$8.99+` at `https://www.z2u.com/shop/ywshop`)
 - **No monthly subscription · Credits never expire · No +86 phone · 100% auto-refund on failed/moderated jobs · Business invoicing available (tax borne by client).**
 
@@ -179,15 +179,18 @@ npm test
 
 ## Related Tools
 
-- [Interactive Web Cost Calculator](https://yuanweizhang94-crypto.github.io/seedance-2-5-cost-calculator/)
+- [ComfyUI Custom Nodes (`ComfyUI-YWave` · Published on Comfy Registry)](https://github.com/yuanweizhang94-crypto/ComfyUI-YWave)
+- [n8n Video Automation Workflows (`ywave-n8n-video-workflows`)](https://github.com/yuanweizhang94-crypto/ywave-n8n-video-workflows)
+- [YWave Studio Kit — Batch Drama Storyboard, CLI & Agent Skill (`ywave-studio-kit`)](https://github.com/yuanweizhang94-crypto/ywave-studio-kit)
 - [API Starter Kit (`ywave-seedance-api-starter`)](https://github.com/yuanweizhang94-crypto/ywave-seedance-api-starter)
 - [Zero-Dependency Python Cost CLI (`seedance-cost-cli`)](https://github.com/yuanweizhang94-crypto/seedance-cost-cli)
+- [Interactive Web Cost Calculator](https://yuanweizhang94-crypto.github.io/seedance-2-5-cost-calculator/)
 
 ## Flagship Guides & Live Platform (2027)
 
 - [2027 Provider Cost Benchmark: GenMagic vs PoYo vs fal.ai vs YWave Global Studio (Live Audited Jan 1, 2027)](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)
 - [Hashnode Engineering Article: Cutting 30-Second Seedance 2.6 API Bills by 80% & The 15-Second Break-Even Rule](https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark)
-- [YWave Global Studio — Infinite Canvas, $5 Trial & 5-Chain USDT (TRC20/BEP20/Arbitrum/Polygon/Solana +5% Bonus)](https://studio.imzyw.com/)
+- [YWave Global Studio — Infinite Canvas, $5 Trial & 10-Chain USDT/USDC (+5% Bonus)](https://studio.imzyw.com/)
 - [English 2027 Guide: Stable, Fast Flat-Rate Seedance 2.6 Flash ($0.67/30s), 720P, 2.5 & HappyWan 45s](https://gpt.imzyw.com/guides/buy-seedance-2-6-kling-credits-5-dollar-trial-5-chain-usdt-2027.html)
 - [Руководство 2027 (RU): Оплата Seedance 2.6 в USDT (5 сетей, TRC20 без комиссии) и пробный пакет $5](https://gpt.imzyw.com/guides/oplata-seedance-2-6-usdt-5-setey-probnyy-paket-5-dollarov-2027-ru.html)
 - [Hosted 16-Tool Streamable HTTP MCP Endpoint & Docs](https://studio.imzyw.com/api)

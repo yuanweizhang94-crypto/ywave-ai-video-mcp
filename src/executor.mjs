@@ -27,7 +27,7 @@ const REGION_PRESETS = {
 };
 
 export const EXECUTOR_DEFAULTS = {
-  imageModel: "model-102055135080873991", // YW Image 2.6 Fast / LJ image2.6 fast
+  imageModel: "model-102055135080873991", // YW Image 2.6 Fast
   videoModel: "model-392400771926196214", // Seedance 2.6 Flash (Per-Sec)
   audioModel: "model-389406036509536256", // Seed Audio 1.5
   enhanceModel: "model-102055135080874017", // Video Upscaler - Pro Detail
