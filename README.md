@@ -24,12 +24,13 @@ Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** di
 > ### Global Web Studio, 21-Node Canvas, `/apps` Creative Center & 16-Tool Hosted MCP (Updated 2027-01-02)
 > - **21-Node Infinite Canvas (`/canvas`) + 9 Production Templates**: <https://studio.imzyw.com/canvas> — newly added **`Creative App` (`recipe_app`)** and **`Deep Video Replica` (`video_deconstruct`)** nodes, built-in **`char_4view_to_drama`** (Portrait → 4-View Sheet → 3-Shot Short Drama) and **`deep_replica_pipeline`** (Deep Video Replica → Cinema Render → CapCut Draft) templates, 30x parallel queue, and one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export
 > - **Creative Apps & Deep Video Replica Center (`/apps`)**: <https://studio.imzyw.com/apps> — **13 One-Click Creative Image Apps** (Character 4-View Sheet locked `16:9` from `0.08 Cr`, Virtual Outfit Try-On, Face Studio, Product Packshots), **2-Step Deep Video Replica** (`0.30 Cr` zero-upload browser keyframe breakdown + 6 dialogue languages: `EN / RU / ZH / JA / ES / TH`), **Prompt Optimizer** (`0.15 Cr`), and **0-Credit Browser-Local Privacy Face Shield** (Canvas 2D, 0 uploads)
+> - **3 Neutral 2027 Multi-Provider Pricing Benchmarks**: [Seedance 2.6 Pricing (11 Providers)](https://studio.imzyw.com/compare/seedance-2-6-pricing) · [Kling 4.5 API Pricing (6 Providers)](https://studio.imzyw.com/compare/kling-4-5-api-pricing) · [HappyWan 45s API Pricing (6 Providers)](https://studio.imzyw.com/compare/happywan-45s-api-pricing) · [Interactive Cost Calculator](https://studio.imzyw.com/tools/seedance-cost-calculator)
+> - **Official n8n Community Node (`n8n-nodes-ywave`)**: `npm install n8n-nodes-ywave` ([npmjs.com](https://www.npmjs.com/package/n8n-nodes-ywave) · [GitHub + 3 Free Templates](https://github.com/yuanweizhang94-crypto/n8n-nodes-ywave))
 > - **Dedicated Single-Model Flat Pricing Sheets**: [Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate) · [HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate) · [Kling 4.5 PAYG ($0.041–$0.120/s)](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go) · [MAGI 2.5 Native 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)
-> - **Interactive Global Cost Calculator & 2027 Audit**: <https://studio.imzyw.com/tools/seedance-cost-calculator> · <https://studio.imzyw.com/compare/seedance-2-6-pricing>
 > - **China Domestic Portal (CN · ¥10起充 · 无限画布与剪映草稿)**: <https://video.imzyw.com/>
 > - **2027 Provider Cost Benchmark (Live Audited)**: <https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html>
 > - **Engineering Deep Dive on Hashnode (15-Second Break-Even Rule)**: <https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark>
-> - **Web Studio (No `+86` Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp> — **Start from `$5` (`24 Cr` Card/Apple Pay or `25 Cr` 10-Chain Direct USDT/USDC `+5%` bonus)** · never-expiring credits · 100% auto-refund
+> - **Web Studio (Google One-Click Sign-In · No `+86` Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp> — **Start from `$2` Micro Test (`9.6 Cr` Card / `10.08 Cr` 10-Chain USDT/USDC `+5%`) or `$5` Trial Pack (`24 Cr` / `25 Cr`)** · never-expiring credits · 100% auto-refund
 > - **Free Browser AI Video Tools (Cinematic Prompt Studio · Shorts Safe-Zone · Storyboard & SRT · 0-Cr Privacy Face Shield)**: <https://studio.imzyw.com/tools> · <https://studio.imzyw.com/apps>
 > - **Hosted 16-Tool Streamable HTTP MCP**: `https://studio.imzyw.com/api/mcp` · **Unified REST API**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
 > - **24/7 10-Chain Direct USDT/USDC Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
@@ -151,7 +152,7 @@ Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_API_BASE` to 
 | **Creator Pack** | `$39` | `200 Cr` | `210 Cr` | `$0.1857 – $0.1950/Cr` |
 | **Studio Volume Pack** | `$89` | `480 Cr` | `504 Cr` | **`$0.1766 – $0.1854/Cr`** |
 
-- **Start from `$5` (`24 Cr` Card/Apple Pay or `25 Cr` 10-Chain Direct USDT/USDC `+5%` bonus)** — custom integer top-ups `$5–$500` via Creem Card/Apple Pay or `$5–$1,000` via 0%-fee 10-Chain Direct USDT (`TRC20 / BEP20 / Arbitrum / Polygon / Solana`) + USDC (`Base / Arbitrum / Polygon / Solana / BEP20`) on `studio.imzyw.com` or 24/7 via `@YWaveStudioBot`
+- **Google One-Click Sign-In · Start from `$2` (`9.6 Cr` Card/Apple Pay or `10.08 Cr` 10-Chain Direct USDT/USDC `+5%` bonus)** — custom integer top-ups `$2–$500` via Creem Card/Apple Pay or `$2–$1,000` via 0%-fee 10-Chain Direct USDT (`TRC20 / BEP20 / Arbitrum / Polygon / Solana`) + USDC (`Base / Arbitrum / Polygon / Solana / BEP20`) on `studio.imzyw.com` or 24/7 via `@YWaveStudioBot`
 - **Z2U Buyer-Protected Escrow** (`$8.99+` at `https://www.z2u.com/shop/ywshop`)
 - **No monthly subscription · Never-expiring credits · 100% auto-refund on failed/moderated jobs · No `+86` phone · Business invoicing available (tax borne by client).**
 
@@ -185,12 +186,14 @@ npm test
 
 ## Related Tools
 
+- [Official n8n Community Node (`n8n-nodes-ywave` · npm & 3 Free Templates)](https://github.com/yuanweizhang94-crypto/n8n-nodes-ywave) ([npmjs.com/package/n8n-nodes-ywave](https://www.npmjs.com/package/n8n-nodes-ywave))
 - [ComfyUI Custom Nodes (`ComfyUI-YWave` · Published on Comfy Registry)](https://github.com/yuanweizhang94-crypto/ComfyUI-YWave)
-- [n8n Video Automation Workflows (`ywave-n8n-video-workflows`)](https://github.com/yuanweizhang94-crypto/ywave-n8n-video-workflows)
+- [n8n Native HTTP Video Workflows (`ywave-n8n-video-workflows`)](https://github.com/yuanweizhang94-crypto/ywave-n8n-video-workflows)
 - [YWave Studio Kit — Batch Drama Storyboard, CLI & Agent Skill (`ywave-studio-kit`)](https://github.com/yuanweizhang94-crypto/ywave-studio-kit)
 - [API Starter Kit (`ywave-seedance-api-starter`)](https://github.com/yuanweizhang94-crypto/ywave-seedance-api-starter)
 - [Zero-Dependency Python Cost CLI (`seedance-cost-cli`)](https://github.com/yuanweizhang94-crypto/seedance-cost-cli)
 - [Interactive Web Cost Calculator](https://yuanweizhang94-crypto.github.io/seedance-2-5-cost-calculator/)
+- [2027 Multi-Provider Benchmarks: Seedance 2.6 · Kling 4.5 · HappyWan 45s](https://studio.imzyw.com/compare/seedance-2-6-pricing) ([Kling 4.5](https://studio.imzyw.com/compare/kling-4-5-api-pricing) · [HappyWan 45s](https://studio.imzyw.com/compare/happywan-45s-api-pricing))
 
 ## Flagship Guides & Live Platform (2027)
 
