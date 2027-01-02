@@ -21,18 +21,18 @@ Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** di
 > - **MAGI 2.5 Promo 1080P 30s Flat (`model-396365914364173362`)**: `7.0 Cr` = **`$1.24–$1.46`** (`6.3m` avg, native 1080P + 10 ref videos + 1st/last frame; *elastic promo pool — anchor recurring budgets on stable pools*)
 > - **Zero Subscriptions · Never-Expiring Credits · 100% Auto-Refund on Failed Jobs · Business Invoicing Available**
 
-> ### Global Web Studio, Single-Model Flat Pricing & 16-Tool Hosted MCP (Updated 2027-01-02)
+> ### Global Web Studio, 21-Node Canvas, `/apps` Creative Center & 16-Tool Hosted MCP (Updated 2027-01-02)
+> - **21-Node Infinite Canvas (`/canvas`) + 9 Production Templates**: <https://studio.imzyw.com/canvas> — newly added **`Creative App` (`recipe_app`)** and **`Deep Video Replica` (`video_deconstruct`)** nodes, built-in **`char_4view_to_drama`** (Portrait → 4-View Sheet → 3-Shot Short Drama) and **`deep_replica_pipeline`** (Deep Video Replica → Cinema Render → CapCut Draft) templates, 30x parallel queue, and one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export
+> - **Creative Apps & Deep Video Replica Center (`/apps`)**: <https://studio.imzyw.com/apps> — **13 One-Click Creative Image Apps** (Character 4-View Sheet locked `16:9` from `0.08 Cr`, Virtual Outfit Try-On, Face Studio, Product Packshots), **2-Step Deep Video Replica** (`0.30 Cr` zero-upload browser keyframe breakdown + 6 dialogue languages: `EN / RU / ZH / JA / ES / TH`), **Prompt Optimizer** (`0.15 Cr`), and **0-Credit Browser-Local Privacy Face Shield** (Canvas 2D, 0 uploads)
 > - **Dedicated Single-Model Flat Pricing Sheets**: [Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate) · [HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate) · [Kling 4.5 PAYG ($0.041–$0.120/s)](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go) · [MAGI 2.5 Native 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)
 > - **Interactive Global Cost Calculator & 2027 Audit**: <https://studio.imzyw.com/tools/seedance-cost-calculator> · <https://studio.imzyw.com/compare/seedance-2-6-pricing>
 > - **China Domestic Portal (CN · ¥10起充 · 无限画布与剪映草稿)**: <https://video.imzyw.com/>
 > - **2027 Provider Cost Benchmark (Live Audited)**: <https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html>
 > - **Engineering Deep Dive on Hashnode (15-Second Break-Even Rule)**: <https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark>
-> - **Web Studio (No +86 Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp>
-> - **Interactive Same-Model Global Cost Calculator (vs fal.ai, GenMagic, PoYo, WaveSpeed)**: <https://studio.imzyw.com/tools/seedance-cost-calculator>
-> - **Free Browser AI Video Tools (Cinematic Prompt Studio · Shorts Safe-Zone · Storyboard & SRT)**: <https://studio.imzyw.com/tools>
-> - **2027 Global Pricing Benchmark on studio.imzyw.com**: <https://studio.imzyw.com/compare/seedance-2-6-pricing>
+> - **Web Studio (No `+86` Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp> — **Start from `$5` (`24 Cr` Card/Apple Pay or `25 Cr` 10-Chain Direct USDT/USDC `+5%` bonus)** · never-expiring credits · 100% auto-refund
+> - **Free Browser AI Video Tools (Cinematic Prompt Studio · Shorts Safe-Zone · Storyboard & SRT · 0-Cr Privacy Face Shield)**: <https://studio.imzyw.com/tools> · <https://studio.imzyw.com/apps>
 > - **Hosted 16-Tool Streamable HTTP MCP**: `https://studio.imzyw.com/api/mcp` · **Unified REST API**: `https://studio.imzyw.com/api/open/v1` · **Live 12h Health API**: `https://studio.imzyw.com/api/public/models`
-> - **24/7 10-Chain USDT/USDC Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
+> - **24/7 10-Chain Direct USDT/USDC Key Delivery (`+5%` Bonus Credits)**: <https://t.me/YWaveStudioBot>
 > - **Z2U Buyer-Protected Escrow (`$8.99+`)**: <https://www.z2u.com/shop/ywshop>
 
 ---
@@ -71,9 +71,16 @@ Flat-rate billing is not automatically cheaper for every shot length — route p
 
 ---
 
-## Option A — Zero-Install Hosted 16-Tool MCP + Infinite Canvas
+## Option A — Zero-Install Hosted 16-Tool MCP + 21-Node Infinite Canvas & `/apps` Center
 
-Connect Claude Code, Cursor, Codex, or Antigravity directly to our hosted **16-tool Streamable HTTP MCP Server** (`https://studio.imzyw.com/api/mcp`) paired with the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, and one-click **CapCut `.zip` / DaVinci Resolve / Premiere `.fcpxml` / `.edl`** timeline export). One never-expiring credit balance powers Web Studio, Infinite Canvas, Open REST API, and Hosted MCP.
+Connect Claude Code, Cursor, Codex, or Antigravity directly to our hosted **16-tool Streamable HTTP MCP Server** (`https://studio.imzyw.com/api/mcp`) paired with the browser **[21-Node Infinite Canvas](https://studio.imzyw.com/canvas)** (**9 Production Templates**, newly added **`Creative App`** and **`Deep Video Replica`** nodes, built-in `char_4view_to_drama` and `deep_replica_pipeline` workflows, 30x parallel queue, and one-click **CapCut `.zip` / DaVinci Resolve / Premiere `.fcpxml` / `.edl`** timeline export). One never-expiring credit balance powers Web Studio, Infinite Canvas, `/apps`, Open REST API, and Hosted MCP.
+
+### Creative Apps & Deep Video Replica Center ([`studio.imzyw.com/apps`](https://studio.imzyw.com/apps))
+
+- **13 One-Click Creative Image Apps** *(from `0.08 Cr` on `YW Image 2.6 Fast` 1K)*: Character Sheets (**Character 4-View Sheet locked `16:9`**, Character 3-View Sheet, Face 3-View Reference), E-Commerce (**Virtual Outfit Try-On**, Garment Fabric Redesign, Product White-BG Angles, Product In-Use Lifestyle), **Face Studio** (Dual Face Fusion, One-Click Face Swap, Model Face & Hair Swap), Style & Realism (Chibi / Q-Style Cover, Photorealistic Portrait, AI Photo Retouch & Relight).
+- **2-Step Deep Video Replica (`0.30 Cr`)**: Zero-upload browser keyframe breakdown (4–60s video → local keyframes), 5 remix strategies (1:1 Faithful Replica, Subject Swap, Product Swap, Style Transfer, Hook & Pacing Remix), **6 dialogue languages (`EN / RU / ZH / JA / ES / TH`)**, smart fallback from direct video refs to keyframe grids for lower-cost flat-rate pools, and direct handoff to the `deep_replica_pipeline` canvas template.
+- **Prompt Optimizer (`0.15 Cr`)**: One-click reverse-prompting and cinematic prompt structuring in Web Studio & Canvas (100% auto-refund on failure).
+- **0-Credit Browser-Local Privacy Face Shield**: 100% client-side **Canvas 2D** privacy masking with **0 uploads** and **0 credits** before sending portraits to external video pipelines.
 
 ```json
 {
@@ -89,7 +96,7 @@ Connect Claude Code, Cursor, Codex, or Antigravity directly to our hosted **16-t
 }
 ```
 
-Explore live templates free at **[studio.imzyw.com/canvas](https://studio.imzyw.com/canvas)** · Full EN/RU docs at **[studio.imzyw.com/guide](https://studio.imzyw.com/guide)**.
+Explore all 9 live templates free at **[studio.imzyw.com/canvas](https://studio.imzyw.com/canvas)** · Try the Creative Apps & Deep Replica Center at **[studio.imzyw.com/apps](https://studio.imzyw.com/apps)** · Full EN/RU docs at **[studio.imzyw.com/guide](https://studio.imzyw.com/guide)**.
 
 ---
 
@@ -144,10 +151,9 @@ Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_API_BASE` to 
 | **Creator Pack** | `$39` | `200 Cr` | `210 Cr` | `$0.1857 – $0.1950/Cr` |
 | **Studio Volume Pack** | `$89` | `480 Cr` | `504 Cr` | **`$0.1766 – $0.1854/Cr`** |
 
-- **Creem Card & Apple Pay** (`$5–$500` custom integer top-ups on `studio.imzyw.com`)
-- **0%-Fee 10-Chain USDT/USDC (`+5%` Bonus Credits)**: USDT (`TRC20 / BEP20 / Arbitrum / Polygon / Solana`) + USDC (`Base / Arbitrum / Polygon / Solana / BEP20`) (`$5–$1,000` on web checkout or 24/7 via `@YWaveStudioBot`)
+- **Start from `$5` (`24 Cr` Card/Apple Pay or `25 Cr` 10-Chain Direct USDT/USDC `+5%` bonus)** — custom integer top-ups `$5–$500` via Creem Card/Apple Pay or `$5–$1,000` via 0%-fee 10-Chain Direct USDT (`TRC20 / BEP20 / Arbitrum / Polygon / Solana`) + USDC (`Base / Arbitrum / Polygon / Solana / BEP20`) on `studio.imzyw.com` or 24/7 via `@YWaveStudioBot`
 - **Z2U Buyer-Protected Escrow** (`$8.99+` at `https://www.z2u.com/shop/ywshop`)
-- **No monthly subscription · Credits never expire · No +86 phone · 100% auto-refund on failed/moderated jobs · Business invoicing available (tax borne by client).**
+- **No monthly subscription · Never-expiring credits · 100% auto-refund on failed/moderated jobs · No `+86` phone · Business invoicing available (tax borne by client).**
 
 ---
 
@@ -190,7 +196,9 @@ npm test
 
 - [2027 Provider Cost Benchmark: GenMagic vs PoYo vs fal.ai vs YWave Global Studio (Live Audited Jan 1, 2027)](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)
 - [Hashnode Engineering Article: Cutting 30-Second Seedance 2.6 API Bills by 80% & The 15-Second Break-Even Rule](https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark)
-- [YWave Global Studio — Infinite Canvas, $5 Trial & 10-Chain USDT/USDC (+5% Bonus)](https://studio.imzyw.com/)
+- [YWave Global Studio — 21-Node Infinite Canvas, `/apps` Creative Center, Start from $5 (24 Cr Card / 25 Cr 10-Chain Direct USDT/USDC +5%)](https://studio.imzyw.com/)
+- [Creative Apps & Deep Video Replica Center (13 Apps from 0.08 Cr · 0.30 Cr Deep Replica · 0-Cr Privacy Face Shield)](https://studio.imzyw.com/apps)
+- [21-Node Infinite Canvas + 9 Production Templates (`char_4view_to_drama` · `deep_replica_pipeline`)](https://studio.imzyw.com/canvas)
 - [English 2027 Guide: Stable, Fast Flat-Rate Seedance 2.6 Flash ($0.67/30s), 720P, 2.5 & HappyWan 45s](https://gpt.imzyw.com/guides/buy-seedance-2-6-kling-credits-5-dollar-trial-5-chain-usdt-2027.html)
 - [Руководство 2027 (RU): Оплата Seedance 2.6 в USDT (5 сетей, TRC20 без комиссии) и пробный пакет $5](https://gpt.imzyw.com/guides/oplata-seedance-2-6-usdt-5-setey-probnyy-paket-5-dollarov-2027-ru.html)
 - [Hosted 16-Tool Streamable HTTP MCP Endpoint & Docs](https://studio.imzyw.com/api)
