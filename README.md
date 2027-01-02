@@ -27,7 +27,8 @@ Zero-dependency **Model Context Protocol (MCP)** server synced **2027-01-01** di
 > - **3 Neutral 2027 Multi-Provider Pricing Benchmarks**: [Seedance 2.6 Pricing (11 Providers)](https://studio.imzyw.com/compare/seedance-2-6-pricing) · [Kling 4.5 API Pricing (6 Providers)](https://studio.imzyw.com/compare/kling-4-5-api-pricing) · [HappyWan 45s API Pricing (6 Providers)](https://studio.imzyw.com/compare/happywan-45s-api-pricing) · [Interactive Cost Calculator](https://studio.imzyw.com/tools/seedance-cost-calculator)
 > - **Official n8n Community Node (`n8n-nodes-ywave`)**: `npm install n8n-nodes-ywave` ([npmjs.com](https://www.npmjs.com/package/n8n-nodes-ywave) · [GitHub + 3 Free Templates](https://github.com/yuanweizhang94-crypto/n8n-nodes-ywave))
 > - **Dedicated Single-Model Flat Pricing Sheets**: [Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate) · [HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate) · [Kling 4.5 PAYG ($0.041–$0.120/s)](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go) · [MAGI 2.5 Native 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)
-> - **China Domestic Portal (CN · ¥10起充 · 无限画布与剪映草稿)**: <https://video.imzyw.com/>
+> - **China Domestic Portal (CN · `1 积分 = ¥1.00` · ¥10 起充永不过期 · 支持企业开票)**: [Live Model Square (`yw.ljvideo.cn/models`)](https://yw.ljvideo.cn/models) · [Open v1 API Docs (`yw.ljvideo.cn/api-docs`)](https://yw.ljvideo.cn/api-docs) · [CN Pricing & 1 Cr = ¥1.00 Comparison (`video.imzyw.com/yw-models`)](https://video.imzyw.com/yw-models) · [Deep Replica (`yw.ljvideo.cn/deep-replication`)](https://yw.ljvideo.cn/deep-replication) · [Canvas Workflow Guide (`yw.ljvideo.cn/help/canvas-workflow`)](https://yw.ljvideo.cn/help/canvas-workflow)
+>   - **CN Live Rates (`2027-01-02` · `1 积分 = ¥1.00 RMB`)**: [Seedance 2.6 30s 720P `¥4.20`](https://yw.ljvideo.cn/models/model-1797839494588339) · [2.6 Flash 30s `¥1.90/¥2.80`](https://yw.ljvideo.cn/models/model-392334768842175204) · [HappyWan 45s `¥3.90/¥5.10/¥6.30`](https://yw.ljvideo.cn/models/model-391156574416556714) · [Seedance 2.5 30s `¥3.00/¥4.10`](https://yw.ljvideo.cn/models/model-383098755454392198) · [MAGI 2.5 1080P `¥3.50`](https://yw.ljvideo.cn/models/model-396365914364173362) · [Kling 4.5 `¥0.16/¥0.47/s`](https://yw.ljvideo.cn/models/model-390902319505469232) · [Seedance 2.0 Fast 15s `¥1.10`](https://yw.ljvideo.cn/models/model-380964836437125373)
 > - **2027 Provider Cost Benchmark (Live Audited)**: <https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html>
 > - **Engineering Deep Dive on Hashnode (15-Second Break-Even Rule)**: <https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark>
 > - **Web Studio (Google One-Click Sign-In · No `+86` Phone · EN/RU)**: <https://studio.imzyw.com/?utm_source=github&utm_medium=readme&utm_campaign=ywave-ai-video-mcp> — **Start from `$2` Micro Test (`9.6 Cr` Card / `10.08 Cr` 10-Chain USDT/USDC `+5%`) or `$5` Trial Pack (`24 Cr` / `25 Cr`)** · never-expiring credits · 100% auto-refund
@@ -139,7 +140,21 @@ Defaults to **`https://studio.imzyw.com/api/open/v1`**. Set `YWAVE_API_BASE` to 
 | `ywave_enhance_video` | Upscale video to `720p`/`1080p`/`2k`/`4k`. | `video_path` or `storage_key`, `resolution`, `dry_run`, `wait`, `output_dir` |
 | `ywave_get_run` | Poll a single run (`GET /runs/{runId}`) and optionally download the finished asset. | `run_id`, `wait`, `output_path`, `poll_interval_ms`, `timeout_ms` |
 
-> **Looking for the Chinese-first open-source studio kit** (Web workspace, resumable batch storyboard CLI, subtitle removal, and `ywave-drama-pipeline` Agent Skill)? Check out [`ywave-studio-kit`](https://github.com/yuanweizhang94-crypto/ywave-studio-kit).
+> **Looking for the Chinese-first open-source studio kit** (Web workspace, resumable batch storyboard CLI, subtitle removal, and `ywave-drama-pipeline` Agent Skill)? Check out [`ywave-studio-kit`](https://github.com/yuanweizhang94-crypto/ywave-studio-kit), or inspect live CN domestic rates (`1 积分 = ¥1.00 RMB`) at [yw.ljvideo.cn/models](https://yw.ljvideo.cn/models), [yw.ljvideo.cn/api-docs](https://yw.ljvideo.cn/api-docs), and [video.imzyw.com/yw-models](https://video.imzyw.com/yw-models).
+
+### China Domestic Line (`YWAVE_REGION=cn` · `1 积分 = ¥1.00 RMB`, Live 2027-01-02)
+
+| Model (CN Public SSR Page) | Model ID | CN Domestic Rate (`1 积分 = ¥1.00`) |
+| :--- | :--- | :--- |
+| [Seedance 2.6 Pro 30s Flat (720P)](https://yw.ljvideo.cn/models/model-1797839494588339) | `model-1797839494588339` | **`¥4.20` / clip** (`4.20 积分`) |
+| [Seedance 2.6 Flash 30s Flat (480P / 720P)](https://yw.ljvideo.cn/models/model-392334768842175204) | `model-392334768842175204` | **`¥1.90` / `¥2.80`** (`1.90 / 2.80 积分`) |
+| [HappyWan 45s Flat (480P / 720P / 1080P)](https://yw.ljvideo.cn/models/model-391156574416556714) | `model-391156574416556714` | **`¥3.90` / `¥5.10` / `¥6.30`** |
+| [Seedance 2.5 30s Flat (480P / 720P)](https://yw.ljvideo.cn/models/model-383098755454392198) | `model-383098755454392198` | **`¥3.00` / `¥4.10`** |
+| [MAGI 2.5 Promo 1080P 30s Flat](https://yw.ljvideo.cn/models/model-396365914364173362) | `model-396365914364173362` | **`¥3.50` / clip** *(elastic promo pool)* |
+| [Kling 4.5 (480P / 1080P Per-Sec)](https://yw.ljvideo.cn/models/model-390902319505469232) | `model-390902319505469232` | **`¥0.16` / `¥0.47` per sec** |
+| [Seedance 2.0 Fast 15s Flat (720P)](https://yw.ljvideo.cn/models/model-380964836437125373) | `model-380964836437125373` | **`¥1.10` / clip** |
+
+Full CN comparison & `1 积分 = ¥1.00` conversion sheet: [video.imzyw.com/yw-models](https://video.imzyw.com/yw-models) · CN API docs: [yw.ljvideo.cn/api-docs](https://yw.ljvideo.cn/api-docs).
 
 ---
 
